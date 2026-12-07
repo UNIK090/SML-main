@@ -1,0 +1,6172 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@theme inline {
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Modern operations workspace, dressed in the shop's own colours.
+
+   The storefront is warm — an ivory canvas, white cards, cream bands, deep
+   maroon and a single bright gold. The desk used to wear a cool navy-and-slate
+   scheme of its own, which made the workspace look like a different product from
+   the shop the customer sees. These tokens now mirror the storefront palette
+   (`--sf-*` below), so every admin surface, card, border and rail inherits the
+   same warm look without a single component having to change.
+
+   Light mode only. There is no dark theme anywhere in the app. */
+:root {
+  color-scheme: light;
+  --background: oklch(0.985 0.006 85);
+  --foreground: oklch(0.26 0.02 60);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.26 0.02 60);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.26 0.02 60);
+  --primary: oklch(0.36 0.14 22);
+  --primary-foreground: oklch(0.99 0.005 85);
+  --secondary: oklch(0.955 0.018 84);
+  --secondary-foreground: oklch(0.36 0.14 22);
+  --muted: oklch(0.955 0.018 84);
+  --muted-foreground: oklch(0.58 0.012 70);
+  --accent: oklch(0.955 0.028 85);
+  --accent-foreground: oklch(0.42 0.075 78);
+  --destructive: oklch(0.55 0.17 27);
+  --border: oklch(0.905 0.012 82);
+  --input: oklch(0.9 0.012 82);
+  --ring: oklch(0.7 0.115 72);
+  --chart-1: oklch(0.7 0.11 78);
+  --chart-2: oklch(0.62 0.1 162);
+  --chart-3: oklch(0.55 0.1 255);
+  --chart-4: oklch(0.72 0.09 42);
+  --chart-5: oklch(0.48 0.05 254);
+  --radius: 0.9rem;
+  /* The rail now wears the shop's deep maroon, the same brand colour the
+     storefront's banners use, instead of a cool navy. */
+  --sidebar: oklch(0.30 0.13 22);
+  --sidebar-foreground: oklch(0.95 0.012 84);
+  --sidebar-primary: oklch(0.86 0.09 84);
+  --sidebar-primary-foreground: oklch(0.30 0.13 22);
+  --sidebar-accent: oklch(0.38 0.14 22);
+  --sidebar-accent-foreground: oklch(0.96 0.012 84);
+  --sidebar-border: oklch(1 0 0 / 12%);
+  --sidebar-ring: oklch(0.86 0.09 84);
+}
+
+html[data-admin-mode='true'][data-theme='dark'] {
+  color-scheme: dark;
+  --background: oklch(0.145 0.012 48);
+  --foreground: oklch(0.93 0.012 82);
+  --card: oklch(0.205 0.016 50);
+  --card-foreground: oklch(0.93 0.012 82);
+  --popover: oklch(0.22 0.018 50);
+  --popover-foreground: oklch(0.93 0.012 82);
+  --primary: oklch(0.76 0.12 78);
+  --primary-foreground: oklch(0.19 0.025 48);
+  --secondary: oklch(0.26 0.016 50);
+  --secondary-foreground: oklch(0.9 0.018 78);
+  --muted: oklch(0.24 0.014 50);
+  --muted-foreground: oklch(0.68 0.014 76);
+  --accent: oklch(0.3 0.04 74);
+  --accent-foreground: oklch(0.88 0.09 80);
+  --destructive: oklch(0.68 0.17 27);
+  --border: oklch(0.34 0.016 55);
+  --input: oklch(0.32 0.018 52);
+  --ring: oklch(0.76 0.12 78);
+  --chart-1: oklch(0.78 0.12 78);
+  --chart-2: oklch(0.72 0.13 160);
+  --chart-3: oklch(0.72 0.1 245);
+  --chart-4: oklch(0.78 0.13 42);
+  --chart-5: oklch(0.72 0.09 310);
+  --sidebar: oklch(0.17 0.045 24);
+  --sidebar-foreground: oklch(0.92 0.015 80);
+  --sidebar-primary: oklch(0.78 0.12 78);
+  --sidebar-primary-foreground: oklch(0.18 0.025 48);
+  --sidebar-accent: oklch(0.26 0.06 26);
+  --sidebar-accent-foreground: oklch(0.94 0.018 80);
+  --sidebar-border: oklch(1 0 0 / 9%);
+  --sidebar-ring: oklch(0.78 0.12 78);
+  --gold: oklch(0.78 0.12 78);
+  --gold-soft: oklch(0.28 0.045 78);
+  --gold-deep: oklch(0.8 0.11 78);
+  --success: oklch(0.72 0.14 160);
+  --success-soft: oklch(0.25 0.055 160);
+  --warn: oklch(0.8 0.13 78);
+  --warn-soft: oklch(0.28 0.05 78);
+  --shadow-sm: 0 1px 2px oklch(0.04 0.01 45 / 35%), 0 1px 1px oklch(0.04 0.01 45 / 25%);
+  --shadow-md: 0 10px 28px oklch(0.04 0.01 45 / 35%), 0 2px 6px oklch(0.04 0.01 45 / 22%);
+  --shadow-lg: 0 24px 56px oklch(0.04 0.01 45 / 52%), 0 6px 16px oklch(0.04 0.01 45 / 28%);
+}
+
+/*
+ * Type: the same neutral sans the storefront uses.
+ *
+ * The shop reads in the system UI face (SF Pro on Apple hardware) at a tight
+ * tracking; the desk should read the same way, so the two are one product rather
+ * than a website next to an app. The `--ap-*` stack mirrors the storefront's.
+ */
+:root {
+  --admin-font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  font-family: var(--admin-font-sans);
+  letter-spacing: -0.01em;
+}
+
+/* Headings take the storefront's heavy-but-tight treatment. */
+h1,
+h2,
+h3 {
+  letter-spacing: -0.015em;
+}
+
+/* Reusable accents the components lean on. */
+:root {
+  --gold: oklch(0.72 0.11 78);
+  --gold-soft: oklch(0.968 0.028 85);
+  --gold-deep: oklch(0.55 0.11 72);
+  --success: oklch(0.53 0.12 162);
+  --success-soft: oklch(0.945 0.04 162);
+  --warn: oklch(0.64 0.13 72);
+  --warn-soft: oklch(0.965 0.04 82);
+  /* Warm-tinted shadows, so a lifted card sits on ivory the way it does on the
+     storefront rather than casting a cool grey. */
+  --shadow-sm: 0 1px 2px oklch(0.3 0.02 60 / 6%), 0 1px 1px oklch(0.3 0.02 60 / 4%);
+  --shadow-md: 0 8px 24px oklch(0.3 0.02 60 / 7%), 0 2px 5px oklch(0.3 0.02 60 / 4%);
+  --shadow-lg: 0 22px 48px oklch(0.28 0.02 60 / 13%), 0 5px 12px oklch(0.28 0.02 60 / 6%);
+}
+
+@theme inline {
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-gold-deep: var(--gold-deep);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+}
+
+/* The success dialog and its tick animation. */
+@keyframes tick-draw {
+  from { stroke-dashoffset: 48; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes ring-pop {
+  0% { transform: scale(0.7); opacity: 0; }
+  60% { transform: scale(1.04); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes ripple-out {
+  0% { transform: scale(0.8); opacity: 0.5; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+@keyframes rise-in {
+  from { transform: translateY(12px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.animate-ring-pop { animation: ring-pop 420ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.animate-ripple { animation: ripple-out 900ms ease-out 1 forwards; }
+.animate-rise-in { animation: rise-in 320ms ease-out both; }
+.animate-tick { stroke-dasharray: 48; animation: tick-draw 420ms 220ms ease-out both; }
+
+/* Saving an invoice is a small moment of completion, not just a state change.
+   These layers play once, in a short sequence, and stay inside the dialog so
+   the desk behind it remains readable. */
+@keyframes invoice-backdrop-in {
+  from { background-color: oklch(0.26 0.06 22 / 0%); backdrop-filter: blur(0); }
+  to { background-color: oklch(0.26 0.06 22 / 45%); backdrop-filter: blur(4px); }
+}
+
+@keyframes invoice-card-arrive {
+  0% { opacity: 0; transform: translateY(26px) scale(0.9); }
+  58% { opacity: 1; transform: translateY(-4px) scale(1.018); }
+  78% { transform: translateY(1px) scale(0.995); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes invoice-aura-pulse {
+  0%, 100% { opacity: 0.25; transform: scale(0.86); }
+  48% { opacity: 0.6; transform: scale(1.08); }
+}
+
+@keyframes invoice-orbit-in {
+  from { opacity: 0; transform: rotate(-55deg) scale(0.72); }
+  to { opacity: 1; transform: rotate(0) scale(1); }
+}
+
+@keyframes invoice-ring-settle {
+  0% { box-shadow: 0 0 0 0 oklch(0.53 0.12 162 / 0%); }
+  58% { box-shadow: 0 0 0 11px oklch(0.53 0.12 162 / 12%); }
+  100% { box-shadow: 0 0 0 5px oklch(0.53 0.12 162 / 0%); }
+}
+
+@keyframes invoice-spark-flight {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0) rotate(0deg); }
+  18% { opacity: 0.95; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--spark-x)), calc(-50% + var(--spark-y))) scale(1) rotate(150deg); }
+}
+
+@keyframes invoice-amount-in {
+  from { opacity: 0; transform: translateY(8px); filter: blur(4px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+@keyframes invoice-status-in {
+  from { opacity: 0; transform: translateY(5px) scale(0.94); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes invoice-status-sparkle {
+  0%, 100% { opacity: 0.45; transform: scale(0.75) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.12) rotate(30deg); }
+}
+
+.invoice-success-backdrop { animation: invoice-backdrop-in 280ms ease-out both; }
+
+.invoice-success-card {
+  isolation: isolate;
+  overflow: hidden;
+  animation: invoice-card-arrive 640ms cubic-bezier(0.22, 1.24, 0.36, 1) both;
+}
+
+.invoice-success-aura {
+  position: absolute;
+  top: -7rem;
+  left: 50%;
+  z-index: -1;
+  width: 19rem;
+  height: 13rem;
+  border-radius: 999px;
+  background: radial-gradient(ellipse, oklch(0.75 0.11 162 / 17%), transparent 68%);
+  transform: translateX(-50%);
+  animation: invoice-aura-pulse 1.4s ease-in-out 260ms both;
+  pointer-events: none;
+}
+
+.invoice-success-sparks { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+
+.invoice-success-spark {
+  position: absolute;
+  top: 7.3rem;
+  left: 50%;
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 0.1rem;
+  background: var(--gold);
+  box-shadow: 0 0 10px oklch(0.72 0.11 78 / 50%);
+  animation: invoice-spark-flight 760ms cubic-bezier(0.16, 0.85, 0.32, 1) 180ms both;
+}
+
+.invoice-success-spark:nth-child(1) { --spark-x: -7.4rem; --spark-y: -3.7rem; }
+.invoice-success-spark:nth-child(2) { --spark-x: -4.9rem; --spark-y: -6rem; animation-delay: 230ms; }
+.invoice-success-spark:nth-child(3) { --spark-x: -1.7rem; --spark-y: -7rem; animation-delay: 160ms; }
+.invoice-success-spark:nth-child(4) { --spark-x: 2rem; --spark-y: -6.8rem; animation-delay: 270ms; }
+.invoice-success-spark:nth-child(5) { --spark-x: 5.5rem; --spark-y: -5.2rem; animation-delay: 190ms; }
+.invoice-success-spark:nth-child(6) { --spark-x: 7.5rem; --spark-y: -2.4rem; animation-delay: 250ms; }
+.invoice-success-spark:nth-child(7) { --spark-x: -6.5rem; --spark-y: 1rem; animation-delay: 300ms; }
+.invoice-success-spark:nth-child(8) { --spark-x: 6.4rem; --spark-y: 0.6rem; animation-delay: 320ms; }
+.invoice-success-spark:nth-child(9) { --spark-x: -3.1rem; --spark-y: 2.7rem; animation-delay: 220ms; }
+.invoice-success-spark:nth-child(10) { --spark-x: 3.7rem; --spark-y: 2.6rem; animation-delay: 290ms; }
+
+.invoice-success-orbit {
+  position: absolute;
+  width: 7.25rem;
+  height: 7.25rem;
+  border: 1px dashed oklch(0.53 0.12 162 / 32%);
+  border-radius: 999px;
+  animation: invoice-orbit-in 520ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+}
+
+.invoice-success-ring { animation: ring-pop 420ms cubic-bezier(0.34, 1.56, 0.64, 1) both, invoice-ring-settle 700ms ease-out 240ms both; }
+.invoice-success-ripple { animation-duration: 1.1s; }
+.invoice-success-amount { animation: invoice-amount-in 460ms cubic-bezier(0.22, 1, 0.36, 1) 300ms both; }
+.invoice-success-status { animation: invoice-status-in 380ms cubic-bezier(0.22, 1, 0.36, 1) 420ms both; }
+.invoice-success-status-spark { animation: invoice-status-sparkle 1.25s ease-in-out 800ms 3 both; }
+
+/* Respect users who have asked the OS to reduce motion. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-ring-pop,
+  .animate-ripple,
+  .animate-rise-in,
+  .animate-tick,
+  .invoice-success-backdrop,
+  .invoice-success-card,
+  .invoice-success-aura,
+  .invoice-success-spark,
+  .invoice-success-orbit,
+  .invoice-success-ring,
+  .invoice-success-ripple,
+  .invoice-success-amount,
+  .invoice-success-status,
+  .invoice-success-status-spark,
+  .animate-section,
+  .top-progress,
+  .animate-slide-in,
+  .stagger > * {
+    animation: none;
+  }
+  .animate-tick { stroke-dashoffset: 0; }
+  .invoice-success-spark { display: none; }
+  .top-progress { opacity: 0; }
+  * { transition-duration: 0.01ms !important; }
+}
+
+/* Section switch: content eases in rather than snapping. */
+@keyframes section-enter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-section { animation: section-enter 260ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* Indeterminate top progress bar shown during any background revalidation. */
+@keyframes progress-slide {
+  0% { transform: translateX(-100%) scaleX(0.35); }
+  50% { transform: translateX(0) scaleX(0.5); }
+  100% { transform: translateX(100%) scaleX(0.35); }
+}
+
+.top-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  height: 2px;
+  width: 100%;
+  transform-origin: left;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  animation: progress-slide 1.1s ease-in-out infinite;
+}
+
+/* Mobile drawer slides in from the edge. */
+@keyframes slide-in-left {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+.animate-slide-in { animation: slide-in-left 240ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* Staggered list entrance: rows appear one after another. */
+.stagger > * {
+  animation: section-enter 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.stagger > *:nth-child(1) { animation-delay: 0ms; }
+.stagger > *:nth-child(2) { animation-delay: 35ms; }
+.stagger > *:nth-child(3) { animation-delay: 70ms; }
+.stagger > *:nth-child(4) { animation-delay: 105ms; }
+.stagger > *:nth-child(5) { animation-delay: 140ms; }
+.stagger > *:nth-child(6) { animation-delay: 175ms; }
+.stagger > *:nth-child(n + 7) { animation-delay: 210ms; }
+
+/* Skeleton shimmer for loading states. */
+@keyframes shimmer {
+  100% { transform: translateX(100%); }
+}
+
+.shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer::after {
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background-image: linear-gradient(90deg, transparent, oklch(1 0 0 / 18%), transparent);
+  animation: shimmer 1.4s infinite;
+  content: '';
+}
+
+@layer base {
+  /*
+   * Viewport height that is honest on a phone.
+   *
+   * `100vh` on a mobile browser is the height of the *layout* viewport, which
+   * includes the space the address bar and toolbar occupy while they are shown.
+   * A page sized to it is therefore taller than the visible area, so the last
+   * strip of every screen sits under the browser chrome — the "half page" a
+   * customer scrolls into. `dvh` tracks the *visible* viewport as the chrome
+   * shows and hides, so a page fits the screen it is actually on. `vh` stays as
+   * the fallback for browsers that do not understand `dvh`.
+   */
+  :root {
+    --app-vh: 100vh;
+  }
+  @supports (height: 100dvh) {
+    :root {
+      --app-vh: 100dvh;
+    }
+  }
+  html {
+    max-width: 100%;
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: clip;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    -webkit-font-smoothing: antialiased;
+  }
+  /*
+   * `min-h-screen` is deliberately NOT overridden in this base layer: Tailwind's
+   * generated `.min-h-screen` lives in the later `utilities` layer and would win.
+   * The visible-viewport rewrite is defined in `@layer utilities` further down.
+   */
+  img,
+  video,
+  canvas {
+    max-width: 100%;
+  }
+  /* Tabular figures keep money columns aligned in tables and totals. */
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+  input,
+  select,
+  textarea {
+    @apply bg-card;
+  }
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px oklch(0.72 0.11 78 / 22%);
+    border-color: var(--gold);
+  }
+}
+
+/* Phone-sized viewports need panels to stay inside the visual viewport, not
+   just the layout viewport. This also gives wide datasets an intentional
+   horizontal scroll rather than allowing a popover or table to widen the page. */
+@media (max-width: 639px) {
+  input,
+  select,
+  textarea {
+    /* Prevent iOS Safari from zooming the whole page when a compact form field
+       receives focus. The visual size still comes from each component. */
+    font-size: 16px !important;
+  }
+
+  .bell-panel:not(.sf-share-panel) {
+    position: fixed;
+    top: max(4.25rem, calc(env(safe-area-inset-top) + 3.75rem));
+    right: 1rem;
+    left: 1rem;
+    width: auto;
+    max-height: calc(100dvh - max(5.5rem, calc(env(safe-area-inset-top) + 5rem)));
+  }
+
+  .sf-share-panel {
+    width: min(15rem, calc(100vw - 2rem));
+  }
+
+  .receipt-modal {
+    border-radius: 1.25rem;
+  }
+
+  .invoice-print-root.fixed {
+    padding-top: max(1rem, env(safe-area-inset-top));
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+}
+
+@layer utilities {
+  /* Visible-viewport helpers: `dvh` where the browser understands it, `vh`
+     otherwise. Used by full-screen surfaces so nothing hides under mobile chrome. */
+  .min-h-dvh { min-height: var(--app-vh); }
+  .h-dvh { height: var(--app-vh); }
+  .max-h-dvh { max-height: var(--app-vh); }
+  /*
+   * Rewrite Tailwind's `min-h-screen` to the visible-viewport unit.
+   *
+   * Every full-height surface in the app uses `min-h-screen`, which Tailwind
+   * resolves to `100vh` — the layout viewport, taller than what a phone actually
+   * shows while its address bar is up. Defining the class here, in the utilities
+   * layer and after the generated rule, keeps the intent (`fill the screen`) while
+   * using the honest unit, so the bottom of the page is not cut off by chrome.
+   */
+  .min-h-screen { min-height: var(--app-vh); }
+  /* Soft hairline used instead of heavy borders throughout the app. */
+  .hairline { border-color: var(--border); }
+  .dashboard-canvas {
+    background:
+      linear-gradient(oklch(0.985 0.006 85 / 92%), oklch(0.985 0.006 85 / 92%)),
+      linear-gradient(oklch(0.905 0.012 82 / 24%) 1px, transparent 1px),
+      linear-gradient(90deg, oklch(0.905 0.012 82 / 24%) 1px, transparent 1px),
+      radial-gradient(circle at 90% -10%, oklch(0.93 0.04 84 / 50%), transparent 30rem),
+      radial-gradient(circle at 30% 0%, oklch(0.97 0.025 85 / 65%), transparent 24rem),
+      var(--background);
+    background-size: auto, 34px 34px, 34px 34px, auto, auto, auto;
+  }
+  .admin-workspace {
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--foreground);
+  }
+  .admin-workspace[data-admin-theme='dark'] .dashboard-canvas {
+    background:
+      linear-gradient(oklch(0.145 0.012 48 / 96%), oklch(0.145 0.012 48 / 96%)),
+      linear-gradient(oklch(0.55 0.025 78 / 8%) 1px, transparent 1px),
+      linear-gradient(90deg, oklch(0.55 0.025 78 / 8%) 1px, transparent 1px),
+      radial-gradient(circle at 90% -10%, oklch(0.55 0.12 30 / 16%), transparent 32rem),
+      radial-gradient(circle at 28% 0%, oklch(0.64 0.1 78 / 7%), transparent 26rem),
+      var(--background);
+    background-size: auto, 38px 38px, 38px 38px, auto, auto, auto;
+  }
+  .admin-workspace[data-admin-theme='dark'] .admin-topbar {
+    background-color: oklch(0.19 0.014 50 / 92%);
+    box-shadow: 0 1px 0 var(--border), 0 12px 30px oklch(0.04 0.01 45 / 24%);
+    backdrop-filter: blur(18px);
+  }
+  .admin-workspace[data-admin-theme='dark'] .app-sidebar {
+    background:
+      radial-gradient(circle at 0% 0%, oklch(0.37 0.11 28 / 48%), transparent 26rem),
+      linear-gradient(160deg, oklch(0.18 0.05 24), oklch(0.12 0.035 22));
+  }
+  .admin-workspace[data-admin-theme='dark'] .business-card {
+    box-shadow: var(--shadow-md), inset 0 1px 0 oklch(1 0 0 / 4%);
+  }
+  .admin-workspace[data-admin-theme='dark'] .business-list-row {
+    box-shadow: 0 2px 8px oklch(0.04 0.01 45 / 22%);
+  }
+  .admin-workspace[data-admin-theme='dark'] .business-list-row:hover {
+    box-shadow: 0 12px 26px oklch(0.04 0.01 45 / 40%);
+  }
+  .admin-workspace[data-admin-theme='dark'] .business-invoice {
+    box-shadow: 0 28px 70px oklch(0.04 0.01 45 / 50%), inset 0 1px 0 oklch(1 0 0 / 5%);
+  }
+  .admin-workspace[data-admin-theme='dark'] .bg-red-50 {
+    background-color: oklch(0.28 0.07 27);
+  }
+  .admin-workspace[data-admin-theme='dark'] .text-red-700 {
+    color: oklch(0.82 0.12 27);
+  }
+  .admin-workspace[data-admin-theme='dark'] .border-red-200 {
+    border-color: oklch(0.48 0.11 27 / 55%);
+  }
+  .app-sidebar {
+    background:
+      radial-gradient(circle at 0% 0%, oklch(0.4 0.14 22 / 65%), transparent 26rem),
+      linear-gradient(160deg, var(--sidebar), oklch(0.24 0.11 22));
+  }
+  .business-card {
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-md), inset 0 1px 0 oklch(1 0 0 / 64%);
+  }
+  .business-card::before {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, oklch(0.73 0.105 78 / 55%), transparent);
+    content: '';
+    opacity: 0;
+    transition: opacity 180ms ease;
+  }
+  .business-card:hover::before { opacity: 1; }
+  .business-hero {
+    position: relative;
+    isolation: isolate;
+    background:
+      radial-gradient(circle at 92% 14%, oklch(0.74 0.11 78 / 35%), transparent 17rem),
+      radial-gradient(circle at 70% 120%, oklch(0.48 0.14 22 / 54%), transparent 27rem),
+      linear-gradient(135deg, oklch(0.3 0.13 22), oklch(0.24 0.11 22));
+    box-shadow: 0 22px 46px oklch(0.3 0.12 22 / 22%);
+  }
+  .business-hero::before,
+  .business-hero::after {
+    position: absolute;
+    border: 1px solid oklch(1 0 0 / 10%);
+    border-radius: 999px;
+    content: '';
+    pointer-events: none;
+  }
+  .business-hero::before { top: -11rem; right: -8rem; width: 27rem; height: 27rem; }
+  .business-hero::after { bottom: -16rem; right: 14rem; width: 25rem; height: 25rem; }
+  .business-eyebrow {
+    color: oklch(0.82 0.1 82);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .business-hero-metric {
+    border: 1px solid oklch(1 0 0 / 13%);
+    background: oklch(1 0 0 / 8%);
+    backdrop-filter: blur(12px);
+  }
+  /* A list row reads like a storefront card row: no drawn border, a soft
+     shadow, and a gentle lift on hover. */
+  .business-list-row {
+    border: 0;
+    background: var(--card);
+    box-shadow: 0 1px 3px rgb(120 80 40 / 6%);
+    transition: box-shadow 200ms ease, background 200ms ease, transform 200ms ease;
+  }
+  .business-list-row:hover {
+    border-color: transparent;
+    background: var(--card);
+    box-shadow: 0 10px 26px rgb(120 80 40 / 10%);
+    transform: translateY(-2px);
+  }
+  .business-primary-card { border-color: oklch(0.86 0.11 82 / 40%); }
+  .business-invoice { box-shadow: 0 28px 70px oklch(0.3 0.12 22 / 24%), inset 0 1px 0 oklch(1 0 0 / 76%); }
+  .catalogue-search {
+    filter: drop-shadow(0 12px 20px oklch(0.61 0.1 78 / 14%));
+  }
+  .catalogue-search input {
+    box-shadow: 0 0 0 5px var(--gold-soft), 0 12px 24px oklch(0.45 0.04 60 / 9%);
+  }
+  .catalogue-search input:focus {
+    box-shadow: 0 0 0 5px oklch(0.81 0.11 82 / 40%), 0 14px 28px oklch(0.45 0.04 60 / 14%);
+  }
+  /* The sign-in screen wears the shop's maroon, the same rail the desk uses. */
+  .login-canvas {
+    background:
+      radial-gradient(circle at 10% 10%, oklch(0.4 0.14 22 / 84%), transparent 30rem),
+      radial-gradient(circle at 95% 95%, oklch(0.7 0.1 78 / 16%), transparent 25rem),
+      linear-gradient(135deg, oklch(0.26 0.12 22), oklch(0.34 0.14 22));
+  }
+  .card-shadow {
+    box-shadow: var(--shadow-md);
+  }
+  .card-shadow-lg {
+    box-shadow: var(--shadow-lg);
+  }
+  /* A modal backdrop in the shop's own warm dark tone, not a cold slate. */
+  .admin-scrim {
+    background-color: oklch(0.26 0.06 22 / 58%);
+  }
+}
+
+@media print {
+  /*
+   * The browser opens the operating system's print dialog, which supports
+   * installed thermal and A4 printers. Only the receipt is made visible so
+   * the dashboard, modal backdrop, and send controls never reach the paper.
+   */
+  @page {
+    margin: 10mm;
+  }
+
+  html,
+  body {
+    height: auto !important;
+    background: #fff !important;
+    color: #000 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  .invoice-print-root,
+  .invoice-print-root * {
+    visibility: visible;
+  }
+
+  .invoice-print-root {
+    position: absolute !important;
+    inset: 0 !important;
+    display: block !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+
+  .invoice-print-sheet {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #fff !important;
+  }
+
+  .invoice-print-sheet tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .invoice-print-sheet thead {
+    display: table-header-group;
+  }
+}
+
+/* ==========================================================================
+   Storefront (public landing page + online store)
+   --------------------------------------------------------------------------
+   Shared fallback tokens for components that use the storefront palette.
+   The public storefront's current visual skin is scoped to `.sf-canvas` below.
+   Light mode only.
+   ========================================================================== */
+
+@theme inline {
+  --color-ink: var(--sf-ink);
+  --color-ink-soft: var(--sf-surface);
+  --color-night: var(--sf-cream);
+  --color-champagne: var(--sf-maroon);
+  --color-halo: var(--sf-gold-deep);
+  --color-maroon: var(--sf-maroon);
+  --color-maroon-deep: var(--sf-maroon-deep);
+  --color-cream: var(--sf-cream);
+  --color-cream-soft: var(--sf-cream-soft);
+  --color-line: var(--sf-line);
+  --color-body: var(--sf-body);
+}
+
+:root {
+  /* Surfaces: ivory page, white cards, a cream band for section breaks. */
+  --sf-canvas: oklch(0.985 0.006 85);
+  --sf-cream: oklch(0.972 0.012 84);
+  --sf-cream-soft: oklch(0.955 0.018 84);
+  --sf-surface: oklch(1 0 0);
+  --sf-line: oklch(0.905 0.012 82);
+  --sf-line-strong: oklch(0.855 0.016 80);
+
+  /* Type: warm near-black ink, so text reads brown-warm rather than grey. */
+  --sf-heading: oklch(0.26 0.02 60);
+  --sf-body: oklch(0.44 0.014 70);
+  --sf-muted: oklch(0.58 0.012 70);
+  --sf-ink: var(--sf-heading);
+
+  /* Brand: deep maroon banner + one bright gold accent. */
+  --sf-maroon: oklch(0.36 0.14 22);
+  --sf-maroon-deep: oklch(0.30 0.13 22);
+
+  /* Gold. --sf-gold-ink is for gold text on maroon, --sf-gold-deep for gold
+     text on white (the lighter tone is unreadable on cream). */
+  --sf-gold: oklch(0.83 0.11 82);
+  --sf-gold-deep: oklch(0.7 0.115 72);
+  --sf-gold-ink: oklch(0.86 0.09 84);
+  --sf-gold-line: oklch(0.87 0.07 82);
+  --sf-gold-wash: oklch(0.968 0.028 85);
+  /* The hero's warm glow and its far stop. */
+  --sf-hero-glow: oklch(0.9 0.06 84 / 55%);
+  --sf-hero-base: oklch(0.99 0.006 85);
+  /* The coupon's stub panel: a light wash. */
+  --sf-stub-wash: oklch(1 0 0 / 55%);
+  /* Small-caps section labels, in the brand red. */
+  --sf-eyebrow: var(--sf-maroon);
+
+  /*
+   * Offers section card colours.
+   *
+   * All four are dark enough to carry white text at the large sizes the cards
+   * use. A pale festival yellow with white type is unreadable at a counter in
+   * daylight, so the gold offered here is a deep antique tone rather than the
+   * bright accent gold above.
+   */
+  --sf-offer-red: oklch(0.5 0.19 27);
+  --sf-offer-gold: oklch(0.55 0.12 68);
+  --sf-offer-green: oklch(0.45 0.11 152);
+
+  /* Kept so older markup referencing these names keeps working. */
+  --sf-ink-soft: var(--sf-surface);
+  --sf-night: var(--sf-cream);
+  --sf-champagne: var(--sf-maroon);
+  --sf-halo: var(--sf-gold-deep);
+  --sf-gold-text: var(--sf-gold-deep);
+}
+
+/* ---------- Base canvas ---------- */
+.sf-canvas {
+  position: relative;
+  color-scheme: light;
+  background: var(--sf-canvas);
+  color: var(--sf-body);
+}
+
+.sf-canvas h1,
+.sf-canvas h2,
+.sf-canvas h3 {
+  color: var(--sf-heading);
+  font-family: ui-serif, Georgia, Cambria, 'Times New Roman', serif;
+}
+
+.sf-canvas ::selection {
+  background: var(--sf-maroon);
+  color: #fff;
+}
+
+.sf-hairline {
+  border-color: var(--sf-line);
+}
+
+/* ---------- Type ---------- */
+.sf-gold-text { color: var(--sf-gold-deep); }
+
+/* Section eyebrow: a short gold rule followed by a small-caps label. */
+.sf-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--sf-eyebrow);
+}
+
+.sf-eyebrow::before {
+  display: block;
+  width: 1.6rem;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--sf-gold);
+  content: '';
+}
+
+/* ---------- Masthead ---------- */
+/* Thin maroon strip above the header, where the chains put their offers. */
+.sf-topbar {
+  background: var(--sf-maroon-deep);
+  color: oklch(0.95 0.02 85 / 94%);
+}
+
+/* White header with one hairline under it. */
+.sf-header {
+  background: var(--sf-surface);
+  box-shadow: 0 1px 0 var(--sf-line), 0 4px 14px oklch(0.3 0.03 60 / 5%);
+}
+
+/* ---------- Offers section: the festival card board ---------- */
+.sf-offer-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--sf-offer-red);
+  box-shadow: 0 14px 30px oklch(0.4 0.05 70 / 16%);
+  transition: transform 220ms ease, box-shadow 220ms ease;
+  animation: sf-offer-float 5.5s ease-in-out infinite;
+}
+
+/* A travelling highlight, drawn as a pseudo-element so no extra markup is needed. */
+.sf-offer-card::before {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    oklch(1 0 0 / 16%) 48%,
+    oklch(1 0 0 / 26%) 50%,
+    oklch(1 0 0 / 16%) 52%,
+    transparent 65%
+  );
+  transform: translateX(-120%);
+  animation: sf-offer-shimmer 4.5s ease-in-out infinite;
+  content: '';
+  pointer-events: none;
+}
+
+.sf-offer-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 22px 44px oklch(0.4 0.05 70 / 22%);
+  animation-play-state: paused;
+}
+
+@keyframes sf-offer-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes sf-offer-shimmer {
+  0% {
+    transform: translateX(-120%);
+  }
+  38%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+/* The saving itself pulses gently. */
+.sf-offer-card-amount {
+  animation: sf-offer-glint 3.2s ease-in-out infinite;
+}
+
+@keyframes sf-offer-glint {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.035);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sf-offer-card,
+  .sf-offer-card::before,
+  .sf-offer-card-amount {
+    animation: none;
+  }
+}
+
+/* The four card colours. Every one is dark enough to carry white text. */
+.sf-offer-card[data-accent='red'] {
+  background: var(--sf-offer-red);
+}
+.sf-offer-card[data-accent='maroon'] {
+  background: var(--sf-maroon);
+}
+.sf-offer-card[data-accent='gold'] {
+  background: var(--sf-offer-gold);
+}
+.sf-offer-card[data-accent='green'] {
+  background: var(--sf-offer-green);
+}
+
+/* Uploaded artwork, if the shop added any: a wash behind the text. */
+.sf-offer-card-art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.22;
+  mix-blend-mode: luminosity;
+}
+
+.sf-offer-card::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(135deg, oklch(1 0 0 / 14%), transparent 55%);
+  content: '';
+}
+
+.sf-offer-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.75rem 1.5rem;
+  color: #fff;
+  position: relative;
+  z-index: 2;
+}
+
+.sf-offer-card-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: oklch(1 0 0 / 82%);
+}
+
+.sf-offer-card-amount {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  font-size: 3.1rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.sf-offer-card-unit {
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.sf-offer-card-desc {
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: oklch(1 0 0 / 88%);
+}
+
+.sf-offer-card-timing {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: oklch(1 0 0 / 80%);
+}
+
+.sf-offer-card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.sf-offer-card-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 2.5rem;
+  padding-inline: 1.25rem;
+  border-radius: 999px;
+  background: var(--sf-surface);
+  color: var(--sf-heading);
+  font-size: 0.78rem;
+  font-weight: 700;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.sf-offer-card-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px oklch(0.2 0.03 60 / 25%);
+}
+
+.sf-offer-card-code {
+  margin: 0;
+  font-size: 11px;
+  color: oklch(1 0 0 / 82%);
+}
+
+.sf-offer-card-code .tnum { font-weight: 800; letter-spacing: 0.06em; }
+
+/* ---------- The pop-up festival offer ---------- */
+/*
+ * Entrance: the backdrop blurs in, the card tips up out of the page with a small
+ * overshoot, a gold foil edge circles it, a sheen crosses it once, a burst of
+ * confetti leaves the top, and the content rises line by line. Leaving: set
+ * data-state="closing" on .sf-popup-root for ~300ms before unmounting.
+ */
+.sf-popup-root {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  perspective: 1200px;
+}
+
+.sf-popup-backdrop {
+  position: absolute;
+  inset: 0;
+  /* A plain dim, no blur — the storefront is kept free of any backdrop blur. */
+  background: oklch(0.2 0.02 60 / 66%);
+  animation: sf-popup-fade 320ms ease both;
+}
+
+.sf-popup {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  max-width: 26rem;
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  border-radius: 22px;
+  background: var(--sf-surface);
+  box-shadow:
+    0 40px 90px oklch(0.2 0.05 30 / 45%),
+    0 0 0 1px oklch(0.86 0.1 85 / 30%);
+  transform-origin: 50% 70%;
+  animation: sf-popup-pop 780ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Rotating gold foil edge, same family as the coupon. */
+.sf-popup::after {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--sf-ang),
+    oklch(0.9 0.11 88),
+    oklch(0.62 0.1 72),
+    oklch(0.97 0.07 90),
+    oklch(0.64 0.1 72),
+    oklch(0.9 0.11 88)
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: sf-foil-spin 6s linear infinite;
+  content: '';
+  pointer-events: none;
+}
+
+.sf-popup-art {
+  position: relative;
+  aspect-ratio: 16 / 7;
+  overflow: hidden;
+  background: var(--sf-cream);
+}
+
+.sf-popup-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: sf-kenburns 14s ease-in-out infinite alternate;
+}
+
+.sf-popup-body {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.6rem;
+  background: var(--sf-offer-red);
+  color: #fff;
+}
+
+.sf-popup[data-accent='red'] .sf-popup-body { background: var(--sf-offer-red); }
+.sf-popup[data-accent='maroon'] .sf-popup-body { background: var(--sf-maroon); }
+.sf-popup[data-accent='gold'] .sf-popup-body { background: var(--sf-offer-gold); }
+.sf-popup[data-accent='green'] .sf-popup-body { background: var(--sf-offer-green); }
+
+/* Sheen that crosses the card once, shortly after it lands. */
+.sf-popup-body::before {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(105deg, transparent 35%, oklch(1 0 0 / 24%) 50%, transparent 65%);
+  transform: translateX(-130%);
+  animation: sf-popup-sheen 1500ms cubic-bezier(0.22, 1, 0.36, 1) 650ms both;
+  content: '';
+  pointer-events: none;
+}
+
+.sf-popup-body::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 85% 0%, oklch(1 0 0 / 22%), transparent 55%),
+    linear-gradient(135deg, oklch(1 0 0 / 14%), transparent 55%);
+  content: '';
+}
+
+/* Content rises line by line. */
+.sf-popup-eyebrow,
+.sf-popup-title,
+.sf-popup-amount,
+.sf-popup-desc,
+.sf-popup-timing,
+.sf-popup-code,
+.sf-popup-actions,
+.sf-popup-note {
+  animation: sf-popup-child 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.sf-popup-eyebrow { animation-delay: 330ms; }
+.sf-popup-title { animation-delay: 410ms; }
+.sf-popup-amount { animation-name: sf-popup-amount-in, sf-popup-glint; animation-duration: 760ms, 3.4s; animation-delay: 500ms, 1.4s; animation-iteration-count: 1, infinite; animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1), ease-in-out; transform-origin: left center; }
+.sf-popup-desc { animation-delay: 620ms; }
+.sf-popup-timing { animation-delay: 700ms; }
+.sf-popup-code { animation-delay: 780ms; }
+.sf-popup-actions { animation-delay: 860ms; }
+.sf-popup-note { animation-delay: 940ms; }
+
+.sf-popup-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 999px;
+  background: oklch(0.2 0.02 60 / 55%);
+  color: #fff;
+  transition: background 160ms ease, transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: sf-popup-close-in 600ms cubic-bezier(0.34, 1.56, 0.64, 1) 700ms both;
+}
+
+.sf-popup-close:hover {
+  background: oklch(0.2 0.02 60 / 70%);
+  transform: rotate(90deg) scale(1.08);
+}
+
+.sf-popup-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: oklch(1 0 0 / 84%);
+}
+
+.sf-popup-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.sf-popup-amount {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  font-size: 2.9rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-shadow: 0 2px 18px oklch(0.15 0.04 30 / 35%);
+}
+
+.sf-popup-unit {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.sf-popup-desc {
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: oklch(1 0 0 / 90%);
+}
+
+.sf-popup-timing {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: oklch(1 0 0 / 82%);
+}
+
+.sf-popup-code {
+  align-self: flex-start;
+  margin-top: 0.15rem;
+  padding: 0.3rem 0.6rem;
+  border: 1px dashed oklch(1 0 0 / 55%);
+  border-radius: 6px;
+  font-size: 11px;
+  color: oklch(1 0 0 / 92%);
+}
+
+.sf-popup-code .tnum {
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.sf-popup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+}
+
+.sf-popup-shop {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  height: 2.75rem;
+  padding-inline: 1.25rem;
+  border-radius: 999px;
+  background: var(--sf-surface);
+  color: var(--sf-heading);
+  font-size: 0.82rem;
+  font-weight: 700;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+/* The main button shines on a loop so it is the obvious next step. */
+.sf-popup-shop::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, oklch(0.9 0.09 88 / 65%) 50%, transparent 65%);
+  transform: translateX(-130%);
+  animation: sf-popup-btn-shine 3.2s ease-in-out 1.6s infinite;
+  content: '';
+  pointer-events: none;
+}
+
+.sf-popup-shop:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px oklch(0.2 0.03 60 / 25%);
+}
+
+.sf-popup-later {
+  height: 2.75rem;
+  padding-inline: 1rem;
+  border: 1px solid oklch(1 0 0 / 45%);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: oklch(1 0 0 / 92%);
+  transition: background 160ms ease;
+}
+
+.sf-popup-later:hover { background: oklch(1 0 0 / 14%); }
+
+.sf-popup-note {
+  margin-top: 0.35rem;
+  font-size: 10px;
+  color: oklch(1 0 0 / 72%);
+}
+
+/* Optional confetti. Markup, as the first child of .sf-popup:
+   <div class="sf-popup-confetti" aria-hidden><span></span> x 14</div> */
+.sf-popup-confetti {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  overflow: hidden;
+  pointer-events: none;
+}
+.sf-popup-confetti span {
+  position: absolute;
+  top: 38%;
+  left: 50%;
+  width: 7px;
+  height: 11px;
+  border-radius: 2px;
+  background: var(--c, oklch(0.9 0.11 88));
+  opacity: 0;
+  animation: sf-confetti 1.7s cubic-bezier(0.15, 0.7, 0.3, 1) var(--dl, 320ms) both;
+}
+.sf-popup-confetti span:nth-child(1)  { --tx: -150px; --ty: -120px; --r: 320deg;  --c: oklch(0.9 0.11 88); }
+.sf-popup-confetti span:nth-child(2)  { --tx: -105px; --ty: -170px; --r: -260deg; --c: #fff;              --dl: 360ms; }
+.sf-popup-confetti span:nth-child(3)  { --tx: -55px;  --ty: -190px; --r: 400deg;  --c: oklch(0.8 0.13 80); --dl: 340ms; }
+.sf-popup-confetti span:nth-child(4)  { --tx: 0px;    --ty: -205px; --r: -300deg; --c: oklch(0.95 0.07 90); --dl: 380ms; }
+.sf-popup-confetti span:nth-child(5)  { --tx: 55px;   --ty: -190px; --r: 280deg;  --c: #fff;              --dl: 350ms; }
+.sf-popup-confetti span:nth-child(6)  { --tx: 105px;  --ty: -170px; --r: -380deg; --c: oklch(0.9 0.11 88); --dl: 370ms; }
+.sf-popup-confetti span:nth-child(7)  { --tx: 150px;  --ty: -120px; --r: 340deg;  --c: oklch(0.8 0.13 80); --dl: 330ms; }
+.sf-popup-confetti span:nth-child(8)  { --tx: -170px; --ty: -40px;  --r: -240deg; --c: oklch(0.95 0.07 90); --dl: 400ms; }
+.sf-popup-confetti span:nth-child(9)  { --tx: 170px;  --ty: -40px;  --r: 260deg;  --c: #fff;              --dl: 410ms; }
+.sf-popup-confetti span:nth-child(10) { --tx: -120px; --ty: 30px;   --r: 420deg;  --c: oklch(0.9 0.11 88); --dl: 430ms; }
+.sf-popup-confetti span:nth-child(11) { --tx: 120px;  --ty: 30px;   --r: -420deg; --c: oklch(0.8 0.13 80); --dl: 440ms; }
+.sf-popup-confetti span:nth-child(12) { --tx: -75px;  --ty: -90px;  --r: 200deg;  --c: #fff;              --dl: 390ms; }
+.sf-popup-confetti span:nth-child(13) { --tx: 75px;   --ty: -90px;  --r: -200deg; --c: oklch(0.95 0.07 90); --dl: 395ms; }
+.sf-popup-confetti span:nth-child(14) { --tx: 0px;    --ty: -130px; --r: 360deg;  --c: oklch(0.9 0.11 88); --dl: 420ms; }
+
+/* Leaving. */
+.sf-popup-root[data-state='closing'] .sf-popup { animation: sf-popup-out 300ms cubic-bezier(0.55, 0, 0.8, 0.4) both; }
+.sf-popup-root[data-state='closing'] .sf-popup-backdrop { animation: sf-popup-fade-out 300ms ease both; }
+
+@keyframes sf-popup-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sf-popup-fade-out { from { opacity: 1; } to { opacity: 0; } }
+
+@keyframes sf-popup-pop {
+  0%   { opacity: 0; transform: translateY(46px) scale(0.8) rotateX(22deg); }
+  55%  { opacity: 1; transform: translateY(-8px) scale(1.035) rotateX(-3deg); }
+  78%  { transform: translateY(2px) scale(0.992) rotateX(0.6deg); }
+  100% { opacity: 1; transform: translateY(0) scale(1) rotateX(0); }
+}
+
+@keyframes sf-popup-out {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to   { opacity: 0; transform: translateY(24px) scale(0.92) rotateX(10deg); }
+}
+
+@keyframes sf-popup-sheen { to { transform: translateX(130%); } }
+
+@keyframes sf-popup-child {
+  from { opacity: 0; transform: translateY(14px); filter: blur(3px); }
+  to   { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+@keyframes sf-popup-amount-in {
+  0%   { opacity: 0; transform: scale(0.6) translateY(10px); filter: blur(6px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
+}
+
+@keyframes sf-popup-glint {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.035); }
+}
+
+@keyframes sf-popup-close-in {
+  from { opacity: 0; transform: rotate(-120deg) scale(0.4); }
+  to   { opacity: 1; transform: rotate(0) scale(1); }
+}
+
+@keyframes sf-popup-btn-shine {
+  0% { transform: translateX(-130%); }
+  35%, 100% { transform: translateX(130%); }
+}
+
+@keyframes sf-confetti {
+  0%   { opacity: 0; transform: translate(-50%, -50%) scale(0) rotate(0); }
+  12%  { opacity: 1; }
+  70%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty) + 60px)) scale(1) rotate(var(--r)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sf-popup,
+  .sf-popup::after,
+  .sf-popup-backdrop,
+  .sf-popup-body::before,
+  .sf-popup-art img,
+  .sf-popup-eyebrow,
+  .sf-popup-title,
+  .sf-popup-amount,
+  .sf-popup-desc,
+  .sf-popup-timing,
+  .sf-popup-code,
+  .sf-popup-actions,
+  .sf-popup-note,
+  .sf-popup-close,
+  .sf-popup-shop::after {
+    animation: none !important;
+  }
+  .sf-popup-body::before,
+  .sf-popup-confetti { display: none; }
+}
+
+/* ===========================================================================
+ * The free-gift bot
+ * ===========================================================================
+ *
+ * A small animated helper pinned to the bottom-left corner that slides up and
+ * holds a speech bubble with the rolling free-gift offer. It replaces the
+ * passive free-gift strip: the promise is now said out loud, on any scroll
+ * position, and can be tapped away.
+ *
+ * Left, because the back-to-top button already owns the right, and lifted above
+ * the phone bottom bar by the same safe-area inset that bar uses.
+ */
+.sf-bot {
+  position: fixed;
+  left: max(1rem, env(safe-area-inset-left));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 44;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  pointer-events: none;
+  /* Slides up once mounted; the entrance is the animation below. */
+  animation: sf-bot-in 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.sf-bot-avatar,
+.sf-bot-bubble {
+  pointer-events: auto;
+}
+
+/* ---- The bot itself ---- */
+.sf-bot-avatar {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 3.5rem;
+  padding: 0;
+  background: none;
+  animation: sf-bot-bob 2.8s ease-in-out infinite;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The antenna, with its little glowing tip. */
+.sf-bot-antenna {
+  position: relative;
+  width: 2px;
+  height: 0.55rem;
+  border-radius: 2px;
+  background: oklch(0.62 0.03 60);
+}
+
+.sf-bot-antenna-tip {
+  position: absolute;
+  top: -0.35rem;
+  left: 50%;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--sf-gold);
+  box-shadow: 0 0 0 3px oklch(0.9 0.11 88 / 30%);
+  transform: translateX(-50%);
+  animation: sf-bot-tip 1.8s ease-in-out infinite;
+}
+
+/* The head: a rounded screen with two eyes and a mouth. */
+.sf-bot-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.34rem;
+  width: 3.1rem;
+  height: 2.1rem;
+  margin-top: 0.15rem;
+  border-radius: 0.9rem 0.9rem 0.7rem 0.7rem;
+  background: linear-gradient(160deg, oklch(0.32 0.03 60), oklch(0.22 0.02 60));
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / 18%);
+}
+
+.sf-bot-eye {
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 999px;
+  background: oklch(0.95 0.09 88);
+  box-shadow: 0 0 6px oklch(0.9 0.11 88 / 85%);
+  animation: sf-bot-blink 4.2s ease-in-out infinite;
+}
+
+.sf-bot-mouth {
+  position: absolute;
+  bottom: 0.4rem;
+  left: 50%;
+  width: 0.9rem;
+  height: 0.28rem;
+  border-radius: 0 0 0.4rem 0.4rem;
+  background: oklch(0.95 0.09 88 / 75%);
+  transform: translateX(-50%);
+}
+
+/* The body: a maroon pod holding the gift. */
+.sf-bot-body {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 1.9rem;
+  margin-top: -0.2rem;
+  border-radius: 0.6rem 0.6rem 0.9rem 0.9rem;
+  background: linear-gradient(160deg, var(--sf-maroon), var(--sf-maroon-deep));
+  box-shadow: 0 10px 22px oklch(0.3 0.12 22 / 38%);
+}
+
+.sf-bot-gift {
+  width: 1.05rem;
+  height: 1.05rem;
+  color: var(--sf-gold-ink);
+}
+
+/* ---- The speech bubble ---- */
+.sf-bot-bubble {
+  position: relative;
+  width: min(17rem, calc(100vw - 6rem));
+  padding: 0.9rem 1rem 0.95rem;
+  border-radius: 1rem 1rem 1rem 0.3rem;
+  background: var(--sf-surface);
+  box-shadow:
+    0 18px 40px oklch(0.3 0.12 22 / 26%),
+    0 0 0 1px var(--sf-gold-line);
+  transform-origin: 0% 100%;
+  animation: sf-bot-bubble-in 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* The tail that ties the bubble to the bot. */
+.sf-bot-bubble::after {
+  position: absolute;
+  bottom: 0;
+  left: -0.45rem;
+  width: 0.9rem;
+  height: 0.9rem;
+  background: var(--sf-surface);
+  box-shadow: -1px 1px 0 0 var(--sf-gold-line);
+  transform: rotate(45deg) translateY(0.45rem);
+  content: '';
+}
+
+.sf-bot-bubble-close {
+  position: absolute;
+  top: 0.45rem;
+  right: 0.45rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  color: var(--sf-muted);
+  transition: background 160ms ease, color 160ms ease;
+}
+
+.sf-bot-bubble-close:hover { background: var(--sf-cream); color: var(--sf-heading); }
+
+.sf-bot-bubble-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--sf-gold-deep);
+}
+
+.sf-bot-bubble-title {
+  margin-top: 0.3rem;
+  padding-right: 1.2rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--sf-heading);
+}
+
+.sf-bot-bubble-title .tnum { color: var(--sf-maroon); }
+
+.sf-bot-bubble-desc {
+  margin-top: 0.3rem;
+  font-size: 0.72rem;
+  line-height: 1.55;
+  color: var(--sf-muted);
+}
+
+.sf-bot-bubble-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.7rem;
+}
+
+.sf-bot-bubble-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  height: 2.1rem;
+  padding-inline: 0.9rem;
+  border-radius: 999px;
+  background: var(--sf-maroon);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.sf-bot-bubble-cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px oklch(0.3 0.12 22 / 32%);
+}
+
+.sf-bot-bubble-later {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--sf-muted);
+  transition: color 160ms ease;
+}
+
+.sf-bot-bubble-later:hover { color: var(--sf-heading); }
+
+/* ---- Motion ---- */
+@keyframes sf-bot-in {
+  from { opacity: 0; transform: translateY(1.5rem) scale(0.9); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes sf-bot-bubble-in {
+  0%   { opacity: 0; transform: scale(0.7) translateY(0.6rem); }
+  60%  { opacity: 1; transform: scale(1.03) translateY(0); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes sf-bot-bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-0.28rem); }
+}
+
+@keyframes sf-bot-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95%           { transform: scaleY(0.12); }
+}
+
+@keyframes sf-bot-tip {
+  0%, 100% { opacity: 0.55; transform: translateX(-50%) scale(0.9); }
+  50%      { opacity: 1;    transform: translateX(-50%) scale(1.1); }
+}
+
+/* On phones, lift the bot clear of the fixed bottom navigation bar. */
+@media (max-width: 1023px) {
+  .sf-bot {
+    bottom: calc(4rem + env(safe-area-inset-bottom));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sf-bot,
+  .sf-bot-avatar,
+  .sf-bot-bubble,
+  .sf-bot-antenna-tip,
+  .sf-bot-eye {
+    animation: none !important;
+  }
+  .sf-bot {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Hero: a short cream banner ---------- */
+.sf-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 88% 16%, var(--sf-hero-glow), transparent 22rem),
+    linear-gradient(115deg, var(--sf-gold-wash), var(--sf-cream) 55%, var(--sf-hero-base));
+  border-bottom: 1px solid var(--sf-line);
+}
+
+.sf-hero-video-card {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid var(--sf-gold-line);
+  border-radius: 0;
+  background: var(--sf-surface);
+  box-shadow: 0 18px 40px oklch(0.4 0.05 70 / 12%);
+}
+
+.sf-hero-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.sf-hero-frame {
+  border: 1px solid var(--sf-gold-line);
+  border-radius: 1.25rem;
+  background: oklch(1 0 0 / 76%);
+  box-shadow: 0 18px 40px oklch(0.4 0.05 70 / 8%);
+}
+
+.sf-line-mask {
+  display: block;
+  padding-bottom: 0.06em;
+}
+
+.sf-line {
+  display: block;
+  animation: sf-line-rise 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes sf-line-rise {
+  from { opacity: 0; transform: translateY(0.5em); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.sf-fade-up { animation: sf-fade-rise 620ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@keyframes sf-fade-rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.sf-stat {
+  border: 1px solid var(--sf-line);
+  border-radius: 0.9rem;
+  background: var(--sf-surface);
+  transition: border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
+}
+
+.sf-stat:hover {
+  border-color: var(--sf-gold-line);
+  box-shadow: 0 10px 22px oklch(0.4 0.05 70 / 8%);
+  transform: translateY(-2px);
+}
+
+/* ---------- Product cards ---------- */
+.sf-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--sf-line);
+  border-radius: 0.75rem;
+  background: var(--sf-surface);
+  box-shadow: 0 1px 2px oklch(0.3 0.03 60 / 4%);
+  transition: border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
+}
+
+.sf-card:hover,
+.sf-card:focus-within {
+  border-color: var(--sf-gold-line);
+  box-shadow: 0 14px 30px oklch(0.4 0.05 70 / 12%);
+  transform: translateY(-3px);
+}
+
+.sf-card-media {
+  position: relative;
+  overflow: hidden;
+  background: var(--sf-cream-soft);
+}
+
+.sf-card-media img {
+  transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sf-card:hover .sf-card-media img {
+  transform: scale(1.045);
+}
+
+.sf-card-sheen .sf-card-media::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 40%, oklch(1 0 0 / 22%) 50%, transparent 60%);
+  content: '';
+  transform: translateX(-130%);
+  transition: transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.sf-card-sheen:hover .sf-card-media::after {
+  transform: translateX(130%);
+}
+
+/* ---- Basket count ----
+ * The number of pieces in the basket, pinned to the top-right of the basket
+ * button.
+ *
+ * Deliberately self-contained: a solid accent-filled pill with white digits,
+ * and a ring drawn in the page background colour. It must read on BOTH header
+ * skins — the maroon button it was originally written for, and the light
+ * Apple-style bar the storefront now uses — so nothing here is allowed to
+ * depend on what is behind it. A gold-on-maroon scheme looked well on the old
+ * button and vanished on the new one, which is exactly why the colours are
+ * fixed rather than inherited. */
+.sf-count {
+  position: absolute;
+  top: -0.4rem;
+  right: -0.4rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  padding-inline: 0.35rem;
+  border-radius: 999px;
+  background: var(--ap-accent, var(--sf-maroon));
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  /* The ring is what separates the pill from both the button edge and the
+     header behind it, so it is painted in the page colour rather than white. */
+  box-shadow: 0 0 0 2px var(--ap-page, #fbfbfd), 0 1px 3px rgb(0 0 0 / 22%);
+  pointer-events: none;
+  transform: translateZ(0);
+}
+
+/* Two or more digits: the pill widens to fit, but the type only shrinks a
+   little so the whole number still reads at a glance. */
+.sf-count-many {
+  font-size: 0.66rem;
+  letter-spacing: -0.02em;
+}
+
+/* ---------- Buttons & chips ---------- */
+.sf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  transition: background 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.sf-btn:active { transform: translateY(1px); }
+
+/* Solid maroon: the primary shop action (basket, place order, explore). */
+.sf-btn-gold {
+  background: var(--sf-maroon);
+  color: #fff;
+  box-shadow: 0 6px 16px oklch(0.36 0.14 22 / 20%);
+}
+
+.sf-btn-gold:hover {
+  background: var(--sf-maroon-deep);
+  box-shadow: 0 10px 22px oklch(0.36 0.14 22 / 28%);
+  transform: translateY(-1px);
+}
+
+/* Outlined, on white: the secondary action. */
+.sf-btn-ghost {
+  border: 1px solid var(--sf-line-strong);
+  background: var(--sf-surface);
+  color: var(--sf-heading);
+}
+
+.sf-btn-ghost:hover {
+  border-color: var(--sf-gold-deep);
+  background: var(--sf-gold-wash);
+  color: var(--sf-maroon);
+}
+
+.sf-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border: 1px solid var(--sf-line-strong);
+  border-radius: 999px;
+  background: var(--sf-surface);
+  padding: 0.24rem 0.6rem;
+  font-size: 0.68rem;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  color: var(--sf-heading);
+  transition: border-color 160ms ease, background 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.sf-chip:hover {
+  border-color: var(--sf-gold-deep);
+  color: var(--sf-maroon);
+  transform: translateY(-1px);
+}
+
+.sf-chip[data-active='true'] {
+  border-color: var(--sf-maroon);
+  background: var(--sf-maroon);
+  color: #fff;
+}
+
+.sf-chip-count {
+  opacity: 0.6;
+  font-variant-numeric: tabular-nums;
+}
+
+.sf-chip[data-active='true'] .sf-chip-count { opacity: 0.8; }
+
+/* Round "shop by" shortcuts, as every counter site uses. */
+.sf-circle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.sf-circle-ring {
+  position: relative;
+  display: flex;
+  width: 5.5rem;
+  height: 5.5rem;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 2px solid var(--sf-gold-line);
+  border-radius: 999px;
+  background: var(--sf-cream-soft);
+  transition: border-color 200ms ease, transform 200ms ease, box-shadow 200ms ease;
+}
+
+.sf-circle:hover .sf-circle-ring {
+  border-color: var(--sf-gold-deep);
+  box-shadow: 0 12px 24px oklch(0.4 0.05 70 / 14%);
+  transform: translateY(-3px);
+}
+
+/* ---------- Section furniture ---------- */
+.sf-trust-strip {
+  background: var(--sf-cream);
+  border-top: 1px solid var(--sf-line);
+  border-bottom: 1px solid var(--sf-line);
+}
+
+.sf-band { background: var(--sf-cream); }
+.sf-band-gold { background: linear-gradient(180deg, var(--sf-gold-wash), var(--sf-cream)); }
+
+/* Live indicator shared with the admin order feed. */
+.sf-live-dot {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: oklch(0.6 0.14 150);
+}
+
+/* ---------- Scroll reveal ----------
+ * Elements rise into place once they enter the viewport. Content stays visible
+ * unless the JS hook has armed the pass (`.sf-reveal-ready` on <html>), so a
+ * no-JS load never leaves a blank page. */
+.sf-reveal-ready [data-reveal] {
+  opacity: 0;
+  will-change: opacity, transform;
+  transition:
+    opacity 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sf-reveal-ready [data-reveal='up'] { transform: translateY(20px); }
+.sf-reveal-ready [data-reveal='left'] { transform: translateX(-20px); }
+.sf-reveal-ready [data-reveal='right'] { transform: translateX(20px); }
+.sf-reveal-ready [data-reveal='scale'] { transform: scale(0.97); }
+.sf-reveal-ready [data-reveal='rise'] { transform: translateY(28px) scale(0.985); }
+
+.sf-reveal-ready [data-reveal='wipe'] {
+  opacity: 0;
+  clip-path: inset(0 0 100% 0);
+  transform: translateY(10px);
+  transition:
+    opacity 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    clip-path 800ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sf-reveal-ready [data-reveal].sf-in {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 0 0 0);
+}
+
+@media (min-width: 768px) {
+  .sf-reveal-ready [data-reveal='up'] { transform: translateY(28px); }
+  .sf-reveal-ready [data-reveal='left'] { transform: translateX(-28px); }
+  .sf-reveal-ready [data-reveal='right'] { transform: translateX(28px); }
+}
+
+/* Parallax layers: the hook writes the transform; this is only the GPU hint. */
+[data-parallax] {
+  will-change: transform;
+}
+
+/* The reading-progress bar, fixed to the very top of the viewport. */
+.sf-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  width: 100%;
+  height: 2px;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--sf-gold-deep), var(--sf-gold-ink));
+  pointer-events: none;
+}
+
+/* ---------- Cart drawer ---------- */
+@keyframes sf-slide-right {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes sf-fade { from { opacity: 0; } to { opacity: 1; } }
+
+.sf-drawer { animation: sf-slide-right 180ms ease-out both; }
+.sf-scrim { animation: sf-fade 160ms ease both; }
+
+/* ---------- Admin: realtime order toasts ---------- */
+@keyframes sf-toast-in {
+  from { opacity: 0; transform: translateY(-14px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.sf-toast { animation: sf-toast-in 340ms cubic-bezier(0.34, 1.4, 0.64, 1) both; }
+
+@keyframes sf-bell-swing {
+  0%, 100% { transform: rotate(0deg); }
+  15% { transform: rotate(13deg); }
+  35% { transform: rotate(-11deg); }
+  55% { transform: rotate(7deg); }
+  75% { transform: rotate(-4deg); }
+}
+
+.sf-bell-ringing { animation: sf-bell-swing 1.1s ease-in-out 2; transform-origin: 50% 20%; }
+
+/* ---------- Order tracking timeline ---------- */
+.sf-timeline-fill {
+  transition: width 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sf-drawer,
+  .sf-scrim,
+  .sf-toast,
+  .sf-bell-ringing,
+  .sf-line,
+  .sf-fade-up,
+  .sf-offer-card,
+  .sf-offer-card::before,
+  .sf-offer-card-amount {
+    animation: none !important;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+  [data-parallax] {
+    transform: none !important;
+  }
+  .sf-scroll-progress {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Storefront · Sharing a piece
+   ========================================================================== */
+
+.sf-share-mark {
+  display: block;
+  flex-shrink: 0;
+}
+
+.sf-share-panel {
+  left: 0;
+  right: auto;
+}
+
+/* ==========================================================================
+   Admin · Orders screen
+   ========================================================================== */
+
+@keyframes order-need-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 oklch(0.72 0.11 78 / 0%); }
+  50% { box-shadow: 0 0 0 6px oklch(0.72 0.11 78 / 14%); }
+}
+
+.order-attention {
+  animation: order-need-pulse 2.6s ease-in-out infinite;
+}
+
+@keyframes order-edge-draw {
+  from { transform: scaleY(0); opacity: 0; }
+  to { transform: scaleY(1); opacity: 1; }
+}
+
+.order-edge {
+  position: absolute;
+  top: 0.6rem;
+  bottom: 0.6rem;
+  left: 0;
+  width: 3px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--gold), oklch(0.72 0.11 78 / 35%));
+  transform-origin: top;
+  animation: order-edge-draw 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.order-row {
+  position: relative;
+  transition:
+    border-color 200ms ease,
+    background 200ms ease,
+    box-shadow 200ms ease,
+    transform 200ms ease;
+}
+
+.order-row:hover {
+  border-color: oklch(0.72 0.105 78 / 45%);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.order-row[data-open='true'] {
+  border-color: oklch(0.72 0.105 78 / 55%);
+  box-shadow: var(--shadow-md);
+}
+
+.order-tab {
+  transition: background 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.order-tab:hover { transform: translateY(-1px); }
+
+.order-tab[data-active='true'] {
+  border-color: transparent;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  box-shadow: 0 8px 18px oklch(0.36 0.14 22 / 22%);
+}
+
+.order-age[data-urgent='true'] {
+  background: var(--warn-soft);
+  color: var(--warn);
+  font-weight: 600;
+}
+
+@keyframes order-detail-open {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.order-detail { animation: order-detail-open 260ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .order-attention,
+  .order-edge,
+  .order-detail {
+    animation: none !important;
+  }
+  .order-row:hover { transform: none; }
+}
+
+/* ==========================================================================
+   Admin · Notification bell
+   ========================================================================== */
+
+@keyframes bell-halo {
+  0%, 100% { box-shadow: 0 0 0 0 oklch(0.72 0.11 78 / 45%); }
+  60% { box-shadow: 0 0 0 8px oklch(0.72 0.11 78 / 0%); }
+}
+
+.bell-unseen {
+  animation: bell-halo 2.4s ease-out infinite;
+}
+
+@keyframes bell-badge-in {
+  from { transform: scale(0.4); opacity: 0; }
+  60% { transform: scale(1.12); opacity: 1; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.bell-badge {
+  animation: bell-badge-in 320ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes bell-item-in {
+  from { opacity: 0; transform: translateX(8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.bell-item { animation: bell-item-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+.bell-item[data-unread='true'] {
+  background: linear-gradient(90deg, oklch(0.72 0.11 78 / 9%), transparent 60%);
+}
+
+.bell-item[data-unread='true']::before {
+  position: absolute;
+  top: 0.55rem;
+  bottom: 0.55rem;
+  left: 0;
+  width: 3px;
+  border-radius: 999px;
+  background: var(--gold);
+  content: '';
+}
+
+@keyframes bell-panel-in {
+  from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.bell-panel {
+  animation: bell-panel-in 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: top right;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bell-unseen,
+  .bell-badge,
+  .bell-item,
+  .bell-panel {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   Storefront · Product photo gallery
+   --------------------------------------------------------------------------
+   The large photo, its arrows and the thumbnail strip. Shown only when a piece
+   has more than one photo.
+   ========================================================================== */
+
+.sf-gallery-arrow {
+  position: absolute;
+  top: 50%;
+  display: flex;
+  width: 2.25rem;
+  height: 2.25rem;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(-50%);
+  border: 1px solid var(--sf-line);
+  border-radius: 999px;
+  background: oklch(1 0 0 / 92%);
+  color: var(--sf-heading);
+  box-shadow: 0 6px 16px oklch(0.4 0.05 70 / 14%);
+  opacity: 0;
+  transition: opacity 180ms ease, border-color 160ms ease, background 160ms ease, color 160ms ease;
+}
+
+.sf-gallery-arrow:hover:not(:disabled) {
+  border-color: var(--sf-gold-deep);
+  background: var(--sf-gold-wash);
+  color: var(--sf-maroon);
+}
+
+.sf-gallery-arrow:disabled {
+  cursor: not-allowed;
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.sf-card-media:hover .sf-gallery-arrow,
+.group:hover .sf-gallery-arrow,
+[role='group']:hover .sf-gallery-arrow,
+[role='group']:focus-within .sf-gallery-arrow {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .sf-gallery-arrow {
+    opacity: 1;
+  }
+  .sf-gallery-arrow:disabled {
+    opacity: 0.3;
+  }
+}
+
+/* ==========================================================================
+   Storefront · Selling sections
+   --------------------------------------------------------------------------
+   Sideways shelves, "shop in budget" tiles, the wide notice strip and the
+   promise cards.
+   ========================================================================== */
+
+.sf-link-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-bottom: 1px solid var(--sf-gold-line);
+  padding-bottom: 0.15rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--sf-maroon);
+  transition: border-color 160ms ease, gap 160ms ease;
+}
+
+.sf-link-all:hover {
+  border-color: var(--sf-gold-deep);
+  gap: 0.6rem;
+}
+
+.sf-rail-arrow {
+  display: inline-flex;
+  width: 2.25rem;
+  height: 2.25rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--sf-line-strong);
+  border-radius: 999px;
+  background: var(--sf-surface);
+  color: var(--sf-heading);
+  transition: border-color 160ms ease, background 160ms ease, color 160ms ease;
+}
+
+.sf-rail-arrow:hover:not(:disabled) {
+  border-color: var(--sf-gold-deep);
+  background: var(--sf-gold-wash);
+  color: var(--sf-maroon);
+}
+
+.sf-rail-arrow:disabled {
+  cursor: not-allowed;
+  opacity: 0.35;
+}
+
+.sf-band-tile {
+  display: flex;
+  width: 8.75rem;
+  flex-direction: column;
+  align-items: flex-start;
+  border: 1px solid var(--sf-line);
+  border-radius: 0.75rem;
+  background: var(--sf-surface);
+  padding: 0.8rem 0.9rem;
+  text-align: left;
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.sf-band-tile:hover {
+  border-color: var(--sf-gold-line);
+  box-shadow: 0 12px 26px oklch(0.4 0.05 70 / 11%);
+  transform: translateY(-2px);
+}
+
+.sf-band-tile[data-active='true'] {
+  border-color: var(--sf-maroon);
+  background: var(--sf-maroon);
+}
+
+.sf-band-tile[data-active='true'] span {
+  color: #fff !important;
+}
+
+.sf-band-tile[data-active='true'] svg {
+  color: var(--sf-gold-ink) !important;
+}
+
+/* ---------- Counter notice ---------- */
+.sf-counter-banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid var(--sf-gold-line);
+  border-radius: 1rem;
+  background:
+    radial-gradient(circle at 92% 20%, oklch(0.9 0.06 84 / 60%), transparent 18rem),
+    linear-gradient(120deg, var(--sf-gold-wash), var(--sf-surface) 60%);
+  box-shadow: 0 14px 32px oklch(0.4 0.05 70 / 9%);
+}
+
+.sf-counter-banner::after {
+  position: absolute;
+  top: -5rem;
+  right: -4rem;
+  width: 15rem;
+  height: 15rem;
+  border: 1px solid oklch(0.7 0.115 72 / 16%);
+  border-radius: 999px;
+  content: '';
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Storefront · Motion layer
+   ========================================================================== */
+
+
+/* ---------- 0. Stagger helper ----------
+   Any element can take an inline delay:  style={{ '--d': '120ms' }}
+   Used by the reveal, the hero entrance and the grid cards below. */
+[data-reveal] { transition-delay: var(--d, 0ms); }
+
+/* ---------- 1. Page entrance ---------- */
+@keyframes sf-page-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.sf-page-in { animation: sf-page-in 700ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* ---------- 2. Gold shimmer text (headings, prices, brand name) ---------- */
+.sf-shine-text {
+  background: linear-gradient(
+    100deg,
+    var(--sf-maroon) 0%,
+    var(--sf-maroon) 38%,
+    oklch(0.72 0.13 78) 48%,
+    oklch(0.9 0.1 88) 50%,
+    oklch(0.72 0.13 78) 52%,
+    var(--sf-maroon) 62%,
+    var(--sf-maroon) 100%
+  );
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: sf-text-shine 6s ease-in-out infinite;
+}
+@keyframes sf-text-shine {
+  0% { background-position: 120% 0; }
+  45%, 100% { background-position: -120% 0; }
+}
+
+/* ---------- 3. Hero entrance: children rise one after another ---------- */
+.sf-hero-stagger > * {
+  animation: sf-fade-rise 800ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.sf-hero-stagger > *:nth-child(1) { animation-delay: 80ms; }
+.sf-hero-stagger > *:nth-child(2) { animation-delay: 220ms; }
+.sf-hero-stagger > *:nth-child(3) { animation-delay: 360ms; }
+.sf-hero-stagger > *:nth-child(4) { animation-delay: 500ms; }
+.sf-hero-stagger > *:nth-child(n + 5) { animation-delay: 640ms; }
+
+/* Slow breathing zoom on a hero photo or video. */
+@keyframes sf-kenburns {
+  from { transform: scale(1) translate3d(0, 0, 0); }
+  to { transform: scale(1.08) translate3d(-1.2%, -1%, 0); }
+}
+.sf-kenburns { animation: sf-kenburns 18s ease-in-out infinite alternate; }
+
+/* ---------- 4. Floating gold dust in the hero ----------
+   Markup: <div class="sf-dust" aria-hidden><span/><span/>... (10-14 spans) */
+.sf-dust {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.sf-dust span {
+  position: absolute;
+  bottom: -12px;
+  left: var(--x, 50%);
+  width: var(--s, 5px);
+  height: var(--s, 5px);
+  border-radius: 50%;
+  background: radial-gradient(circle, oklch(0.93 0.1 88), oklch(0.78 0.12 80) 60%, transparent 70%);
+  opacity: 0;
+  animation: sf-dust-rise var(--t, 12s) linear var(--dl, 0s) infinite;
+}
+.sf-dust span:nth-child(1) { --x: 6%; --s: 4px; --t: 13s; --dl: 0s; }
+.sf-dust span:nth-child(2) { --x: 15%; --s: 6px; --t: 17s; --dl: 2s; }
+.sf-dust span:nth-child(3) { --x: 24%; --s: 3px; --t: 11s; --dl: 5s; }
+.sf-dust span:nth-child(4) { --x: 33%; --s: 5px; --t: 15s; --dl: 1s; }
+.sf-dust span:nth-child(5) { --x: 42%; --s: 4px; --t: 14s; --dl: 7s; }
+.sf-dust span:nth-child(6) { --x: 51%; --s: 7px; --t: 19s; --dl: 3s; }
+.sf-dust span:nth-child(7) { --x: 60%; --s: 3px; --t: 12s; --dl: 6s; }
+.sf-dust span:nth-child(8) { --x: 69%; --s: 5px; --t: 16s; --dl: 0.5s; }
+.sf-dust span:nth-child(9) { --x: 77%; --s: 4px; --t: 13s; --dl: 4s; }
+.sf-dust span:nth-child(10) { --x: 85%; --s: 6px; --t: 18s; --dl: 8s; }
+.sf-dust span:nth-child(11) { --x: 92%; --s: 3px; --t: 11s; --dl: 2.5s; }
+.sf-dust span:nth-child(12) { --x: 48%; --s: 4px; --t: 14s; --dl: 9s; }
+@keyframes sf-dust-rise {
+  0% { transform: translate3d(0, 0, 0) scale(0.6); opacity: 0; }
+  12% { opacity: 0.85; }
+  50% { transform: translate3d(14px, -45vh, 0) scale(1); }
+  100% { transform: translate3d(-10px, -95vh, 0) scale(0.7); opacity: 0; }
+}
+
+/* ---------- 5. Sparkle: a twinkling four-point star ----------
+   Place <span class="sf-sparkle" style="top:..;left:.."/> over a hero image,
+   a price tag or a heading. */
+.sf-sparkle {
+  position: absolute;
+  width: var(--sz, 14px);
+  height: var(--sz, 14px);
+  background: oklch(0.95 0.09 90);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  filter: drop-shadow(0 0 4px oklch(0.85 0.12 85));
+  opacity: 0;
+  pointer-events: none;
+  animation: sf-twinkle 3.4s ease-in-out var(--dl, 0s) infinite;
+}
+@keyframes sf-twinkle {
+  0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+  40% { opacity: 1; transform: scale(1) rotate(45deg); }
+  60% { opacity: 0.9; transform: scale(0.8) rotate(90deg); }
+}
+
+/* Gentle float for a single decorative piece. */
+@keyframes sf-bob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-9px) rotate(1.2deg); }
+}
+.sf-float { animation: sf-bob 6s ease-in-out infinite; }
+
+/* ---------- 6. Buttons: a light sweep across the maroon button ---------- */
+.sf-btn-gold { position: relative; overflow: hidden; isolation: isolate; }
+.sf-btn-gold::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 30%, oklch(1 0 0 / 28%) 50%, transparent 70%);
+  transform: translateX(-130%);
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  content: '';
+}
+.sf-btn-gold:hover::after { transform: translateX(130%); }
+
+/* A slow attention pulse for the one primary call to action on a screen. */
+@keyframes sf-cta-pulse {
+  0%, 100% { box-shadow: 0 6px 16px oklch(0.36 0.14 22 / 20%), 0 0 0 0 oklch(0.72 0.13 78 / 45%); }
+  60% { box-shadow: 0 6px 16px oklch(0.36 0.14 22 / 20%), 0 0 0 12px oklch(0.72 0.13 78 / 0%); }
+}
+.sf-cta-pulse { animation: sf-cta-pulse 2.8s ease-out infinite; }
+
+/* ---------- 7. Links: gold underline that draws in ---------- */
+.sf-underline {
+  position: relative;
+  display: inline-block;
+}
+.sf-underline::after {
+  position: absolute;
+  right: 0;
+  bottom: -3px;
+  left: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--sf-gold-deep), var(--sf-gold));
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+  content: '';
+}
+.sf-underline:hover::after,
+.sf-underline[aria-current='page']::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* ---------- 8. Product cards: gold frame, spotlight and quick-action bar ----------
+   Add the class `sf-card-lux` next to `sf-card`. The hook in
+   storefront-motion.tsx writes --mx/--my so the spotlight follows the pointer. */
+.sf-card-lux { --mx: 50%; --my: 50%; }
+
+.sf-card-lux::before {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  background: radial-gradient(
+    18rem circle at var(--mx) var(--my),
+    oklch(0.95 0.07 88 / 38%),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 300ms ease;
+  content: '';
+  pointer-events: none;
+}
+.sf-card-lux:hover::before { opacity: 1; }
+
+/* A thin gold frame that fades in around the card. */
+.sf-card-lux::after {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px transparent;
+  transition: box-shadow 320ms ease;
+  content: '';
+  pointer-events: none;
+}
+.sf-card-lux:hover::after { box-shadow: inset 0 0 0 1px var(--sf-gold-deep); }
+
+/* Bar that slides up over the bottom of the photo: put the "Add to basket" or
+   "Quick view" control inside `.sf-card-cta`, inside `.sf-card-media`. */
+.sf-card-cta {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 3;
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  padding: 0.75rem;
+  background: linear-gradient(0deg, oklch(0.2 0.03 40 / 55%), transparent);
+  transform: translateY(100%);
+  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sf-card:hover .sf-card-cta,
+.sf-card:focus-within .sf-card-cta { transform: translateY(0); }
+@media (hover: none) { .sf-card-cta { transform: none; } }
+
+/* ---------- 9. Image curtain reveal ----------
+   Wrap an <img> in `.sf-img-reveal` and give the wrapper data-reveal="up". */
+.sf-img-reveal { position: relative; overflow: hidden; }
+.sf-img-reveal img {
+  transform: scale(1.18);
+  transition: transform 1400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sf-img-reveal::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--sf-gold-wash), var(--sf-cream-soft));
+  transform-origin: right;
+  transition: transform 1000ms cubic-bezier(0.77, 0, 0.18, 1);
+  content: '';
+  pointer-events: none;
+}
+.sf-reveal-ready .sf-img-reveal:not(.sf-in) img { transform: scale(1.18); }
+.sf-img-reveal.sf-in img { transform: scale(1); }
+.sf-img-reveal.sf-in::after { transform: scaleX(0); }
+
+/* ---------- 10. Ornamental divider that draws itself ----------
+   <div class="sf-ornament" data-reveal="up"><i/></div> */
+.sf-ornament {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 1.5rem;
+  margin-block: 1.5rem;
+}
+.sf-ornament::before,
+.sf-ornament::after {
+  display: block;
+  width: min(30%, 11rem);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--sf-gold-deep));
+  transform: scaleX(0);
+  transition: transform 1100ms cubic-bezier(0.22, 1, 0.36, 1) 150ms;
+  content: '';
+}
+.sf-ornament::before { transform-origin: right; }
+.sf-ornament::after {
+  background: linear-gradient(270deg, transparent, var(--sf-gold-deep));
+  transform-origin: left;
+}
+.sf-ornament i {
+  width: 9px;
+  height: 9px;
+  margin-inline: 0.9rem;
+  background: var(--sf-gold-deep);
+  transform: rotate(45deg) scale(0);
+  transition: transform 700ms cubic-bezier(0.34, 1.56, 0.64, 1) 650ms;
+}
+.sf-ornament.sf-in::before,
+.sf-ornament.sf-in::after { transform: scaleX(1); }
+.sf-ornament.sf-in i { transform: rotate(45deg) scale(1); }
+.sf-reveal-ready .sf-ornament[data-reveal] { transform: none; }
+
+/* ---------- 11. Sliding marquee for the trust strip or press logos ----------
+   <div class="sf-marquee"><div class="sf-marquee-track">...items... (duplicate the set once)</div></div> */
+.sf-marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.sf-marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 3rem;
+  animation: sf-marquee 38s linear infinite;
+}
+.sf-marquee:hover .sf-marquee-track { animation-play-state: paused; }
+@keyframes sf-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ---------- 12. Header: gains a soft shadow after scrolling ----------
+   No backdrop blur is applied here: the header is sticky, so blurring it meant
+   that whatever the reader scrolled underneath came through permanently smeared
+   behind the logo and nav. A solid header that simply lifts off the page with a
+   shadow reads cleaner and costs the browser no compositing on every frame. */
+.sf-header { transition: box-shadow 300ms ease, background 300ms ease; }
+.sf-header[data-scrolled='true'] {
+  background: var(--sf-surface);
+  box-shadow: 0 1px 0 var(--sf-line), 0 10px 30px oklch(0.4 0.05 70 / 12%);
+}
+
+/* ---------- 13. Cart, wishlist and badge micro-interactions ---------- */
+@keyframes sf-pop {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.35); }
+  70% { transform: scale(0.92); }
+  100% { transform: scale(1); }
+}
+.sf-pop { animation: sf-pop 480ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+/* Wishlist heart: set data-on="true" when saved. */
+.sf-heart svg { transition: transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1), fill 200ms ease, color 200ms ease; }
+.sf-heart:hover svg { transform: scale(1.18); }
+.sf-heart[data-on='true'] svg { color: var(--sf-maroon); fill: var(--sf-maroon); animation: sf-pop 480ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+/* The "item added" fly-to-cart ping, rendered at the button. */
+@keyframes sf-ping {
+  0% { transform: scale(0.6); opacity: 0.7; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+.sf-ping::after {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--sf-gold);
+  border-radius: inherit;
+  animation: sf-ping 700ms ease-out both;
+  content: '';
+  pointer-events: none;
+}
+
+/* ---------- 14. Number counters / stat tiles ---------- */
+.sf-stat { position: relative; overflow: hidden; }
+.sf-stat::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 40%, oklch(0.95 0.07 88 / 45%) 50%, transparent 60%);
+  transform: translateX(-130%);
+  transition: transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
+  content: '';
+  pointer-events: none;
+}
+.sf-stat:hover::after { transform: translateX(130%); }
+
+/* ---------- 15. Round category shortcuts: slow orbit ring on hover ---------- */
+.sf-circle-ring::after {
+  position: absolute;
+  inset: 3px;
+  border: 1px dashed var(--sf-gold-deep);
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 250ms ease;
+  content: '';
+  pointer-events: none;
+}
+.sf-circle:hover .sf-circle-ring::after {
+  opacity: 0.8;
+  animation: sf-spin 14s linear infinite;
+}
+@keyframes sf-spin { to { transform: rotate(360deg); } }
+.sf-circle-ring img { transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1); }
+.sf-circle:hover .sf-circle-ring img { transform: scale(1.12); }
+
+/* ---------- 16. Loading skeleton in cream and gold ---------- */
+.sf-route-loader {
+  display: grid;
+  min-height: 100vh;
+  min-height: 100svh;
+  align-content: center;
+  justify-items: center;
+  gap: 0.75rem;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 43%, oklch(0.83 0.11 82 / 12%), transparent 34rem),
+    var(--sf-canvas);
+  color: var(--sf-heading);
+}
+.sf-loader-emblem {
+  position: relative;
+  display: grid;
+  width: 5.5rem;
+  height: 5.5rem;
+  place-items: center;
+  margin-bottom: 0.5rem;
+  color: var(--sf-gold-deep);
+}
+.sf-loader-orbit {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--sf-gold-line);
+  border-top-color: var(--sf-maroon);
+  border-radius: 50%;
+  animation: sf-loader-spin 1.15s linear infinite;
+}
+.sf-loader-gem {
+  animation: sf-loader-breathe 1.5s ease-in-out infinite;
+}
+.sf-loader-name {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-align: center;
+}
+.sf-loader-caption {
+  color: var(--sf-muted);
+  font-size: 0.75rem;
+}
+.sf-loader-track {
+  position: relative;
+  display: block;
+  width: 8rem;
+  height: 2px;
+  margin-top: 0.75rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--sf-gold-line);
+}
+.sf-loader-progress {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 42%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--sf-maroon), var(--sf-gold));
+  animation: sf-loader-sweep 1.35s ease-in-out infinite;
+}
+@keyframes sf-loader-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes sf-loader-breathe {
+  0%, 100% { transform: scale(0.94); opacity: 0.78; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+@keyframes sf-loader-sweep {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(250%); }
+}
+.sf-skeleton {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background: var(--sf-cream-soft);
+}
+.sf-skeleton::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, oklch(0.97 0.05 88 / 80%), transparent);
+  transform: translateX(-100%);
+  animation: shimmer 1.5s infinite;
+  content: '';
+}
+
+/* ---------- 17. Page-to-page and drawer polish ---------- */
+.sf-drawer { animation-duration: 420ms; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+.sf-scrim { animation-duration: 300ms; }
+
+/* Grid cards cascade in when their section is revealed. */
+.sf-grid-cascade > * { transition-delay: calc(var(--i, 0) * 70ms); }
+
+/* ---------- Reduced motion: everything above stands still ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .sf-page-in,
+  .sf-shine-text,
+  .sf-hero-stagger > *,
+  .sf-kenburns,
+  .sf-dust span,
+  .sf-sparkle,
+  .sf-float,
+  .sf-cta-pulse,
+  .sf-marquee-track,
+  .sf-pop,
+  .sf-heart[data-on='true'] svg,
+  .sf-ping::after,
+  .sf-circle:hover .sf-circle-ring::after,
+  .sf-skeleton::after,
+  .sf-loader-orbit,
+  .sf-loader-gem,
+  .sf-loader-progress {
+    animation: none !important;
+  }
+  .sf-loader-progress {
+    left: 29%;
+    width: 42%;
+  }
+  .sf-shine-text {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+    color: var(--sf-maroon);
+  }
+  .sf-dust, .sf-sparkle { display: none; }
+  .sf-card-cta { transform: none; }
+  .sf-img-reveal img { transform: none !important; }
+  .sf-img-reveal::after { display: none; }
+  .sf-ornament::before, .sf-ornament::after { transform: scaleX(1) !important; }
+  .sf-ornament i { transform: rotate(45deg) scale(1) !important; }
+}
+/* ==========================================================================
+   Storefront · Apple-style interface layer
+   --------------------------------------------------------------------------
+   A deliberate re-skin of the storefront in the idiom of apple.com:
+
+     · one neutral type family at several weights, with tight display tracking
+     · very generous vertical rhythm and narrow, centred reading columns
+     · plain near-white surfaces instead of borders; separation comes from
+       contrast and a soft shadow, never from a hairline
+     · fully-rounded ("pill") controls, with the quiet-grey secondary button
+     · frosted-glass sticky navigation that reacts to the page scroll
+
+   This section is appended last on purpose: it is the newest skin for the
+   storefront, so it must win over the earlier `sf-*` rules at equal
+   specificity. Nothing above is deleted — the old classes still stand, this
+   just re-interprets the ones the storefront actually renders.
+   ========================================================================== */
+
+:root {
+  /* Near-white surfaces, read as "no colour" rather than as a cream tint. */
+  --ap-page: #fbfbfd;
+  --ap-panel: #f5f5f7;
+  --ap-surface: #ffffff;
+  --ap-ink: #1d1d1f;
+  --ap-ink-soft: #424245;
+  /* Apple's secondary grey: the exact ratio they use for captions. */
+  --ap-grey: #6e6e73;
+  --ap-line: #d2d2d7;
+  --ap-link: #0066cc;
+
+  /* The one brand accent, kept from the shop's maroon so the storefront still
+     belongs to the jeweller rather than to a generic template. */
+  --ap-accent: var(--sf-maroon);
+  --ap-accent-deep: var(--sf-maroon-deep);
+
+  /* Softer, tighter shadows than the desk UI uses: light diffusion, no ring. */
+  --ap-shadow: 0 4px 14px rgb(0 0 0 / 5%);
+  --ap-shadow-lift: 0 12px 32px rgb(0 0 0 / 9%);
+  --ap-shadow-card: 0 2px 8px rgb(0 0 0 / 4%);
+
+  --ap-pill: 980px;
+  --ap-radius: 18px;
+  --ap-radius-lg: 28px;
+
+  /* The reading column. Apple never lets body text run the full page width. */
+  --ap-column: 64rem;
+  --ap-gutter: 1.25rem;
+
+  /* How much air each section gets. Big, and bigger on a desktop. */
+  --ap-section: 4.5rem;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --ap-gutter: 3rem;
+    --ap-section: 7.5rem;
+  }
+}
+
+/* ---------- The canvas ---------- */
+.sf-canvas {
+  background: var(--ap-page);
+  color: var(--ap-ink-soft);
+  letter-spacing: -0.01em;
+}
+
+/* Headings: one neutral sans at a heavy weight with tight tracking. This is
+   the single change that makes the page read instantly as Apple rather than
+   as a small-business site — the serif is dropped entirely. */
+.sf-canvas h1,
+.sf-canvas h2,
+.sf-canvas h3 {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: var(--ap-ink);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.08;
+}
+
+.sf-canvas h1 {
+  letter-spacing: -0.028em;
+  line-height: 1.05;
+}
+
+/* Apple's reading measure: a narrow, centred column and a comfortable
+   line-height, so long copy is never a wall of full-width text. */
+.sf-canvas p,
+.sf-canvas li,
+.sf-canvas dd,
+.sf-canvas dt {
+  line-height: 1.52;
+}
+
+/* The storefront's inline maroon styling is pushed to the neutral ink, so the
+   accent is reserved for links and the primary button only. */
+.sf-canvas [style*='--sf-heading'] {
+  color: var(--ap-ink) !important;
+}
+
+.sf-canvas [style*='--sf-muted'] {
+  color: var(--ap-grey) !important;
+}
+
+/* Apple writes these small labels as sentence case in a quiet grey. The
+   storefront marks them with `uppercase` plus wide tracking as utility classes
+   in the markup, so the treatment is neutralised centrally rather than at each
+   call site — one skin, readable in one place. Scoped to the storefront's own
+   label elements so it can never reach unrelated components. */
+.sf-canvas .sf-eyebrow,
+.sf-canvas section header > p,
+.sf-canvas section > div > p:first-child {
+  text-transform: none;
+  letter-spacing: -0.005em;
+}
+/* ---------- Rhythm: a real container and real section spacing ----------
+ * The vertical section air applies to in-flow sections only. The basket and
+ * saved-pieces drawers are rendered as direct children of `.sf-canvas` but are
+ * `position: fixed` overlays — without the `:not(.fixed)` guard this rule gave
+ * them 120px of top padding, which pushed the whole drawer down the screen. */
+.sf-canvas > section,
+.sf-canvas > div:not(.fixed) {
+  padding-block: var(--ap-section);
+}
+
+/* The utility strip, the trust strip and the bands are thin by design and must
+   not inherit the full section air. */
+.sf-topbar {
+  padding-block: 0.5rem !important;
+}
+
+.sf-trust-strip {
+  padding-block: 1.15rem !important;
+}
+
+/* Every banded section becomes the same soft grey panel Apple uses to break a
+   long white page into chapters. */
+.sf-band,
+.sf-band-gold {
+  background: var(--ap-panel);
+  border: 0 !important;
+}
+
+/* Horizontal gutters, applied to the sections that paint edge to edge. */
+.sf-canvas > section {
+  padding-inline: var(--ap-gutter);
+}
+
+/* Pictures sit in rounded, shadowed frames rather than hard rectangles. */
+.sf-hero-video-card {
+  border: 0;
+  border-radius: var(--ap-radius-lg);
+  box-shadow: var(--ap-shadow-lift);
+}
+
+.sf-card {
+  border: 0;
+  border-radius: var(--ap-radius);
+  box-shadow: var(--ap-shadow-card);
+}
+
+.sf-card:hover,
+.sf-card:focus-within {
+  border: 0;
+  box-shadow: var(--ap-shadow-lift);
+  transform: translateY(-4px);
+}
+
+/* The two flat panels on the boutique section: same treatment as a card. */
+.sf-counter-banner {
+  border: 0;
+  border-radius: var(--ap-radius-lg);
+  background: var(--ap-surface);
+  box-shadow: var(--ap-shadow);
+}
+
+.sf-counter-banner::after {
+  display: none;
+}
+
+/* ---------- The eyebrow label ---------- */
+/* Apple writes these as a small, quiet grey caption. The gold rule in front of
+   it is small-business furniture, so it goes. */
+.sf-eyebrow {
+  color: var(--ap-grey);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: none;
+}
+
+.sf-eyebrow::before {
+  display: none;
+}
+
+/* ---------- Buttons: pills, and only two of them ---------- */
+.sf-btn {
+  border-radius: var(--ap-pill);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  transition:
+    background 220ms cubic-bezier(0.28, 0.11, 0.32, 1),
+    color 220ms cubic-bezier(0.28, 0.11, 0.32, 1),
+    transform 220ms cubic-bezier(0.28, 0.11, 0.32, 1),
+    box-shadow 220ms cubic-bezier(0.28, 0.11, 0.32, 1);
+}
+
+.sf-btn:active {
+  transform: scale(0.97);
+}
+
+/* The primary action. Apple's own is a saturated blue; the shop's maroon takes
+   that role so the brand survives the re-skin. */
+.sf-btn-gold {
+  background: var(--ap-accent);
+  color: #fff;
+  box-shadow: none;
+}
+
+.sf-btn-gold:hover {
+  background: var(--ap-accent-deep);
+  box-shadow: var(--ap-shadow);
+  transform: none;
+}
+
+/* The quiet secondary: a light grey pill, exactly the "learn more" control. */
+.sf-btn-ghost {
+  border: 0;
+  background: rgb(0 0 0 / 5%);
+  color: var(--ap-ink);
+}
+
+.sf-btn-ghost:hover {
+  border: 0;
+  background: rgb(0 0 0 / 9%);
+  color: var(--ap-ink);
+  transform: none;
+}
+
+/* Chips and small round controls follow the same rule. */
+.sf-chip {
+  border-color: transparent;
+  background: var(--ap-panel);
+  color: var(--ap-ink);
+  border-radius: var(--ap-pill);
+}
+
+.sf-chip:hover {
+  border-color: transparent;
+  background: rgb(0 0 0 / 7%);
+  color: var(--ap-ink);
+  transform: none;
+}
+
+.sf-chip[data-active='true'] {
+  border-color: transparent;
+  background: var(--ap-ink);
+  color: #fff;
+}
+
+.sf-band-tile {
+  border: 0;
+  background: var(--ap-surface);
+  box-shadow: var(--ap-shadow-card);
+}
+
+.sf-band-tile[data-active='true'] {
+  border-color: transparent;
+  background: var(--ap-ink);
+}
+
+.sf-rail-arrow,
+.sf-gallery-arrow {
+  border-color: transparent;
+  background: #fff;
+  box-shadow: var(--ap-shadow-card);
+}
+
+.sf-rail-arrow:hover:not(:disabled),
+.sf-gallery-arrow:hover:not(:disabled) {
+  border-color: transparent;
+  background: #fff;
+  color: var(--ap-ink);
+}
+
+.sf-circle-ring {
+  border: 0;
+  background: var(--ap-panel);
+}
+
+.sf-circle:hover .sf-circle-ring {
+  border-color: transparent;
+  box-shadow: var(--ap-shadow-lift);
+}
+
+/* ---------- Links ---------- */
+.sf-link-all {
+  border-bottom: 0;
+  color: var(--ap-link);
+  font-weight: 400;
+  font-size: 0.85rem;
+}
+
+.sf-link-all:hover {
+  border-color: transparent;
+  gap: 0.5rem;
+  text-decoration: underline;
+}
+
+.sf-underline::after {
+  background: var(--ap-link);
+}
+
+/* ---------- The masthead: solid, not frosted ---------- */
+.sf-topbar {
+  background: var(--ap-ink);
+  color: rgb(255 255 255 / 80%);
+  border: 0;
+}
+
+/*
+ * The header is a solid bar.
+ *
+ * It used to be a frosted-glass strip — translucent white with a 20px backdrop
+ * blur, and MORE translucent once scrolled — which put a permanent smear of
+ * whatever was scrolling underneath across the logo and nav, exactly the effect
+ * this storefront was asked to remove. Solid white with a hairline is calmer,
+ * keeps the type crisp, and costs no compositing per frame.
+ */
+.sf-header {
+  background: var(--sf-surface);
+  box-shadow: 0 1px 0 rgb(0 0 0 / 6%);
+  transition: background 320ms cubic-bezier(0.28, 0.11, 0.32, 1), box-shadow 320ms cubic-bezier(0.28, 0.11, 0.32, 1);
+}
+
+/* Once the page has moved, the bar lifts off the page with a soft shadow. */
+.sf-header[data-scrolled='true'] {
+  background: var(--sf-surface);
+  box-shadow: 0 1px 0 rgb(0 0 0 / 8%), 0 4px 20px rgb(0 0 0 / 6%);
+}
+
+/* ---------- The hero ---------- */
+.sf-hero {
+  background: var(--ap-page);
+  border-bottom: 0;
+}
+
+/* Headlines here are the biggest type on the page, as on a product launch. */
+.sf-hero h1 {
+  font-size: clamp(2.5rem, 6.2vw, 4.75rem);
+  font-weight: 600;
+  letter-spacing: -0.032em;
+}
+
+.sf-hero p {
+  color: var(--ap-grey);
+}
+
+/* The trust strip: a quiet grey shelf with a hairline above and below. */
+.sf-trust-strip {
+  background: var(--ap-panel);
+  border-top: 1px solid rgb(0 0 0 / 5%);
+  border-bottom: 1px solid rgb(0 0 0 / 5%);
+}
+
+/* Nothing sits behind a famous product photo, so the ornaments go. */
+.sf-dust,
+.sf-sparkle {
+  display: none;
+}
+
+/* ---------- Stat tiles ---------- */
+.sf-stat {
+  border: 0;
+  background: var(--ap-surface);
+  border-radius: var(--ap-radius);
+  box-shadow: var(--ap-shadow-card);
+}
+
+.sf-stat:hover {
+  border-color: transparent;
+}
+
+/* ---------- Forms ---------- */
+.sf-canvas input,
+.sf-canvas select,
+.sf-canvas textarea {
+  background: var(--ap-surface);
+  border-radius: 12px;
+}
+
+/* ---------- Smooth scrolling ----------
+   `scroll-behavior` is what turns the header's "Shop"/"Boutique" jumps from a
+   snap into a glide. It is applied at the root, and only when the reader has
+   not asked for less motion at the OS level. */
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .sf-canvas * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Scroll-linked motion ----------
+   One shared easing curve for every entrance on the page. Apple's transitions
+   are slow to start and settle gently, which is what this curve imitates. */
+
+/* Headline lines and the hero children rise in without any blur, so the copy
+   is legible the instant it appears. */
+@keyframes ap-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* The reveal pass, retimed for the Apple feel.
+ *
+ * Sections rise and fade in as they enter the viewport — but with NO blur.
+ * The blur here used to soften every block that scrolled into view, and on a
+ * long catalogue it read as the whole page being permanently out of focus while
+ * the reader moved through it. A plain fade-and-lift is quieter and lets the
+ * photographs stay sharp, which is the whole point of a jewellery shop. */
+.sf-reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 800ms cubic-bezier(0.28, 0.11, 0.32, 1),
+    transform 800ms cubic-bezier(0.28, 0.11, 0.32, 1);
+  will-change: opacity, transform;
+}
+
+.sf-reveal-ready [data-reveal='scale'] {
+  transform: scale(0.94);
+}
+
+.sf-reveal-ready [data-reveal='left'] {
+  transform: translateX(-26px);
+}
+
+.sf-reveal-ready [data-reveal='right'] {
+  transform: translateX(26px);
+}
+
+/* Settled: no residual transform or clip. */
+.sf-reveal-ready [data-reveal].sf-in {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 0 0 0);
+}
+
+/* A photo that grows out of its frame, as Apple's product images do. */
+.sf-reveal-ready [data-reveal='scale'].sf-in img,
+.sf-reveal-ready .sf-img-reveal.sf-in img {
+  transform: scale(1);
+}
+
+/* ---------- The page-entrance pass ----------
+ *
+ * These deliberately set `animation-name`, `-duration` and `-timing-function`
+ * as LONGSHANDS rather than the `animation:` shorthand. The hero markup carries
+ * its own inline `animation-delay` to stagger the three headline lines, and the
+ * shorthand resets `animation-delay` to 0 — which would collapse the stagger
+ * and, worse, leave a `both`-fill animation frozen at its first frame for the
+ * duration it was supposed to be waiting. Longhands leave the inline delay
+ * intact, which is the whole point. */
+.sf-page-in {
+  animation-name: sf-page-in;
+  animation-duration: 900ms;
+  animation-timing-function: cubic-bezier(0.28, 0.11, 0.32, 1);
+  animation-fill-mode: both;
+}
+
+.sf-hero-stagger > * {
+  animation-name: ap-rise-in;
+  animation-duration: 1100ms;
+  animation-timing-function: cubic-bezier(0.28, 0.11, 0.32, 1);
+  animation-fill-mode: both;
+}
+
+.sf-line {
+  animation-name: ap-rise-in;
+  animation-duration: 1000ms;
+  animation-timing-function: cubic-bezier(0.28, 0.11, 0.32, 1);
+  animation-fill-mode: both;
+}
+
+.sf-fade-up {
+  animation-name: ap-rise-in;
+  animation-duration: 1000ms;
+  animation-timing-function: cubic-bezier(0.28, 0.11, 0.32, 1);
+  animation-fill-mode: both;
+}
+
+/* ---------- The reading-progress line ----------
+ * Removed. A fixed dark bar across the very top of the viewport reads as a
+ * smudge on the page rather than as a device, and on a storefront it is
+ * decoration the customer never asked for. The element is still rendered by
+ * `ScrollProgress` and still driven by the scroll hook, so it is hidden here
+ * instead of being ripped out of the markup — that keeps the hook's
+ * `[data-scroll-progress]` lookup valid and makes this a one-line change to
+ * bring back. */
+.sf-scroll-progress {
+  display: none;
+}
+
+/* ---------- Drawer and overlays ---------- */
+.sf-drawer {
+  border: 0;
+  box-shadow: -20px 0 60px rgb(0 0 0 / 18%);
+}
+
+.sf-scrim {
+  /* Kept as a plain dim: the previous blur smeared the whole page behind the
+     basket drawer as the customer scrolled it. */
+  background: oklch(0.2 0.02 60 / 52%);
+}
+
+/* ---------- Reduced motion: everything above holds still ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .sf-reveal-ready [data-reveal],
+  .sf-page-in,
+  .sf-hero-stagger > *,
+  .sf-line,
+  .sf-fade-up {
+    animation: none !important;
+    transition: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .sf-scroll-progress {
+    display: none;
+  }
+}
+
+/* ===========================================================================
+ * Amazon-style storefront furniture
+ * ===========================================================================
+ *
+ * Three controls the marketplaces all share and this shop was missing:
+ * the sticky department bar, the save-for-later heart, and the back-to-top
+ * button. Kept together so the whole "shop the way you already know how" layer
+ * is in one place.
+ */
+
+/* ---------- The section strip inside the header ----------
+ * A thin, horizontally scrolling row of the page's sections. It lives inside
+ * `.sf-header`, not in a second fixed bar under it — so there is exactly one
+ * header at every scroll position. It is hidden on desktop, where the header's
+ * own nav already carries the same links. */
+.sf-header-strip {
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.sf-header-strip::-webkit-scrollbar { display: none; }
+
+/* ---------- The save-for-later heart ---------- */
+.sf-save-heart {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 999px;
+  background: oklch(1 0 0 / 90%);
+  color: var(--sf-heading);
+  box-shadow: 0 1px 4px oklch(0.3 0.03 60 / 18%);
+  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1), color 180ms ease, background 180ms ease;
+}
+
+.sf-save-heart:hover {
+  transform: scale(1.12);
+  background: #fff;
+}
+
+.sf-save-heart[data-on='true'] {
+  color: var(--sf-maroon);
+  background: #fff;
+}
+.sf-save-heart[data-on='true'] svg {
+  animation: sf-pop 480ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ---------- The saved-pieces drawer rows ---------- */
+.sf-saved-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem;
+  border: 1px solid var(--sf-line);
+  border-radius: 0.75rem;
+  background: var(--sf-surface);
+}
+
+.sf-saved-thumb {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background: var(--sf-cream-soft);
+}
+
+/* ---------- Back to top ---------- */
+.sf-to-top {
+  position: fixed;
+  right: 1rem;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.6rem 0.9rem;
+  border-radius: 999px;
+  background: var(--sf-maroon);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  box-shadow: 0 12px 28px oklch(0.3 0.12 22 / 32%);
+  opacity: 0;
+  transform: translateY(1rem);
+  pointer-events: none;
+  transition: opacity 240ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sf-to-top[data-visible='true'] {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.sf-to-top:hover { background: var(--sf-maroon-deep); }
+
+.sf-whatsapp-fab {
+  position: fixed;
+  left: max(1rem, env(safe-area-inset-left));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 41;
+  display: flex;
+  width: 3rem;
+  height: 3rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: #25d366;
+  color: #fff;
+  box-shadow: 0 8px 22px rgb(0 0 0 / 22%);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.sf-whatsapp-fab:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgb(0 0 0 / 26%);
+}
+
+@media (max-width: 1023px) {
+  .sf-whatsapp-fab {
+    bottom: calc(7.5rem + env(safe-area-inset-bottom));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sf-to-top { transition: none; }
+  .sf-whatsapp-fab { transition: none; }
+}
+
+/* ===========================================================================
+ * The redesigned Offers section
+ * ===========================================================================
+ *
+ * A featured deal spotlight over a board of cards, replacing the flat row of
+ * identical cards. The spotlight is the one offer the shop is pushing today;
+ * the board holds the rest. Every colour here is the shop's own maroon / gold,
+ * and the lead card's accent follows the offer so a shop running a green offer
+ * sees a green spotlight.
+ */
+.sf-offers-section {
+  background: linear-gradient(180deg, var(--sf-gold-wash), var(--sf-cream) 40%, var(--sf-cream));
+  border-top: 1px solid var(--sf-line);
+}
+
+/* ---------- The featured deal spotlight ---------- */
+.sf-feature-offer {
+  --offer-field: linear-gradient(135deg, var(--sf-maroon-deep), var(--sf-maroon) 62%, oklch(0.26 0.11 22));
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--offer-field);
+  box-shadow: 0 24px 50px oklch(0.3 0.1 22 / 26%);
+}
+
+.sf-feature-offer[data-accent='red'] {
+  --offer-field: linear-gradient(135deg, oklch(0.4 0.17 27), var(--sf-offer-red) 62%, oklch(0.36 0.15 27));
+}
+.sf-feature-offer[data-accent='gold'] {
+  --offer-field: linear-gradient(135deg, oklch(0.42 0.1 66), var(--sf-offer-gold) 62%, oklch(0.4 0.09 66));
+}
+.sf-feature-offer[data-accent='green'] {
+  --offer-field: linear-gradient(135deg, oklch(0.34 0.09 152), var(--sf-offer-green) 62%, oklch(0.32 0.08 152));
+}
+
+/* Uploaded artwork behind the lead offer, with a scrim so the copy stays legible. */
+.sf-feature-offer-art {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.sf-feature-offer-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(100deg, oklch(0.16 0.04 25 / 88%) 0%, oklch(0.16 0.04 25 / 62%) 60%, oklch(0.16 0.04 25 / 40%) 100%);
+}
+
+.sf-feature-offer-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.75rem;
+}
+
+@media (min-width: 768px) {
+  .sf-feature-offer-grid {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2.5rem;
+    padding: 2.5rem 3rem;
+  }
+}
+
+.sf-feature-offer-main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.sf-feature-offer-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, oklch(0.93 0.09 88), oklch(0.78 0.12 80));
+  color: var(--sf-maroon-deep);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.sf-feature-offer-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: oklch(0.98 0.02 85);
+}
+@media (min-width: 768px) {
+  .sf-feature-offer-title { font-size: 2rem; }
+}
+
+.sf-feature-offer-desc {
+  max-width: 34rem;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: oklch(0.94 0.02 85 / 84%);
+}
+
+.sf-feature-offer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 0.25rem;
+}
+.sf-feature-offer-meta dt {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: oklch(0.9 0.04 84 / 62%);
+}
+.sf-feature-offer-meta dd {
+  margin-top: 0.15rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: oklch(0.97 0.02 85);
+}
+
+.sf-feature-offer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.sf-feature-offer-code {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: oklch(0.95 0.03 85 / 88%);
+}
+
+.sf-feature-offer-code .tnum { font-weight: 800; letter-spacing: 0.06em; }
+
+.sf-feature-offer-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  height: 2.75rem;
+  padding-inline: 1.5rem;
+  border-radius: 999px;
+  background: var(--sf-surface);
+  color: var(--sf-heading);
+  font-size: 0.82rem;
+  font-weight: 700;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+.sf-feature-offer-cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px oklch(0.2 0.03 60 / 28%);
+}
+
+.sf-feature-offer-saving {
+  flex-shrink: 0;
+  text-align: left;
+}
+@media (min-width: 768px) {
+  .sf-feature-offer-saving { text-align: right; }
+}
+
+.sf-feature-offer-saving-value {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: oklch(0.98 0.02 85);
+}
+@media (min-width: 768px) {
+  .sf-feature-offer-saving-value { font-size: 5rem; justify-content: flex-end; }
+}
+
+.sf-feature-offer-saving-unit {
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: oklch(0.9 0.09 86);
+}
+
+.sf-feature-offer-timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.6rem;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: oklch(0.95 0.03 85 / 88%);
+}
+@media (min-width: 768px) {
+  .sf-feature-offer-timer { justify-content: flex-end; }
+}
+
+/* ---------- The offer card: refreshed head, timing and foot ---------- */
+.sf-offer-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.sf-offer-card-state {
+  flex-shrink: 0;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: oklch(1 0 0 / 18%);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.sf-offer-card-timing {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* ===========================================================================
+ * Mobile marketplace layer
+ * ===========================================================================
+ *
+ * What Amazon and Flipkart do differently on a phone, and this storefront did
+ * not: a persistent bottom navigation bar, an always-visible full-width search
+ * box, and comfortable thumb-sized controls.
+ *
+ * Everything here is scoped behind the mobile breakpoint (`max-width: 1023px`)
+ * unless noted, so the desktop layout is untouched. This block is last in the
+ * file on purpose — it must win over the Apple-skin rules above at equal
+ * specificity.
+ */
+
+/* ---------- The bottom navigation bar ----------
+ * A fixed, five-tab bar pinned to the bottom of the screen. It carries a frosted
+ * backdrop so content sliding under it stays faintly visible rather than being
+ * cut off by a hard edge, which is exactly how the two marketplaces draw it. */
+.sf-mobile-bar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 45;
+  display: none;
+  /* The home indicator on a modern phone sits in the bottom inset; padding the
+     bar by it keeps the tabs tappable rather than half-swallowed by the OS. */
+  padding-bottom: env(safe-area-inset-bottom);
+  border-top: 1px solid rgb(0 0 0 / 8%);
+  background: rgb(255 255 255 / 92%);
+  backdrop-filter: saturate(180%) blur(18px);
+  -webkit-backdrop-filter: saturate(180%) blur(18px);
+  box-shadow: 0 -2px 16px rgb(0 0 0 / 6%);
+}
+
+/* Shown on phones and tablets only. From `lg` up the header nav does this work. */
+@media (max-width: 1023px) {
+  .sf-mobile-bar {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+.sf-mobile-tab {
+  position: relative;
+  display: flex;
+  min-height: 3.25rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  padding: 0.4rem 0.25rem 0.45rem;
+  color: var(--ap-grey, #6e6e73);
+  transition: color 180ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The pressed state: a soft rounded wash, the way a tab responds in a native
+   app, rather than a full-width highlight bar. */
+.sf-mobile-tab:active {
+  background: rgb(0 0 0 / 4%);
+}
+
+.sf-mobile-tab[data-active='true'] {
+  color: var(--ap-accent, var(--sf-maroon));
+}
+
+.sf-mobile-tab-icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+
+.sf-mobile-tab-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+}
+
+/* The count pill on Saved / Basket, sat at the icon's top-right corner. It is
+   self-contained (its own ring, its own fill) so it reads on the frosted bar
+   the same way it reads on the header buttons. */
+.sf-mobile-tab-count {
+  position: absolute;
+  top: -0.5rem;
+  right: -0.75rem;
+  display: inline-flex;
+  min-width: 1.1rem;
+  height: 1.1rem;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 0.25rem;
+  border-radius: 999px;
+  background: var(--ap-accent, var(--sf-maroon));
+  color: #fff;
+  font-size: 0.62rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  box-shadow: 0 0 0 2px #fff;
+  pointer-events: none;
+}
+
+.sf-mobile-tab-count.sf-count-many {
+  font-size: 0.58rem;
+}
+
+/* ---------- Keep the page clear of the fixed bar ----------
+ * The bar is ~52px plus the home inset. The footer and the back-to-top button
+ * both need to sit above it rather than behind it. */
+@media (max-width: 1023px) {
+  .sf-canvas {
+    padding-bottom: calc(3.5rem + env(safe-area-inset-bottom));
+  }
+
+  .sf-to-top {
+    /* Lift the button clear of the bar so it never covers the Basket tab. */
+    bottom: calc(4rem + env(safe-area-inset-bottom));
+  }
+}
+
+/* ---------- Header alignment ----------
+ * One row, three parts: brand · nav · actions.
+ *
+ * The rule that keeps it honest: the row never overflows its container. The
+ * brand and the actions keep their natural width; the nav is the only part
+ * that yields. If a shop with a long name and a full nav ever pushes past the
+ * available room anyway, the nav scrolls sideways inside its own track rather
+ * than shoving the basket button off the edge of the header — which is exactly
+ * what used to happen, and what made the row look broken. */
+.sf-header > div {
+  align-items: center;
+}
+
+.sf-header nav[aria-label='Sections'] {
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.sf-header nav[aria-label='Sections']::-webkit-scrollbar {
+  display: none;
+}
+
+/* The nav links themselves. A little tighter than the default pill so all of
+   them fit inside the middle of the row at 1280px without the first one being
+   pushed out of view. */
+.sf-nav {
+  gap: 0.1rem;
+}
+
+.sf-nav-link {
+  display: inline-flex;
+  align-items: center;
+  height: 2.25rem;
+  padding-inline: 0.85rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--ap-ink, #1d1d1f);
+  transition: background 160ms ease;
+}
+
+.sf-nav-link:hover {
+  background: rgb(0 0 0 / 5%);
+}
+
+/* ---------- The shop's lockup: logo + name ----------
+ * The identity block in the header. Its job is to be read: the shop's name is
+ * the brand, and a truncated "SRI MAHA …" is worse than no logo at all.
+ *
+ * The logo keeps a fixed square so a wide or odd-shaped upload cannot stretch
+ * the row, and the name is given the room it needs — the action buttons beside
+ * it shrink first (see the header markup), following the rule the marketplaces
+ * use: brand, then controls. */
+.sf-lockup-logo {
+  width: 2.25rem;
+  height: 2.25rem;
+  flex-shrink: 0;
+  border: 1px solid var(--sf-line);
+  border-radius: 0.6rem;
+  background: var(--sf-cream);
+  object-fit: contain;
+  padding: 0.15rem;
+}
+
+@media (min-width: 640px) {
+  .sf-lockup-logo {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}
+
+.sf-lockup-name {
+  display: block;
+  /*
+   * A shop name is never truncated.
+   *
+   * On a phone it wraps to at most two lines rather than running off with an
+   * ellipsis: "SRI MAHA LAXMI J…" tells a customer nothing, and a name is the
+   * one string on the page that has to be read in full. From `sm` up there is
+   * room for one line, so the clamp lifts and the type steps up.
+   */
+  overflow: hidden;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.12;
+  color: var(--ap-ink, #1d1d1f);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 640px) {
+  .sf-lockup-name {
+    /* Plenty of room here: one line, full size. */
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 1.125rem;
+  }
+}
+
+.sf-lockup-tagline {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.68rem;
+  line-height: 1.2;
+  color: var(--ap-grey, #6e6e73);
+}
+
+/* On a phone the tagline is the first thing to go if space runs short: the name
+   is the identity, the tagline is decoration. */
+@media (max-width: 420px) {
+  .sf-lockup-tagline {
+    display: none;
+  }
+}
+
+/* ---------- The mobile search bar ----------
+ * Amazon and Flipkart both lead with a full-width search field on a phone. On
+ * this storefront it sits directly under the compact header — in the normal page
+ * flow, so it scrolls away as the customer starts browsing (see the mobile layer
+ * at the end of this file). It only appears below `lg`, where the desktop
+ * header's own compact search is not drawn. */
+.sf-mobile-search-wrap,
+.sf-mobile-cat-wrap {
+  background: var(--ap-surface, #fff);
+}
+
+.sf-mobile-search {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  height: 2.75rem;
+  width: 100%;
+  border-radius: 999px;
+  border: 1px solid rgb(0 0 0 / 7%);
+  background: var(--ap-panel, #f5f5f7);
+  padding-inline: 0.35rem 0.3rem;
+  /* The field itself is the tap target; the whole pill focuses the input, so a
+     thumb does not have to find the exact caret. */
+  transition: border-color 180ms ease, background 180ms ease;
+}
+
+.sf-mobile-search:focus-within {
+  border-color: color-mix(in oklab, var(--ap-accent, var(--sf-maroon)) 45%, transparent);
+  background: #fff;
+}
+
+.sf-mobile-search input {
+  min-width: 0;
+  flex: 1;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  padding-inline: 0.4rem 0;
+  /* 16px keeps iOS from zooming the whole page when the field is focused —
+     anything smaller and every tap on the search snaps the layout. */
+  font-size: 16px;
+  color: var(--ap-ink, #1d1d1f);
+  box-shadow: none !important;
+}
+
+.sf-mobile-search input::placeholder {
+  color: var(--ap-grey, #6e6e73);
+}
+
+.sf-mobile-search input:focus {
+  outline: none;
+}
+
+/* The go button is a quiet circular arrow rather than a labelled pill: the
+   arrow is understood, and it gives the field back the ~40px the label ate on a
+   narrow screen. */
+.sf-mobile-search-go {
+  display: inline-flex;
+  width: 2.25rem;
+  height: 2.25rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--ap-accent, var(--sf-maroon));
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.sf-mobile-search-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 0.5rem;
+  color: var(--ap-grey, #6e6e73);
+  flex-shrink: 0;
+}
+
+/* ---------- The mobile quick-category rail ----------
+ * A horizontally scrolling row of round category shortcuts directly under the
+ * header — the "top categories" strip Flipkart leads with. Snap-scrolled so a
+ * thumb-flick lands squarely on one tray. */
+.sf-mobile-cats {
+  display: flex;
+  gap: 0.85rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding: 0.7rem 0.25rem 0.5rem;
+}
+
+.sf-mobile-cats::-webkit-scrollbar {
+  display: none;
+}
+
+.sf-mobile-cat {
+  display: flex;
+  flex: 0 0 auto;
+  width: 4rem;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  scroll-snap-align: start;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sf-mobile-cat-ring {
+  display: flex;
+  width: 3.5rem;
+  height: 3.5rem;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 999px;
+  border: 1px solid rgb(0 0 0 / 6%);
+  background: var(--ap-panel, #f5f5f7);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.sf-mobile-cat:active .sf-mobile-cat-ring {
+  transform: scale(0.94);
+}
+
+.sf-mobile-cat-label {
+  width: 100%;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ap-ink, #1d1d1f);
+  /* Two lines maximum: a long category name must not stretch the whole rail. */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ---------- Thumb-sized controls on a phone ----------
+ * The desktop card actions are tuned small (28px) to keep a dense grid dense.
+ * On a touch screen that is below the ~44px a fingertip needs, so the primary
+ * buy controls get padded out — which is what both marketplaces do too. */
+@media (max-width: 639px) {
+  .sf-btn {
+    min-height: 2.5rem;
+  }
+
+  /* The friendly overflow guard: nothing on a phone may widen the page. The
+     base layer already clips `html` and `body` (see line ~379), so nothing
+     extra is needed here. */
+}
+
+/* ---------- A calm, compact mobile masthead ----------
+ *
+ * On a phone the whole header used to be sticky: the row, the section strip,
+ * the full-width search and the category rail all pinned to the top together,
+ * so a 390x844 screen gave ~267px of permanent chrome — a third of the viewport
+ * spent on navigation before a single product was visible. Amazon and Flipkart
+ * do not do this: only a compact bar stays, and the rest scrolls away.
+ *
+ * The search and the category rail now live *below* the header, in the normal
+ * page flow (see store-page.tsx), so the sticky element is just the row. The
+ * section strip — a second copy of the bottom bar's own navigation — is dropped
+ * on a phone. The result is a ~65px bar, and the goods get the rest of the
+ * screen. From `lg` up nothing changes: the desktop header is one row. */
+@media (max-width: 1023px) {
+  /* The section strip is the first thing to go: on a phone the bottom bar
+     already carries Shop, Offers and Home, and My orders and Search are one tap
+     away in the hamburger. A second copy pinned above the goods bought nothing
+     and cost ~34px of the screen. It returns from `lg` up as part of the row. */
+  .sf-header-strip {
+    display: none;
+  }
+
+  /* ---------- A smoother, tighter mobile rhythm ----------
+   * On a phone the desktop's generous section air (4.5rem top and bottom, 7.5rem
+   * from `md` up) reads as dead space: the customer scrolls through gaps rather
+   * than goods. The marketplaces keep a phone tight — the next shelf begins the
+   * moment the last one ends. So the vertical rhythm is roughly halved on a
+   * small screen, which shortens the page and makes each scroll land on content.
+   * The horizontal gutter stays as it is; that one is doing real work. */
+  .sf-canvas {
+    --ap-section: 2.25rem;
+  }
+
+  /* The mobile search and category rail sit in the flow, so they need their own
+     breathing room rather than the section rhythm above. A hairline under the
+     rail separates the "where do I go" band from the goods, the way the
+     marketplaces draw it. */
+  .sf-mobile-cat-wrap {
+    border-bottom: 1px solid rgb(0 0 0 / 5%);
+  }
+
+  /* An in-page anchor — a bottom-bar tab scrolling to a section — must land
+     below the pinned bar, not under it. */
+  html {
+    scroll-padding-top: 4.5rem;
+  }
+
+  /* ---------- Horizontal shelves that land cleanly ----------
+   * The product and category rails are snap-scrollers on a phone. Without a
+   * scroll-padding they snap to the *edge of the container*, so the first card
+   * ends up flush against the screen edge and the next one is clipped mid-photo
+   * — the single most common "this feels cheap" tell on a mobile shop. Padding
+   * the snap by the gutter makes a flick land a card squarely in view, exactly
+   * as Amazon and Flipkart do. */
+  .sf-canvas [aria-label='Shop by category'] ul,
+  .sf-canvas ul[aria-label] {
+    scroll-padding-inline: 1.25rem;
+  }
+
+  /* ---------- Hover effects that do not exist on a touch screen ----------
+   * The card sheen, the hover lift and the image zoom are pointer effects. On a
+   * phone there is no hover, so they are dead weight — and worse, the image
+   * zoom can fire on the first tap and leave the photo stuck at 1.045 while the
+   * finger is still down. The marketplaces simply drop them on touch, and so
+   * does this. The card keeps its border and shadow, which is all a touch user
+   * ever sees. */
+  .sf-card-sheen .sf-card-media::after {
+    display: none;
+  }
+
+  .sf-card:hover .sf-card-media img,
+  .sf-card:focus-within .sf-card-media img {
+    transform: none;
+  }
+
+  .sf-card:hover,
+  .sf-card:focus-within {
+    transform: none;
+  }
+
+  /* ---------- The bottom bar, as a native app draws it ----------
+   * A quieter hairline instead of a hard shadow, a slightly shorter bar so it
+   * steals less of the screen, and — the part that was missing — a small pill
+   * behind the active tab so the eye lands on "where am I" without reading the
+   * label. The pill is drawn as a background on the label, the way iOS draws a
+   * selected tab, rather than a coloured bar across the whole cell. */
+  .sf-mobile-bar {
+    border-top: 0;
+    box-shadow: 0 -1px 0 rgb(0 0 0 / 6%);
+  }
+
+  .sf-mobile-tab {
+    min-height: 3rem;
+  }
+
+  .sf-mobile-tab-label {
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+    transition: background 180ms ease, color 180ms ease;
+  }
+
+  .sf-mobile-tab[data-active='true'] .sf-mobile-tab-label {
+    background: color-mix(in oklab, var(--ap-accent, var(--sf-maroon)) 12%, transparent);
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .sf-mobile-cat-ring,
+  .sf-mobile-tab {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Storefront · "Aurum Commerce" redesign
+   --------------------------------------------------------------------------
+   The final skin. It turns the quiet storefront into a modern online shop:
+
+     · a warm luxury palette — champagne canvas, ink-plum ink, brand maroon and
+       a true metallic gold — replacing the flat Apple greys
+     · a glassy, blurred masthead that lifts as the page scrolls
+     · a hero with a slow-moving aurora, floating pieces and a gold-shine
+       headline
+     · elevated product cards with a gradient frame, a pointer-tracked
+       spotlight, a photo zoom, a sale ribbon that shimmers and a circular
+       quick-add button that springs as it is pressed
+     · pill CTAs with a travelling sheen, gradient accents and a marquee strip
+
+   Appended last on purpose: at equal specificity it wins over every earlier
+   `sf-*` skin, and it only re-interprets classes the storefront already
+   renders — no markup had to be rewritten to adopt it. Every motion here is
+   switched off under `prefers-reduced-motion`.
+   ========================================================================== */
+
+:root {
+  /* Surfaces: a warm champagne canvas rather than near-white, with plum-tinted
+     panels for bands so the page reads as one piece of paper. */
+  --ax-canvas: #fcf9f4;
+  --ax-panel: #f5eee2;
+  --ax-surface: #ffffff;
+
+  /* Ink: a deep plum-brown, so headings feel like leather and gold, not slate. */
+  --ax-ink: #241a16;
+  --ax-ink-soft: #4a3f3a;
+  --ax-grey: #766a63;
+  --ax-line: #ece2d3;
+
+  /* Brand. The maroon stays the shop's colour; the gold is the metal. */
+  --ax-maroon: #7d1f2d;
+  --ax-maroon-deep: #5e1420;
+  --ax-gold: #c99a3f;
+  --ax-gold-light: #eccf8b;
+  --ax-gold-deep: #a87a26;
+  --ax-rose: #b5576a;
+
+  /* Motion: one shared easing curve and three durations. */
+  --ax-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ax-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ax-fast: 180ms;
+  --ax-mid: 380ms;
+  --ax-slow: 640ms;
+
+  /* Elevation: warm-tinted, so a lifted card sits on champagne rather than
+     casting a grey shadow. */
+  --ax-shadow-sm: 0 1px 2px rgb(80 40 20 / 5%), 0 2px 8px rgb(80 40 20 / 4%);
+  --ax-shadow-md: 0 10px 30px rgb(80 40 20 / 9%), 0 2px 6px rgb(80 40 20 / 5%);
+  --ax-shadow-lg: 0 30px 60px -12px rgb(80 40 20 / 22%), 0 12px 24px -8px rgb(80 40 20 / 10%);
+  --ax-shadow-gold: 0 14px 30px -10px rgb(168 122 38 / 45%);
+}
+
+/* ---------- The canvas ---------- */
+.sf-canvas {
+  background: var(--ax-canvas);
+  color: var(--ax-ink-soft);
+}
+
+/* Inline colours written in the markup ("--sf-heading", "--sf-muted", the
+   maroon prices) all route through the new palette, so a single change here
+   re-tints the whole storefront. */
+.sf-canvas [style*='--sf-heading'],
+.sf-canvas [style*='--ap-ink'] {
+  color: var(--ax-ink) !important;
+}
+.sf-canvas [style*='--sf-muted'],
+.sf-canvas [style*='--ap-grey'] {
+  color: var(--ax-grey) !important;
+}
+.sf-canvas [style*='--sf-maroon'] {
+  color: var(--ax-maroon) !important;
+}
+.sf-canvas [style*='--sf-gold-deep'] {
+  color: var(--ax-gold-deep) !important;
+}
+
+/* Headings pick up a display-grade weight and tighter tracking. */
+.sf-canvas h1 {
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+.sf-canvas h2 {
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+.sf-canvas h3 {
+  letter-spacing: -0.015em;
+}
+
+/* Bands: a warm plum-tinted panel instead of the grey Apple wash, so chapters
+   of the page separate by temperature rather than by a hard line. */
+.sf-band,
+.sf-band-gold,
+.sf-offers-section,
+.sf-trust-strip {
+  background: var(--ax-panel);
+  border: 0 !important;
+}
+.sf-band-gold {
+  background:
+    radial-gradient(circle at 100% 0%, rgb(236 207 139 / 30%), transparent 26rem),
+    linear-gradient(180deg, #f8f1e4, var(--ax-panel));
+}
+
+/* The eyebrow: a gold rule followed by a maroon small-caps label — the jewellery
+   counter's house style, brought back. */
+.sf-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--ax-maroon);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.sf-eyebrow::before {
+  display: block;
+  width: 1.5rem;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--ax-gold), var(--ax-gold-light));
+  content: '';
+}
+
+/* ---------- The masthead ---------- */
+/* A thin ink-plum strip, with the brand's gold hairline beneath it. */
+.sf-topbar {
+  background: linear-gradient(90deg, #2b1319, var(--ax-maroon-deep) 55%, #2b1319);
+  color: rgb(255 255 255 / 82%);
+}
+
+/* The header is frosted glass: it hovers over the goods rather than sitting as a
+   solid band, and gains depth as the page scrolls underneath it. */
+.sf-header {
+  background: rgb(252 249 244 / 72%);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: inset 0 -1px 0 rgb(36 26 22 / 6%);
+  transition: background var(--ax-mid) var(--ax-ease), box-shadow var(--ax-mid) var(--ax-ease);
+}
+.sf-header[data-scrolled='true'] {
+  background: rgb(252 249 244 / 88%);
+  box-shadow:
+    inset 0 -1px 0 rgb(36 26 22 / 7%),
+    0 12px 34px -18px rgb(36 26 22 / 32%);
+}
+
+/* The logo sits in a gradient gold ring. */
+.sf-lockup-logo {
+  border: 0;
+  border-radius: 0.7rem;
+  background:
+    linear-gradient(var(--ax-surface), var(--ax-surface)) padding-box,
+    linear-gradient(140deg, var(--ax-gold-light), var(--ax-gold-deep)) border-box;
+  border: 1px solid transparent;
+  transition: transform var(--ax-mid) var(--ax-spring);
+}
+.sf-lockup:hover .sf-lockup-logo {
+  transform: rotate(-4deg) scale(1.04);
+}
+
+/* Nav links grow a gold underline that draws in from the left on hover. */
+.sf-nav-link {
+  position: relative;
+  color: var(--ax-ink);
+  font-weight: 500;
+}
+.sf-nav-link::after {
+  position: absolute;
+  right: 0.85rem;
+  bottom: 0.35rem;
+  left: 0.85rem;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--ax-gold), var(--ax-gold-light));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--ax-mid) var(--ax-ease);
+  content: '';
+}
+.sf-nav-link:hover {
+  background: transparent;
+}
+.sf-nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* ---------- Buttons: pills with a travelling sheen ---------- */
+.sf-btn {
+  position: relative;
+  overflow: hidden;
+  border-radius: 999px;
+  font-weight: 600;
+  will-change: transform;
+}
+.sf-btn:active {
+  transform: scale(0.965) !important;
+}
+
+.sf-btn-gold {
+  background: linear-gradient(135deg, var(--ax-maroon), var(--ax-maroon-deep));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 14%),
+    0 10px 24px -10px rgb(125 31 45 / 60%);
+  transition:
+    transform var(--ax-mid) var(--ax-ease),
+    box-shadow var(--ax-mid) var(--ax-ease),
+    background var(--ax-mid) var(--ax-ease);
+}
+/* The sheen: a band of light that crosses the face once per hover. */
+.sf-btn-gold::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / 34%) 50%, transparent 70%);
+  transform: translateX(-130%);
+  transition: transform var(--ax-slow) var(--ax-ease);
+  content: '';
+  pointer-events: none;
+}
+.sf-btn-gold:hover {
+  background: linear-gradient(135deg, #8c2534, var(--ax-maroon-deep));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 16%),
+    0 16px 32px -12px rgb(125 31 45 / 66%);
+  transform: translateY(-2px);
+}
+.sf-btn-gold:hover::after {
+  transform: translateX(130%);
+}
+
+.sf-btn-ghost {
+  border: 1px solid var(--ax-line);
+  background: var(--ax-surface);
+  color: var(--ax-ink);
+  box-shadow: var(--ax-shadow-sm);
+}
+.sf-btn-ghost:hover {
+  border-color: var(--ax-gold);
+  background: var(--ax-surface);
+  color: var(--ax-maroon);
+  transform: translateY(-2px);
+  box-shadow: var(--ax-shadow-md);
+}
+
+/* A "View all" that slides its arrow. */
+.sf-link-all {
+  border: 0;
+  color: var(--ax-maroon);
+  font-weight: 700;
+  gap: 0.45rem;
+}
+.sf-link-all svg {
+  transition: transform var(--ax-mid) var(--ax-ease);
+}
+.sf-link-all:hover svg {
+  transform: translateX(4px);
+}
+
+/* ---------- The hero: an aurora, floating pieces, a gold headline ---------- */
+.sf-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--ax-canvas);
+}
+/* Two slow-drifting warm glows behind the hero, as a standalone layer so they
+   never sit on top of the type. */
+.sf-hero::before {
+  position: absolute;
+  inset: -20% -10%;
+  z-index: -1;
+  background:
+    radial-gradient(38rem 26rem at 82% 8%, rgb(236 207 139 / 42%), transparent 62%),
+    radial-gradient(30rem 22rem at 8% 96%, rgb(181 87 106 / 16%), transparent 60%),
+    radial-gradient(24rem 20rem at 46% 40%, rgb(201 154 63 / 14%), transparent 65%);
+  animation: ax-aurora 18s ease-in-out infinite alternate;
+  content: '';
+  pointer-events: none;
+}
+@keyframes ax-aurora {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-2.5%, 1.5%, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(2%, -1.5%, 0) scale(1.02);
+  }
+}
+
+/* The headline's accent line is real metal: a gold gradient that slowly pans.
+   Scoped to the hero on purpose — `.sf-gold-text` is also used inline in the
+   catalogue text, where transparent-fill type would be invisible. */
+.sf-hero h1 > .sf-line-mask > .sf-line > .sf-gold-text {
+  background: linear-gradient(100deg, var(--ax-gold-deep), var(--ax-gold-light) 42%, var(--ax-gold) 62%, var(--ax-gold-deep));
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: ax-gold-pan 7s ease-in-out infinite alternate;
+}
+.sf-gold-text {
+  color: var(--ax-gold-deep);
+}
+@keyframes ax-gold-pan {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
+}
+
+/* The hero's photo card floats, is framed in gold and holds a soft ground
+   shadow. */
+.sf-hero-video-card {
+  border: 0;
+  border-radius: 1.75rem;
+  background: var(--ax-surface);
+  box-shadow:
+    0 0 0 1px rgb(201 154 63 / 22%),
+    var(--ax-shadow-lg);
+  animation: ax-float 7s ease-in-out infinite;
+}
+.sf-hero-video-card::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(150deg, rgb(255 255 255 / 18%), transparent 40%);
+  content: '';
+  pointer-events: none;
+}
+@keyframes ax-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  50% {
+    transform: translateY(-10px) rotate(-0.4deg);
+  }
+}
+
+/* The live stat tiles: a gold top hairline and a lift on hover. */
+.sf-stat {
+  border: 0;
+  border-radius: 1rem;
+  background: var(--ax-surface);
+  box-shadow: var(--ax-shadow-sm);
+  transition: transform var(--ax-mid) var(--ax-ease), box-shadow var(--ax-mid) var(--ax-ease);
+}
+.sf-stat:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--ax-shadow-md);
+}
+
+/* ---------- Product cards ---------- */
+/*
+ * A card is a shop-window display: a gradient frame that heats up on hover, a
+ * photo that leans in, a spotlight that follows the pointer, and a sale ribbon
+ * that catches the light.
+ */
+.sf-card {
+  --mx: 50%;
+  --my: 0%;
+  position: relative;
+  isolation: isolate;
+  border: 0;
+  border-radius: 1.1rem;
+  background: var(--ax-surface);
+  box-shadow:
+    0 0 0 1px rgb(236 226 211 / 90%),
+    var(--ax-shadow-sm);
+  transition:
+    transform var(--ax-mid) var(--ax-ease),
+    box-shadow var(--ax-mid) var(--ax-ease);
+}
+.sf-card:hover,
+.sf-card:focus-within {
+  border: 0;
+  transform: translateY(-6px);
+  box-shadow:
+    0 0 0 1px rgb(201 154 63 / 55%),
+    var(--ax-shadow-lg);
+}
+
+/* The pointer spotlight, drawn over the card body. */
+.sf-card::before {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  background: radial-gradient(
+    18rem circle at var(--mx) var(--my),
+    rgb(236 207 139 / 22%),
+    transparent 55%
+  );
+  opacity: 0;
+  transition: opacity var(--ax-mid) var(--ax-ease);
+  content: '';
+  pointer-events: none;
+}
+.sf-card:hover::before {
+  opacity: 1;
+}
+
+/* The photo leans in a little further than the old skin, and settles back. */
+.sf-card-media img {
+  transition: transform 700ms var(--ax-ease);
+}
+.sf-card:hover .sf-card-media img {
+  transform: scale(1.075);
+}
+
+/* Round the photo's top corners to the card's radius. */
+.sf-card > .sf-card-media,
+.sf-card > a > .sf-card-media {
+  border-radius: calc(1.1rem - 1px) calc(1.1rem - 1px) 0 0;
+}
+
+/* The "Add" control springs when pressed. */
+.sf-card .sf-btn {
+  transition: transform var(--ax-mid) var(--ax-spring), background var(--ax-mid) var(--ax-ease), box-shadow var(--ax-mid) var(--ax-ease);
+}
+
+/* ---------- Round shortcuts, budget tiles, category circles ---------- */
+.sf-circle-ring {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--ax-surface), var(--ax-surface)) padding-box,
+    linear-gradient(140deg, var(--ax-gold-light), #f1e5cf 50%, var(--ax-gold)) border-box;
+  transition: transform var(--ax-mid) var(--ax-spring), box-shadow var(--ax-mid) var(--ax-ease);
+}
+.sf-circle:hover .sf-circle-ring {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: var(--ax-shadow-gold);
+}
+.sf-circle-ring img {
+  transition: transform 800ms var(--ax-ease);
+}
+.sf-circle:hover .sf-circle-ring img {
+  transform: scale(1.1);
+}
+
+.sf-band-tile {
+  border: 1px solid var(--ax-line);
+  border-radius: 1rem;
+  background: var(--ax-surface);
+  box-shadow: var(--ax-shadow-sm);
+  transition: transform var(--ax-mid) var(--ax-ease), box-shadow var(--ax-mid) var(--ax-ease), border-color var(--ax-mid) var(--ax-ease);
+}
+.sf-band-tile:hover {
+  border-color: var(--ax-gold);
+  transform: translateY(-3px);
+  box-shadow: var(--ax-shadow-md);
+}
+.sf-band-tile[data-active='true'] {
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--ax-maroon), var(--ax-maroon-deep));
+}
+
+/* ---------- Offers ---------- */
+.sf-feature-offer {
+  border-radius: 1.6rem;
+  box-shadow: var(--ax-shadow-lg);
+}
+
+/* ---------- The footer ---------- */
+footer.sf-topbar {
+  background:
+    radial-gradient(circle at 90% -20%, rgb(201 154 63 / 18%), transparent 34rem),
+    linear-gradient(160deg, #2a1218, #1c0d11);
+}
+
+/* ---------- Motion utilities the redesign adds ---------- */
+/* Shimmer used by the marquee's gold text and the sale ribbons. */
+@keyframes ax-shimmer {
+  from {
+    background-position: -200% 50%;
+  }
+  to {
+    background-position: 200% 50%;
+  }
+}
+
+/* A slow glow pulse for the "live" dot. */
+@keyframes ax-live {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(201 154 63 / 55%);
+  }
+  60% {
+    box-shadow: 0 0 0 7px rgb(201 154 63 / 0%);
+  }
+}
+
+/* ---------- The announcement marquee ---------- */
+.ax-marquee {
+  overflow: hidden;
+  background: linear-gradient(90deg, var(--ax-maroon-deep), var(--ax-maroon) 50%, var(--ax-maroon-deep));
+  color: rgb(255 255 255 / 90%);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.sf-canvas > div.ax-marquee {
+  padding-block: 0;
+}
+.ax-marquee-track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  gap: 2.5rem;
+  padding-block: 0.55rem;
+  animation: ax-marquee 34s linear infinite;
+}
+.ax-marquee:hover .ax-marquee-track {
+  animation-play-state: paused;
+}
+.ax-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.ax-marquee-item svg {
+  color: var(--ax-gold-light);
+}
+.ax-marquee-sep {
+  color: var(--ax-gold-light);
+  opacity: 0.6;
+}
+@keyframes ax-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* A gold-text wordmark in the marquee, for the shop's own promise. */
+.ax-glow-ink {
+  background: linear-gradient(100deg, var(--ax-gold-light), #fff 50%, var(--ax-gold-light));
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: ax-shimmer 6s linear infinite;
+}
+
+/* A gold pulse bar used under section headings. */
+.ax-live-dot {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--ax-gold);
+  animation: ax-live 2.4s ease-out infinite;
+}
+
+/* ---------- Keep the phone calm: no aurora drift on small screens ---------- */
+@media (max-width: 1023px) {
+  .sf-hero::before {
+    animation: none;
+  }
+  .sf-hero-video-card {
+    animation: none;
+  }
+  .sf-card:hover,
+  .sf-card:focus-within {
+    transform: none;
+    box-shadow:
+      0 0 0 1px rgb(236 226 211 / 90%),
+      var(--ax-shadow-sm);
+  }
+  .sf-card:hover .sf-card-media img,
+  .sf-card:focus-within .sf-card-media img {
+    transform: none;
+  }
+  .sf-card::before {
+    display: none;
+  }
+}
+
+/* ---------- Reduced motion: the redesign holds perfectly still ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .sf-hero::before,
+  .sf-hero-video-card,
+  .sf-hero h1 > .sf-line-mask > .sf-line > .sf-gold-text,
+  .ax-marquee-track,
+  .ax-glow-ink,
+  .ax-live-dot {
+    animation: none !important;
+  }
+  .sf-hero::before {
+    opacity: 0.9;
+  }
+  .ax-marquee-track {
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .sf-btn-gold::after {
+    display: none;
+  }
+  .sf-card,
+  .sf-stat,
+  .sf-band-tile,
+  .sf-circle-ring,
+  .sf-hero-video-card {
+    transform: none !important;
+  }
+}
+/* ---------- Product card quick actions ---------- */
+/*
+ * The circular quick-add that lifts over the photograph. It lives inside
+ * `.sf-card-media`, which already clips its overflow, so it never spills.
+ */
+.ax-quick-add {
+  position: absolute;
+  right: 0.6rem;
+  bottom: 2.6rem;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  background: linear-gradient(140deg, var(--ax-gold), var(--ax-gold-deep));
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 35%),
+    0 10px 20px -8px rgb(168 122 38 / 70%);
+  opacity: 0;
+  transform: translateY(10px) scale(0.85);
+  transition:
+    opacity var(--ax-mid) var(--ax-ease),
+    transform var(--ax-mid) var(--ax-spring),
+    box-shadow var(--ax-mid) var(--ax-ease);
+}
+.ax-quick-add:hover {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 40%),
+    0 14px 26px -8px rgb(168 122 38 / 80%);
+  transform: translateY(-2px) scale(1.06);
+}
+.ax-quick-add:active {
+  transform: scale(0.9);
+}
+.ax-quick-add-in {
+  background: linear-gradient(140deg, var(--ax-maroon), var(--ax-maroon-deep));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 16%),
+    0 10px 20px -8px rgb(125 31 45 / 70%);
+}
+
+/* It appears on hover, or whenever the piece is already in the basket. */
+.sf-card:hover .ax-quick-add,
+.sf-card:focus-within .ax-quick-add,
+.ax-quick-add.ax-quick-add-in {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* The heart grows to the quick-add's size and slides in with it. */
+.sf-card .sf-save-heart {
+  width: 2rem;
+  height: 2rem;
+  background: rgb(255 255 255 / 92%);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  transform: translateY(-6px) scale(0.85);
+  transition:
+    opacity var(--ax-mid) var(--ax-ease),
+    transform var(--ax-mid) var(--ax-spring),
+    background var(--ax-fast) ease,
+    color var(--ax-fast) ease;
+}
+.sf-card .sf-save-heart:hover,
+.sf-card .sf-save-heart[data-on='true'],
+.sf-card:hover .sf-save-heart,
+.sf-card:focus-within .sf-save-heart {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* The sale ribbon's slow shimmer. */
+.ax-sale-tag {
+  background-image: linear-gradient(110deg, var(--ax-gold-deep), var(--ax-gold-light) 45%, var(--ax-gold) 60%, var(--ax-gold-deep)) !important;
+  background-size: 200% 100%;
+  animation: ax-shimmer 5s linear infinite;
+}
+
+/* On touch, there is no hover: show the heart always, and leave the quick-add to
+   the labelled Add button in the card's footer. */
+@media (hover: none) {
+  .ax-quick-add {
+    display: none;
+  }
+  .sf-card .sf-save-heart {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ax-sale-tag {
+    animation: none;
+  }
+  .sf-card .sf-save-heart,
+  .ax-quick-add {
+    transition: opacity 120ms linear;
+    transform: none;
+  }
+}
+
+/* ---------- Mobile polish for the redesign ---------- */
+@media (max-width: 1023px) {
+  /*
+   * The free-gift bot sits exactly where a phone's hero buttons and bottom bar
+   * live, so on a small screen it covers the shop's own CTAs. The same promise is
+   * already in the ticker and the order steps, so the bot steps aside on phones
+   * and keeps its corner on tablets and desktops.
+   */
+  .sf-bot {
+    display: none;
+  }
+}
+
+/* Small phones: the hero headline steps down a notch so it never wraps into a
+   lonely word, and the category circles sit closer together. */
+@media (max-width: 420px) {
+  .sf-hero h1 {
+    font-size: 2.35rem;
+    line-height: 1.06;
+  }
+  .sf-canvas .sf-circle {
+    gap: 0.45rem;
+  }
+}
+
+/* The quick-add sits in the right-hand column of a two-column phone grid, where
+   it would clip the next card's photo edge — hide it there in favour of the
+   labelled Add button. */
+@media (max-width: 479px) {
+  .ax-quick-add {
+    display: none;
+  }
+}
+
+/* ---------- Modern minimal storefront skin ---------- */
+.sf-canvas {
+  --sf-canvas: #f7f8f6;
+  --sf-cream: #f0f3f0;
+  --sf-cream-soft: #edf1ed;
+  --sf-surface: #fff;
+  --sf-line: #e2e8e3;
+  --sf-line-strong: #cfd9d1;
+  --sf-heading: #17231e;
+  --sf-body: #48554e;
+  --sf-muted: #748078;
+  --sf-ink: var(--sf-heading);
+  --sf-maroon: #1e5747;
+  --sf-maroon-deep: #173f35;
+  --sf-gold: #9eb8a7;
+  --sf-gold-deep: #376e59;
+  --sf-gold-ink: #e0ece4;
+  --sf-gold-line: #cbd9cf;
+  --sf-gold-wash: #f0f5f1;
+  --sf-hero-glow: rgb(207 224 212 / 42%);
+  --sf-hero-base: #fbfcfa;
+  --sf-eyebrow: #47745f;
+
+  --ap-page: #f7f8f6;
+  --ap-panel: #eff3ef;
+  --ap-ink: #17231e;
+  --ap-grey: #748078;
+  --ap-accent: var(--sf-maroon);
+  --ap-accent-deep: var(--sf-maroon-deep);
+
+  --ax-canvas: #f7f8f6;
+  --ax-panel: #f0f3f0;
+  --ax-surface: #fff;
+  --ax-ink: #17231e;
+  --ax-ink-soft: #48554e;
+  --ax-line: #e2e8e3;
+  --ax-maroon: #1e5747;
+  --ax-maroon-deep: #173f35;
+  --ax-gold: #739b85;
+  --ax-gold-light: #bfd0c3;
+  --ax-gold-deep: #376e59;
+  --ax-shadow-sm: 0 1px 3px rgb(23 45 34 / 5%);
+  --ax-shadow-md: 0 10px 24px rgb(23 45 34 / 8%);
+  --ax-shadow-lg: 0 20px 44px rgb(23 45 34 / 12%);
+  --ax-shadow-gold: 0 12px 26px rgb(55 110 89 / 16%);
+
+  background: var(--sf-canvas);
+  color: var(--sf-body);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.sf-canvas h1,
+.sf-canvas h2,
+.sf-canvas h3 {
+  color: var(--sf-heading);
+  font-family: inherit;
+}
+
+.sf-canvas h1 {
+  letter-spacing: -0.055em;
+}
+
+.sf-canvas .sf-band,
+.sf-canvas .sf-band-gold,
+.sf-canvas .sf-offers-section,
+.sf-canvas .sf-trust-strip {
+  background: var(--sf-cream);
+  border-color: var(--sf-line);
+}
+
+.sf-canvas .sf-band-gold {
+  background: linear-gradient(180deg, #f3f6f3, var(--sf-cream));
+}
+
+.sf-canvas .sf-eyebrow {
+  color: var(--sf-eyebrow);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+}
+
+.sf-canvas .sf-eyebrow::before {
+  width: 1rem;
+  background: var(--sf-gold-deep);
+}
+
+.sf-canvas .sf-topbar {
+  background: var(--sf-maroon-deep);
+  color: rgb(255 255 255 / 84%);
+}
+
+.sf-canvas .sf-header {
+  background: rgb(247 248 246 / 94%);
+  box-shadow: inset 0 -1px 0 var(--sf-line);
+  backdrop-filter: saturate(150%) blur(16px);
+  -webkit-backdrop-filter: saturate(150%) blur(16px);
+}
+
+.sf-canvas .sf-header[data-scrolled='true'] {
+  background: rgb(247 248 246 / 97%);
+  box-shadow: inset 0 -1px 0 var(--sf-line), 0 8px 24px rgb(23 45 34 / 8%);
+}
+
+.sf-canvas .sf-lockup-logo {
+  border: 1px solid var(--sf-line);
+  border-radius: 0.65rem;
+  background: var(--sf-surface);
+  transition: none;
+}
+
+.sf-canvas .sf-lockup:hover .sf-lockup-logo {
+  transform: none;
+}
+
+.sf-canvas .sf-nav-link {
+  color: var(--sf-heading);
+}
+
+.sf-canvas .sf-nav-link::after {
+  height: 1px;
+  background: var(--sf-maroon);
+}
+
+.sf-canvas .sf-nav-link:hover {
+  color: var(--sf-maroon);
+}
+
+.sf-canvas .ax-marquee {
+  background: var(--sf-maroon-deep);
+}
+
+.sf-canvas .ax-marquee-track {
+  padding-block: 0.4rem;
+}
+
+.sf-canvas .ax-marquee-item svg,
+.sf-canvas .ax-marquee-sep {
+  color: var(--sf-gold);
+}
+
+.sf-canvas .sf-hero {
+  padding-block: clamp(3rem, 7vw, 5.5rem) !important;
+  border: 0;
+  background: linear-gradient(135deg, #f0f4f0, #f8faf8 58%, #fbfcfa);
+}
+
+.sf-canvas .sf-hero::before {
+  display: none;
+}
+
+.sf-canvas .sf-hero h1 {
+  font-size: clamp(2.35rem, 6.6vw, 4.1rem);
+  line-height: 1.04;
+  letter-spacing: -0.06em;
+}
+
+.sf-canvas .sf-hero h1 > .sf-line-mask > .sf-line > .sf-gold-text {
+  background: none;
+  color: var(--sf-maroon);
+  -webkit-text-fill-color: currentColor;
+  animation: none;
+}
+
+.sf-canvas .sf-hero-video-card {
+  aspect-ratio: 16 / 10;
+  max-height: 32rem;
+  border-radius: 1.25rem;
+  background: var(--sf-surface);
+  box-shadow: 0 16px 40px rgb(23 45 34 / 10%);
+  animation: none;
+}
+
+.sf-canvas .sf-hero-video-card::after {
+  display: none;
+}
+
+.sf-canvas .sf-stat {
+  border: 1px solid var(--sf-line);
+  border-radius: 0.85rem;
+  background: rgb(255 255 255 / 78%);
+  box-shadow: none;
+}
+
+.sf-canvas .sf-stat:hover {
+  border-color: var(--sf-line-strong);
+  box-shadow: var(--ax-shadow-sm);
+  transform: none;
+}
+
+.sf-canvas .sf-card {
+  border: 1px solid var(--sf-line);
+  border-radius: 1rem;
+  background: var(--sf-surface);
+  box-shadow: none;
+}
+
+.sf-canvas .sf-card::before {
+  display: none;
+}
+
+.sf-canvas .sf-card:hover,
+.sf-canvas .sf-card:focus-within {
+  border-color: var(--sf-line-strong);
+  box-shadow: var(--ax-shadow-md);
+  transform: translateY(-2px);
+}
+
+.sf-canvas .sf-card-media {
+  background: var(--sf-cream);
+}
+
+.sf-canvas .sf-card-media img {
+  transition: transform 420ms ease;
+}
+
+.sf-canvas .sf-card:hover .sf-card-media img {
+  transform: scale(1.025);
+}
+
+.sf-canvas .sf-card-sheen .sf-card-media::after {
+  display: none;
+}
+
+.sf-canvas .sf-btn {
+  border-radius: 0.75rem;
+  font-weight: 600;
+}
+
+.sf-canvas .sf-btn-gold {
+  background: var(--sf-maroon);
+  box-shadow: none;
+}
+
+.sf-canvas .sf-btn-gold::after {
+  display: none;
+}
+
+.sf-canvas .sf-btn-gold:hover {
+  background: var(--sf-maroon-deep);
+  box-shadow: none;
+  transform: translateY(-1px);
+}
+
+.sf-canvas .sf-btn-ghost {
+  border-color: var(--sf-line-strong);
+  background: var(--sf-surface);
+  color: var(--sf-heading);
+  box-shadow: none;
+}
+
+.sf-canvas .sf-btn-ghost:hover {
+  border-color: var(--sf-gold-deep);
+  background: var(--sf-gold-wash);
+  color: var(--sf-maroon);
+  box-shadow: none;
+  transform: none;
+}
+
+.sf-canvas .sf-circle-ring {
+  border: 1px solid var(--sf-line);
+  background: var(--sf-surface);
+}
+
+.sf-canvas .sf-circle:hover .sf-circle-ring {
+  box-shadow: var(--ax-shadow-sm);
+  transform: translateY(-2px);
+}
+
+.sf-canvas .sf-band-tile {
+  border-color: var(--sf-line);
+  border-radius: 0.9rem;
+  box-shadow: none;
+}
+
+.sf-canvas .sf-band-tile:hover {
+  border-color: var(--sf-line-strong);
+  box-shadow: var(--ax-shadow-sm);
+  transform: translateY(-2px);
+}
+
+.sf-canvas .sf-feature-offer {
+  border-radius: 1rem;
+  box-shadow: var(--ax-shadow-md);
+}
+
+.sf-canvas footer.sf-topbar {
+  background: linear-gradient(160deg, #173f35, #102f28);
+}
+
+.sf-canvas .sf-mobile-bar {
+  border-color: var(--sf-line);
+  background: rgb(255 255 255 / 94%);
+  box-shadow: 0 -4px 18px rgb(23 45 34 / 6%);
+}
+
+.sf-canvas .sf-mobile-tab[data-active='true'] {
+  color: var(--sf-maroon);
+}
+
+.sf-canvas .sf-mobile-search {
+  border-color: var(--sf-line);
+  background: var(--sf-surface);
+}
+
+.sf-canvas .sf-mobile-search:focus-within {
+  border-color: var(--sf-maroon);
+}
+
+.sf-canvas .sf-mobile-search-go {
+  background: var(--sf-maroon);
+}
+
+.sf-canvas .sf-whatsapp-fab {
+  box-shadow: 0 8px 22px rgb(23 45 34 / 18%);
+}
+
+.sf-canvas :where(a, button, input):focus-visible {
+  outline: 2px solid var(--sf-maroon);
+  outline-offset: 3px;
+}
+
+@media (max-width: 1023px) {
+  .sf-canvas .sf-card:hover,
+  .sf-canvas .sf-card:focus-within {
+    box-shadow: none;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sf-canvas .sf-hero-video-card,
+  .sf-canvas .sf-hero h1 > .sf-line-mask > .sf-line > .sf-gold-text {
+    animation: none !important;
+  }
+}
+
+/* ---------- 3D typography and depth ---------- */
+@keyframes sf-text-3d-in {
+  from {
+    opacity: 0;
+    filter: blur(5px);
+    transform: translate3d(0, 0.35em, -3rem) rotateX(-68deg);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate3d(0, 0, 0) rotateX(0);
+  }
+}
+
+@keyframes sf-copy-3d-in {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    transform: perspective(900px) translate3d(0, 1rem, -1.5rem) rotateX(-12deg);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: perspective(900px) translate3d(0, 0, 0) rotateX(0);
+  }
+}
+
+@keyframes sf-text-glint {
+  from { background-position: 100% 50%; }
+  to { background-position: -120% 50%; }
+}
+
+.sf-canvas .sf-hero h1 {
+  perspective: 1100px;
+  transform-style: preserve-3d;
+}
+
+.sf-canvas .sf-hero .sf-line {
+  backface-visibility: hidden;
+  transform-origin: 50% 100%;
+  will-change: opacity, transform, filter;
+  animation: sf-text-3d-in 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.sf-canvas .sf-hero .sf-fade-up {
+  will-change: opacity, transform, filter;
+  animation-name: sf-copy-3d-in;
+  animation-duration: 760ms;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.sf-canvas .sf-hero h1 > .sf-line-mask > .sf-line > .sf-gold-text {
+  background: linear-gradient(
+    105deg,
+    var(--sf-maroon-deep) 12%,
+    #39795f 38%,
+    #a9cdb6 50%,
+    #39795f 62%,
+    var(--sf-maroon-deep) 88%
+  );
+  background-size: 240% 100%;
+  background-clip: text;
+  color: transparent;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 8px 24px rgb(30 87 71 / 12%);
+  animation: sf-text-glint 5s ease-in-out 1s infinite alternate;
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
+  .sf-canvas .sf-card,
+  .sf-canvas .sf-hero-video-card,
+  .sf-canvas .sf-band-tile,
+  .sf-canvas .sf-circle-ring {
+    transform-style: preserve-3d;
+    transition:
+      transform 480ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 480ms ease,
+      border-color 240ms ease;
+  }
+
+  .sf-canvas .sf-card:hover,
+  .sf-canvas .sf-card:focus-within {
+    transform: perspective(1100px) rotateX(2deg) rotateY(-2deg) translate3d(0, -4px, 12px);
+    box-shadow: 0 18px 34px rgb(23 45 34 / 13%);
+  }
+
+  .sf-canvas .sf-hero-video-card:hover {
+    transform: perspective(1200px) rotateX(1.5deg) rotateY(-2deg) translate3d(0, -4px, 14px);
+    box-shadow: 0 24px 52px rgb(23 45 34 / 16%);
+  }
+
+  .sf-canvas .sf-band-tile:hover {
+    transform: perspective(900px) rotateX(2deg) rotateY(-1deg) translate3d(0, -3px, 8px);
+  }
+
+  .sf-canvas .sf-circle:hover .sf-circle-ring {
+    transform: perspective(800px) rotateX(5deg) rotateY(-5deg) translateZ(10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sf-canvas .sf-hero .sf-line,
+  .sf-canvas .sf-hero .sf-fade-up,
+  .sf-canvas .sf-hero h1 > .sf-line-mask > .sf-line > .sf-gold-text {
+    animation: none !important;
+    filter: none;
+    transform: none;
+    will-change: auto;
+  }
+
+  .sf-canvas .sf-card,
+  .sf-canvas .sf-hero-video-card,
+  .sf-canvas .sf-band-tile,
+  .sf-canvas .sf-circle-ring {
+    transition: none;
+  }
+
+  .sf-canvas .sf-card:hover,
+  .sf-canvas .sf-card:focus-within,
+  .sf-canvas .sf-hero-video-card:hover,
+  .sf-canvas .sf-band-tile:hover,
+  .sf-canvas .sf-circle:hover .sf-circle-ring {
+    transform: none;
+  }
+}
+
+/* ---------- Immersive dark-gallery direction ---------- */
+.sf-canvas {
+  color-scheme: dark;
+  --background: #080b0a;
+  --foreground: #f3efe3;
+  --card: #121815;
+  --card-foreground: #f3efe3;
+  --popover: #171d19;
+  --popover-foreground: #f3efe3;
+  --primary: #c3a76a;
+  --primary-foreground: #17140e;
+  --secondary: #1a201b;
+  --secondary-foreground: #e0d2ad;
+  --muted: #171d19;
+  --muted-foreground: #a0a49a;
+  --accent: #28261e;
+  --accent-foreground: #e5ce91;
+  --border: rgb(216 190 128 / 15%);
+  --input: rgb(216 190 128 / 21%);
+  --ring: #dfc782;
+  --sf-canvas: #080b0a;
+  --sf-cream: #101513;
+  --sf-cream-soft: #171d19;
+  --sf-surface: #121815;
+  --sf-line: rgb(216 190 128 / 15%);
+  --sf-line-strong: rgb(216 190 128 / 32%);
+  --sf-heading: #f3efe3;
+  --sf-body: #c5c6bd;
+  --sf-muted: #92988f;
+  --sf-ink: var(--sf-heading);
+  --sf-maroon: #c3a76a;
+  --sf-maroon-deep: #302719;
+  --sf-gold: #d7bd7e;
+  --sf-gold-deep: #d2b36b;
+  --sf-gold-ink: #e6d6ad;
+  --sf-gold-line: rgb(215 189 126 / 30%);
+  --sf-gold-wash: rgb(215 189 126 / 9%);
+  --sf-hero-glow: rgb(177 135 61 / 20%);
+  --sf-hero-base: #080b0a;
+  --sf-eyebrow: #d8bd7c;
+
+  --ap-page: #080b0a;
+  --ap-panel: #111613;
+  --ap-surface: #151a16;
+  --ap-ink: #f3efe3;
+  --ap-ink-soft: #c5c6bd;
+  --ap-grey: #92988f;
+  --ap-line: rgb(216 190 128 / 18%);
+  --ap-link: #dfc681;
+  --ap-accent: var(--sf-maroon);
+  --ap-accent-deep: #ad8d4e;
+  --ap-shadow: 0 10px 28px rgb(0 0 0 / 28%);
+  --ap-shadow-lift: 0 22px 54px rgb(0 0 0 / 38%);
+  --ap-shadow-card: 0 8px 24px rgb(0 0 0 / 24%);
+
+  --ax-canvas: #080b0a;
+  --ax-panel: #111613;
+  --ax-surface: #151a16;
+  --ax-ink: #f3efe3;
+  --ax-ink-soft: #c5c6bd;
+  --ax-line: rgb(216 190 128 / 18%);
+  --ax-maroon: #c3a76a;
+  --ax-maroon-deep: #302719;
+  --ax-gold: #c6a45f;
+  --ax-gold-light: #ead9aa;
+  --ax-gold-deep: #d2b36b;
+  --ax-shadow-sm: 0 4px 14px rgb(0 0 0 / 22%);
+  --ax-shadow-md: 0 14px 34px rgb(0 0 0 / 32%);
+  --ax-shadow-lg: 0 24px 60px rgb(0 0 0 / 42%);
+  --ax-shadow-gold: 0 14px 34px rgb(198 164 95 / 18%);
+
+  background:
+    radial-gradient(ellipse at 50% -18rem, rgb(142 110 53 / 13%), transparent 42rem),
+    var(--sf-canvas);
+  color: var(--sf-body);
+}
+
+.sf-canvas .sf-band,
+.sf-canvas .sf-band-gold,
+.sf-canvas .sf-offers-section,
+.sf-canvas .sf-trust-strip {
+  background: linear-gradient(145deg, #111613, #0c100e);
+  border-color: var(--sf-line);
+}
+
+.sf-canvas .sf-band-gold {
+  background:
+    radial-gradient(ellipse at 90% 0%, rgb(184 145 70 / 11%), transparent 30rem),
+    linear-gradient(145deg, #131713, #0b0e0d);
+}
+
+.sf-canvas .sf-topbar,
+.sf-canvas .ax-marquee {
+  background: #070908;
+  color: #d4d0c4;
+}
+
+.sf-canvas .sf-header {
+  background: rgb(8 11 10 / 90%);
+  box-shadow: inset 0 -1px 0 var(--sf-line);
+  backdrop-filter: saturate(130%) blur(20px);
+  -webkit-backdrop-filter: saturate(130%) blur(20px);
+}
+
+.sf-canvas .sf-header[data-scrolled='true'] {
+  background: rgb(8 11 10 / 96%);
+  box-shadow: inset 0 -1px 0 var(--sf-line), 0 10px 34px rgb(0 0 0 / 28%);
+}
+
+.sf-canvas .sf-nav-link,
+.sf-canvas .sf-lockup-name {
+  color: var(--sf-heading);
+}
+
+.sf-canvas .sf-nav-link:hover,
+.sf-canvas .sf-lockup-tagline {
+  color: var(--sf-muted);
+}
+
+.sf-canvas .sf-hero {
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 78% 45%, rgb(165 124 55 / 13%), transparent 32rem),
+    radial-gradient(ellipse at 5% 90%, rgb(55 83 63 / 15%), transparent 28rem),
+    linear-gradient(145deg, #090c0b, #101411 58%, #080a09);
+}
+
+.sf-canvas .sf-hero::before {
+  display: block;
+  inset: -18% -10%;
+  background:
+    radial-gradient(30rem 24rem at 82% 28%, rgb(213 184 112 / 10%), transparent 70%),
+    radial-gradient(32rem 22rem at 20% 75%, rgb(63 97 71 / 12%), transparent 68%);
+  animation: sf-gallery-spotlight 14s ease-in-out infinite alternate;
+}
+
+.sf-canvas .sf-hero-video-card {
+  border: 1px solid var(--sf-gold-line);
+  background: #0c100e;
+  box-shadow: 0 20px 60px rgb(0 0 0 / 42%), 0 0 0 1px rgb(215 189 126 / 7%);
+}
+
+.sf-canvas .sf-hero-video-card::after {
+  display: block;
+  background: linear-gradient(145deg, rgb(255 246 220 / 10%), transparent 38%, rgb(0 0 0 / 12%));
+  pointer-events: none;
+}
+
+.sf-canvas .sf-hero h1 > .sf-line-mask > .sf-line > .sf-gold-text {
+  background: linear-gradient(105deg, #a88747 8%, #f0dda7 36%, #fff4d2 50%, #c3a15c 66%, #a88747 92%);
+  background-size: 240% 100%;
+  background-clip: text;
+  color: transparent;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 8px 28px rgb(214 181 105 / 18%);
+}
+
+.sf-canvas .sf-card,
+.sf-canvas .sf-stat,
+.sf-canvas .sf-band-tile {
+  border-color: var(--sf-line);
+  background: linear-gradient(150deg, rgb(24 29 25 / 96%), rgb(14 18 16 / 98%));
+  box-shadow: 0 10px 30px rgb(0 0 0 / 20%), inset 0 1px 0 rgb(255 255 255 / 3%);
+}
+
+.sf-canvas .sf-card-media {
+  background: #0b0e0c;
+}
+
+.sf-canvas .bg-white {
+  background-color: var(--sf-surface) !important;
+  color: var(--sf-body);
+}
+
+.sf-canvas .sf-card:hover,
+.sf-canvas .sf-card:focus-within,
+.sf-canvas .sf-band-tile:hover {
+  border-color: rgb(215 189 126 / 42%);
+  box-shadow: 0 20px 48px rgb(0 0 0 / 42%), 0 0 24px rgb(198 164 95 / 8%);
+}
+
+.sf-canvas .sf-stat:hover {
+  border-color: var(--sf-line-strong);
+  background: #1a201b;
+}
+
+.sf-canvas .sf-btn-gold {
+  border: 1px solid rgb(255 239 196 / 38%);
+  background: linear-gradient(135deg, #dfc782, #ad8d4e);
+  color: #17140e;
+  box-shadow: 0 8px 26px rgb(183 145 72 / 19%), inset 0 1px 0 rgb(255 255 255 / 35%);
+}
+
+.sf-canvas .sf-btn-gold:hover {
+  background: linear-gradient(135deg, #edd99d, #c2a15e);
+  box-shadow: 0 12px 32px rgb(183 145 72 / 28%), inset 0 1px 0 rgb(255 255 255 / 38%);
+}
+
+.sf-canvas .sf-btn-ghost {
+  border: 1px solid var(--sf-line-strong);
+  background: rgb(255 255 255 / 4%);
+  color: var(--sf-heading);
+}
+
+.sf-canvas .sf-btn-ghost:hover {
+  border-color: rgb(215 189 126 / 55%);
+  background: rgb(215 189 126 / 9%);
+  color: #f4e3b4;
+}
+
+.sf-canvas .sf-circle-ring {
+  border-color: var(--sf-line-strong);
+  background: radial-gradient(circle at 30% 20%, #28261e, #111512 72%);
+}
+
+.sf-canvas .sf-mobile-bar {
+  border-color: var(--sf-line);
+  background: rgb(9 12 10 / 94%);
+  box-shadow: 0 -8px 26px rgb(0 0 0 / 38%);
+}
+
+.sf-canvas .sf-mobile-tab {
+  color: #969b91;
+}
+
+.sf-canvas .sf-mobile-tab[data-active='true'] {
+  color: #e2c883;
+}
+
+.sf-canvas .sf-mobile-search {
+  border-color: var(--sf-line-strong);
+  background: #121714;
+}
+
+.sf-canvas .sf-mobile-search input {
+  color: var(--sf-heading);
+}
+
+.sf-canvas .sf-mobile-search-go {
+  background: linear-gradient(135deg, #dfc782, #ad8d4e);
+  color: #17140e;
+}
+
+.sf-canvas .sf-chip {
+  border-color: var(--sf-line);
+  background: #151a16;
+  color: var(--sf-body);
+}
+
+.sf-canvas .sf-chip[data-active='true'] {
+  border-color: #b89958;
+  background: #b89958;
+  color: #16130d;
+}
+
+.sf-canvas footer.sf-topbar {
+  background:
+    radial-gradient(ellipse at 80% 0%, rgb(181 144 73 / 10%), transparent 32rem),
+    linear-gradient(155deg, #0d110f, #070908);
+}
+
+.sf-canvas .sf-whatsapp-fab {
+  box-shadow: 0 12px 32px rgb(0 0 0 / 40%);
+}
+
+.sf-canvas :where(a, button, input, select, textarea):focus-visible {
+  outline-color: #dfc782;
+}
+
+@keyframes sf-gallery-spotlight {
+  from { transform: translate3d(-1.5%, 0, 0) scale(1); }
+  to { transform: translate3d(1.5%, -1%, 0) scale(1.04); }
+}
+
+html[data-admin-mode='true'][data-theme='dark'] {
+  color-scheme: dark;
+  --background: #090c0b;
+  --foreground: #f1eee4;
+  --card: #141916;
+  --card-foreground: #eeeade;
+  --popover: #191e1a;
+  --popover-foreground: #eeeade;
+  --primary: #365747;
+  --primary-foreground: #f3eee1;
+  --secondary: #202621;
+  --secondary-foreground: #e2d7b8;
+  --muted: #1b211d;
+  --muted-foreground: #a1a79d;
+  --accent: #2a2a20;
+  --accent-foreground: #ead49a;
+  --destructive: #b6524b;
+  --border: rgb(218 190 125 / 17%);
+  --input: rgb(218 190 125 / 21%);
+  --ring: #d6b96f;
+  --chart-1: #d6b96f;
+  --chart-2: #78aa8a;
+  --chart-3: #7d9bb4;
+  --chart-4: #c18b67;
+  --chart-5: #a990c2;
+  --sidebar: #0a0e0c;
+  --sidebar-foreground: #ddd9ce;
+  --sidebar-primary: #dfc782;
+  --sidebar-primary-foreground: #17140e;
+  --sidebar-accent: #1c241e;
+  --sidebar-accent-foreground: #f1dfaa;
+  --sidebar-border: rgb(218 190 125 / 14%);
+  --sidebar-ring: #dfc782;
+  --gold: #d6b96f;
+  --gold-soft: #29261c;
+  --gold-deep: #e0c579;
+  --success: #77bd91;
+  --success-soft: #17291d;
+  --warn: #dfb864;
+  --warn-soft: #2b2517;
+  --shadow-sm: 0 4px 14px rgb(0 0 0 / 26%);
+  --shadow-md: 0 14px 36px rgb(0 0 0 / 34%);
+  --shadow-lg: 0 28px 68px rgb(0 0 0 / 48%);
+}
+
+.admin-workspace[data-admin-theme='dark'] {
+  background:
+    radial-gradient(ellipse at 88% -12rem, rgb(175 136 64 / 12%), transparent 34rem),
+    var(--background);
+}
+
+.admin-workspace[data-admin-theme='dark'] .dashboard-canvas {
+  background:
+    radial-gradient(ellipse at 82% 0%, rgb(160 123 61 / 9%), transparent 36rem),
+    linear-gradient(145deg, #0b0f0d, #090c0b 60%, #0c100e);
+}
+
+.admin-workspace[data-admin-theme='dark'] .admin-topbar {
+  background: rgb(13 17 15 / 92%);
+  box-shadow: 0 1px 0 var(--border), 0 12px 32px rgb(0 0 0 / 28%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.admin-workspace[data-admin-theme='dark'] .app-sidebar {
+  background:
+    radial-gradient(ellipse at 0% 0%, rgb(168 127 54 / 10%), transparent 25rem),
+    linear-gradient(165deg, #0d120f, #080b09 75%);
+  box-shadow: inset -1px 0 0 rgb(225 194 122 / 10%);
+}
+
+.admin-workspace[data-admin-theme='dark'] .business-hero {
+  border: 1px solid rgb(220 190 121 / 22%);
+  background:
+    radial-gradient(ellipse at 88% 18%, rgb(210 175 96 / 18%), transparent 20rem),
+    radial-gradient(ellipse at 72% 110%, rgb(50 87 62 / 26%), transparent 28rem),
+    linear-gradient(135deg, #181a15, #101512 58%, #0c100e);
+  box-shadow: 0 28px 70px rgb(0 0 0 / 38%), inset 0 1px 0 rgb(255 255 255 / 4%);
+  transform-style: preserve-3d;
+}
+
+.admin-workspace[data-admin-theme='dark'] .business-hero::before,
+.admin-workspace[data-admin-theme='dark'] .business-hero::after {
+  border-color: rgb(223 199 130 / 16%);
+}
+
+.admin-workspace[data-admin-theme='dark'] .business-hero-metric {
+  border-color: rgb(223 199 130 / 23%);
+  background: rgb(255 255 255 / 4%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 5%);
+}
+
+.admin-workspace[data-admin-theme='dark'] .business-card {
+  border: 1px solid rgb(218 190 125 / 13%);
+  background: linear-gradient(145deg, rgb(23 29 25 / 98%), rgb(17 22 19 / 98%));
+  box-shadow: 0 12px 32px rgb(0 0 0 / 24%), inset 0 1px 0 rgb(255 255 255 / 3%);
+}
+
+.admin-workspace[data-admin-theme='dark'] .business-card::before {
+  background: linear-gradient(90deg, transparent, rgb(224 197 121 / 70%), transparent);
+}
+
+.admin-workspace[data-admin-theme='dark'] .business-list-row {
+  border: 1px solid rgb(218 190 125 / 11%);
+  background: #141916;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 20%);
+}
+
+.admin-workspace[data-admin-theme='dark'] .business-list-row:hover {
+  border-color: rgb(218 190 125 / 30%);
+  background: #191f1a;
+  box-shadow: 0 16px 38px rgb(0 0 0 / 36%);
+}
+
+.admin-workspace[data-admin-theme='dark'] .business-primary-card {
+  border-color: rgb(218 190 125 / 30%);
+}
+
+.admin-workspace[data-admin-theme='dark'] .business-invoice {
+  background: #f8f6ef;
+  color: #1b1b18;
+}
+
+.admin-workspace[data-admin-theme='dark'] :where(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid #dfc782;
+  outline-offset: 3px;
+}
+
+.admin-workspace[data-admin-theme='dark'] .bg-white {
+  background-color: var(--card) !important;
+}
+
+.login-canvas {
+  --background: #090c0b;
+  --foreground: #f1eee4;
+  --card: #141916;
+  --card-foreground: #eeeade;
+  --primary: #365747;
+  --primary-foreground: #f3eee1;
+  --border: rgb(218 190 125 / 17%);
+  --input: rgb(218 190 125 / 21%);
+  --gold: #d6b96f;
+  --gold-soft: #29261c;
+  --gold-deep: #e0c579;
+  --muted-foreground: #a1a79d;
+  background:
+    radial-gradient(ellipse at 75% 12%, rgb(186 145 65 / 18%), transparent 30rem),
+    radial-gradient(ellipse at 12% 90%, rgb(55 94 67 / 20%), transparent 30rem),
+    #090c0b;
+}
+
+.login-canvas > div {
+  border-color: rgb(218 190 125 / 19%);
+  background: linear-gradient(145deg, #171c18, #101412);
+  box-shadow: 0 32px 90px rgb(0 0 0 / 52%), inset 0 1px 0 rgb(255 255 255 / 4%);
+}
+
+.login-canvas > div > div:first-child {
+  background:
+    radial-gradient(ellipse at 82% 12%, rgb(197 158 78 / 22%), transparent 24rem),
+    linear-gradient(145deg, #1d211a, #101613);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .admin-workspace[data-admin-theme='dark'] .business-card:hover {
+    transform: perspective(1200px) rotateX(1deg) translate3d(0, -3px, 8px);
+    box-shadow: 0 22px 50px rgb(0 0 0 / 40%), 0 0 24px rgb(198 164 95 / 7%);
+  }
+
+  .admin-workspace[data-admin-theme='dark'] .business-hero:hover {
+    transform: perspective(1500px) rotateX(0.7deg) translateZ(5px);
+    transition: transform 500ms ease, box-shadow 500ms ease;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sf-canvas .sf-hero::before {
+    animation: none !important;
+  }
+
+  .admin-workspace[data-admin-theme='dark'] .business-card,
+  .admin-workspace[data-admin-theme='dark'] .business-hero {
+    transition: none;
+  }
+
+  .admin-workspace[data-admin-theme='dark'] .business-card:hover,
+  .admin-workspace[data-admin-theme='dark'] .business-hero:hover {
+    transform: none;
+  }
+}
+
+.sf-canvas .sf-social-rail {
+  scroll-padding-inline: 1rem;
+  scrollbar-color: rgb(215 189 126 / 58%) rgb(255 255 255 / 5%);
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+
+.sf-canvas .sf-social-rail::-webkit-scrollbar {
+  height: 6px;
+}
+
+.sf-canvas .sf-social-rail::-webkit-scrollbar-track {
+  border-radius: 999px;
+  background: rgb(255 255 255 / 5%);
+}
+
+.sf-canvas .sf-social-rail::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgb(215 189 126 / 58%);
+}
+
+.sf-canvas .sf-step-icon {
+  position: relative;
+  border: 1px solid rgb(255 239 196 / 48%);
+  background:
+    radial-gradient(circle at 30% 20%, #f8edce, transparent 48%),
+    linear-gradient(145deg, #ddc27d, #a98542);
+  color: #18150e;
+  box-shadow:
+    0 8px 20px rgb(0 0 0 / 32%),
+    inset 0 1px 0 rgb(255 255 255 / 55%);
+  transform-style: preserve-3d;
+  transition: transform 320ms ease, box-shadow 320ms ease;
+}
+
+.sf-canvas .sf-step-icon::after {
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgb(255 255 255 / 24%);
+  border-radius: 0.9rem;
+  content: '';
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sf-canvas .sf-card:hover .sf-step-icon {
+    transform: perspective(500px) rotateX(8deg) rotateY(-10deg) translateZ(8px);
+    box-shadow:
+      0 12px 26px rgb(0 0 0 / 40%),
+      0 0 18px rgb(215 189 126 / 15%),
+      inset 0 1px 0 rgb(255 255 255 / 60%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sf-canvas .sf-step-icon {
+    transition: none;
+  }
+
+  .sf-canvas .sf-card:hover .sf-step-icon {
+    transform: none;
+  }
+}

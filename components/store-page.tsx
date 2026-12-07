@@ -1,0 +1,814 @@
+'use client'
+
+// ===========================================================================
+// The shop window: landing page + the online store, in one page.
+//
+// Modelled on the familiar Indian jewellery-counter layout — a thin maroon
+// utility bar, a clean white header, a short cream banner, round "shop by"
+// shortcuts, then a dense grid of white product tiles. Nothing hides behind a
+// cinematic dark hero; the customer sees the collection immediately.
+//
+// Structure, top to bottom:
+//   1. Utility bar   — offers / track order / shop owner door
+//   2. Header        — logo, plain nav, basket
+//   3. Banner        — short cream hero with live shop numbers
+//   4. Trust strip   — affordable materials / delivery assurances
+//   5. Shop by       — round collection shortcuts
+//   6. Collections   — the shop's own collections, with counts and prices
+//   7. Store         — search + filters + product grid
+//   8. Boutique      — visit / call / WhatsApp
+//   9. Footer        — hours, address, admin door
+//
+// Everything below reads from two sources: the public catalogue endpoint (for
+// products and shop details) and the basket context (for what the customer has
+// chosen). No admin endpoint is touched from this page.
+// ===========================================================================
+
+import { useCallback, useState } from 'react'
+import Link from 'next/link'
+import { useRouter } from 'next/navigation'
+import {
+  ArrowRight,
+  AtSign,
+  BadgeCheck,
+  CirclePlay,
+  Clock3,
+  Gem,
+  Heart,
+  MapPin,
+  Menu,
+  Navigation,
+  Package,
+  Phone,
+  Search,
+  ShieldCheck,
+  ShoppingBag,
+  Truck,
+  X,
+} from 'lucide-react'
+import { CartProvider, useCart } from '@/components/store/cart'
+import { WishlistProvider, useWishlist } from '@/components/store/wishlist'
+import CartDrawer, { type PlacedOrder } from '@/components/store/cart-drawer'
+import OrderSuccess from '@/components/store/order-success'
+import OfferPopup from '@/components/store/offer-popup'
+import MobileBar, { type MobileTab } from '@/components/store/mobile-bar'
+import PromoMarquee from '@/components/store/promo-marquee'
+import { BackToTop, SavedDrawer } from '@/components/store/store-extras'
+import RecentlyViewedRail from '@/components/store/recently-viewed-rail'
+import SocialFeedSection from '@/components/store/social-feed-section'
+import { StoreFooter } from '@/components/store/store-shell'
+import {
+  BestSellersRail,
+  BudgetRail,
+  CategoryRail,
+  CollectionStories,
+  CounterNotice,
+  OrderSteps,
+  PromiseBand,
+} from '@/components/store/store-sections'
+import { useRevealOnScroll, useHeaderLift, ScrollProgress } from '@/components/store/reveal'
+import { useCardSpotlight } from '@/components/store/use-card-spotlight'
+import { WhatsAppMark } from '@/components/store/share-menu'
+import { useApi } from '@/lib/use-api'
+import { rupees, telLink, whatsappLink } from '@/lib/store'
+import type { PriceBand, Shop, StoreCatalogue } from '@/lib/types'
+
+const HERO_LINES = ['Style that looks', 'like gold, priced', 'for you.']
+
+export default function StorePage() {
+  return (
+    <CartProvider>
+      <WishlistProvider>
+        <ShopWindow />
+      </WishlistProvider>
+    </CartProvider>
+  )
+}
+
+function ShopWindow() {
+  const router = useRouter()
+  const { data, isLoading, error } = useApi<StoreCatalogue>('/api/store/catalogue', { refreshInterval: 60_000 })
+  const cart = useCart()
+  const saved = useWishlist()
+  useRevealOnScroll()
+  // The glass masthead lifts once the page moves under it.
+  useHeaderLift()
+  // The pointer-tracked spotlight every product card paints under its content.
+  useCardSpotlight()
+
+  const [basketOpen, setBasketOpen] = useState(false)
+  const [savedOpen, setSavedOpen] = useState(false)
+  const [placed, setPlaced] = useState<PlacedOrder | null>(null)
+  const [menuOpen, setMenuOpen] = useState(false)
+
+  /*
+   * The landing page is always the Home tab. Every other destination — Shop,
+   * Offers, Collections, Boutique — is now its own route, so the tab there is
+   * decided by the store shell from the pathname, not here.
+   */
+  const activeTab: MobileTab = 'home'
+
+  const shop = data?.shop ?? null
+  const products = data?.products ?? []
+
+  const findProduct = useCallback((code: number) => products.find((product) => product.code === code), [products])
+
+  const priceFrom = products.length > 0 ? Math.min(...products.map((product) => product.price)) : 0
+  const categoryCount = new Set(products.map((product) => product.category)).size
+  const call = telLink(shop?.phone)
+  const whatsapp = whatsappLink(
+    shop?.whatsapp ?? shop?.phone,
+    `Hello ${shop?.name ?? ''}, I would like to know more about your collection.`,
+  )
+  const mapsUrl = shop?.mapsUrl ?? (shop?.address
+    ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${shop.name}, ${shop.address}`)}`
+    : null)
+
+  /**
+   * The festival offer, when one is running.
+   *
+   * Nothing is derived here beyond the browse target: the server has already
+   * decided whether it is live and how long is left, against the shop's own
+   * business day.
+   */
+  const offer = data?.offer ?? null
+
+  /**
+   * The shelf of pieces the page leads with.
+   *
+   * When the shop has genuinely sold something the rail is its best sellers and
+   * says so. Otherwise it shows the newest pieces under a "New at the counter"
+   * heading — a full shelf with an honest label, never a false best seller.
+   */
+  const bestSellers = (data?.bestSellers ?? []).slice(0, 8)
+  const hasSalesData = bestSellers.length > 0
+  const soldCounts = data?.soldCounts ?? {}
+  // Show the available products even if the shop currently has only one; the
+  // shelf is a product listing, not a duplicate carousel.
+  const shelfProducts = hasSalesData ? bestSellers : products.slice(0, 8)
+  const showShelf = shelfProducts.length > 0
+
+  /**
+   * Where each section lives.
+   *
+   * The sections used to be anchors on this one page, reached by scrolling. Each
+   * is now a page of its own, so a shelf can be linked, bookmarked and shared and
+   * the back button behaves — so every "go to a section" call routes instead of
+   * scrolling.
+   */
+  const SECTION_HREF: Record<string, string> = {
+    collections: '/collections',
+    offers: '/offers',
+    store: '/shop',
+    boutique: '/boutique',
+  }
+
+  /** Opens the Shop page, optionally pre-filtered by a collection, category or budget band. */
+  const openStore = (patch?: { collection?: string; category?: string; band?: PriceBand | null }) => {
+    const params = new URLSearchParams()
+    if (patch?.collection && patch.collection !== 'All') params.set('collection', patch.collection)
+    if (patch?.category && patch.category !== 'All') params.set('category', patch.category)
+    const query = params.toString()
+    router.push(query ? `/shop?${query}` : '/shop')
+  }
+
+  /**
+   * Which bottom-bar tab is lit.
+   *
+   * The storefront is now a landing page whose sections are their own routes, so
+   * the only tab this page owns is Home — every other destination is a navigation
+   * away, handled by the store shell on the page it lands on.
+   */
+  const goToTab = (tab: 'home' | 'shop' | 'offers') => {
+    if (tab === 'home') router.push('/')
+    else if (tab === 'shop') router.push('/shop')
+    else router.push('/offers')
+  }
+
+  return (
+    <div className="sf-canvas min-h-screen">
+      {/* How far through the catalogue the reader is. */}
+      <ScrollProgress />
+
+      {/* ---------------------------- Utility bar ---------------------------- */}
+      <div className="sf-topbar px-4 pt-[max(0.5rem,env(safe-area-inset-top))] pb-2 text-[11px] sm:px-7 sm:py-2">
+        <div className="mx-auto flex w-full max-w-[68rem] items-center justify-between gap-4">
+          <p className="truncate">One-gram gold · Panchaloha · Silver · Beautiful designs at affordable prices</p>
+          <div className="hidden shrink-0 items-center gap-5 sm:flex">
+            <Link href="/track" className="transition hover:text-white">
+              Track order
+            </Link>
+            {call && (
+              <a href={call} className="inline-flex items-center gap-1.5 transition hover:text-white">
+                <Phone className="size-3" /> {shop?.phone}
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* ------------------------------- Header ------------------------------- */}
+      <header className="sf-header sticky top-0 z-40">
+        <div className="mx-auto flex w-full max-w-[68rem] items-center gap-3 px-4 py-3 sm:px-7">
+          {/*
+            The shop's lockup: logo + name.
+
+            This is the one thing in the header that must never be squeezed. On
+            a phone the old row let the four action buttons on the right take
+            whatever width they liked, and the name — the shop's whole identity —
+            was the first thing to truncate to "SRI MAHA …". So the name is
+            given priority now: on mobile it takes the space it needs and the
+            action cluster is the part that shrinks.
+
+            On a phone the lockup is the only thing in the row's flex flow that
+            should grow (`flex-1`), so it claims the free room left by the icon
+            buttons. From `lg` up the header's own nav sits in the same row, and
+            there `flex-1` is wrong: with a 0 flex-basis the lockup would yield
+            every pixel to the nav and collapse to a sliver. So the growth is
+            cancelled at `lg` and the lockup keeps its natural width instead.
+          */}
+          <Link
+            href="/"
+            className="sf-lockup flex min-w-0 flex-1 items-center gap-2.5 lg:flex-none"
+          >
+            {data?.shop ? (
+              <img
+                src={`/api/brand?kind=logo&v=${encodeURIComponent(data.updatedAt)}`}
+                alt={`${shop?.name ?? 'Shop'} logo`}
+                className="sf-lockup-logo"
+                onError={(event) => {
+                  // A shop without a logo falls back to the mark, not a broken icon.
+                  event.currentTarget.style.display = 'none'
+                }}
+              />
+            ) : null}
+            <span className="flex min-w-0 flex-col justify-center">
+              <span className="sf-lockup-name" title={shop?.name ?? 'Sri Maha Laxmi Jewellers'}>
+                {shop?.name ?? 'Sri Maha Laxmi Jewellers'}
+              </span>
+              <span className="sf-lockup-tagline">Affordable jewellery</span>
+            </span>
+          </Link>
+
+            {/*
+              The desktop section nav.
+
+              The row is three parts: brand (left), nav (middle), actions
+              (right). The nav is the part that absorbs the free space and
+              right-aligns itself (`flex-1` + `justify-end`) — NOT the actions,
+              which are `shrink-0` and would otherwise be pushed past the
+              container's right edge when the row ran out of room. Giving the
+              nav the growth is what keeps the right-hand buttons flush inside
+              the header instead of hanging off it.
+            */}
+            <nav className="sf-nav hidden min-w-0 flex-1 items-center justify-end lg:flex" aria-label="Sections">
+              {[
+                { label: 'Collections', id: 'collections' },
+                // Offers is placed second: during a festival it is the reason most
+                // customers came, and it is the section that changes fastest.
+                { label: 'Offers', id: 'offers' },
+                { label: 'Shop', id: 'store' },
+                { label: 'Boutique', id: 'boutique' },
+              ].map((item) => (
+                <Link key={item.id} href={SECTION_HREF[item.id]} className="sf-nav-link">
+                  {item.label}
+                </Link>
+              ))}
+              {/*
+                The doors beside the sections: a search and the customer's own
+                orders. Both open real pages rather than filtering in place, so
+                a search can be bookmarked and shared and the back button behaves
+                as expected.
+
+                "Track order" used to sit here too and is deliberately gone: it
+                is already in the utility bar directly above this header, on the
+                same screen — two copies of one link 40px apart. Removing the
+                duplicate is what frees the room for "Collections", which was
+                otherwise scrolled out of sight in the header at 1280px.
+              */}
+              <Link href="/search" className="sf-nav-link">
+                Search
+              </Link>
+              <Link href="/orders" className="sf-nav-link">
+                My orders
+              </Link>
+            </nav>
+
+          <div className="flex shrink-0 items-center gap-2 lg:ml-2">
+            {/*
+              The "Affordable styles" pill.
+
+              Purely decorative — every word of it is already said in the hero
+              underneath. At `xl` (1280px) it took 133px and was the last straw
+              that pushed the action buttons past the header's right edge, so it
+              now waits for `2xl` (1536px), where the row has room to spare.
+            */}
+            <span
+              className="hidden items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-medium whitespace-nowrap 2xl:flex"
+              style={{ background: 'var(--ap-panel)', color: 'var(--ap-grey)' }}
+            >
+              <BadgeCheck className="size-3.5" style={{ color: 'var(--ap-accent)' }} /> Affordable styles
+            </span>
+
+            {/*
+              Call the shop.
+
+              Wrapped in a span rather than hidden on the button itself: the
+              `.sf-btn` class carries `display: inline-flex`, whose specificity
+              beats Tailwind's `hidden` utility — so `hidden sm:flex` on the
+              button silently failed and the icon stayed on a phone, eating the
+              40px the shop's name needed. Hiding the wrapper sidesteps that
+              entirely.
+            */}
+            {call && (
+              <span className="hidden sm:flex">
+                <a href={call} aria-label="Call the shop" className="sf-btn sf-btn-ghost size-10">
+                  <Phone className="size-4" />
+                </a>
+              </span>
+            )}
+
+            {/*
+              Saved pieces, beside the basket.
+
+              Amazon trains customers to look here for a shortlist they set
+              aside, and the heart carries its own count the way the basket does
+              — so a customer who saved four pieces on the way down knows that
+              before they reach the bottom.
+
+              Hidden on a phone, where the bottom bar already carries a Saved tab
+              with this exact count. Showing the same control twice in the same
+              viewport spent header width the shop's name needed, and taught the
+              customer to look in two places for one thing. It returns from `sm`
+              up, where that bar is not drawn.
+            */}
+            <div className="relative hidden shrink-0 sm:block">
+              <button
+                onClick={() => setSavedOpen(true)}
+                className="sf-btn sf-btn-ghost size-10"
+                aria-label={`Open saved pieces, ${saved.count} items`}
+              >
+                <Heart className="size-4" />
+              </button>
+              {saved.ready && saved.count > 0 && (
+                <span key={saved.count} className={`sf-count sf-pop${saved.count > 9 ? ' sf-count-many' : ''}`}>
+                  {saved.count > 99 ? '99+' : saved.count}
+                </span>
+              )}
+            </div>
+
+            {/* The wrapper is the anchoring box for the count. It sits outside the
+                button because `.sf-btn-gold` sets overflow:hidden for its sheen,
+                which would otherwise clip a badge hanging off the corner. */}
+            <div className="relative shrink-0">
+              <button
+                onClick={() => setBasketOpen(true)}
+                className="sf-btn sf-btn-gold h-10 px-4 text-sm"
+                aria-label={`Open basket, ${cart.count} items`}
+              >
+                <ShoppingBag className="size-4" />
+                <span className="hidden sm:inline">Basket</span>
+              </button>
+              {/* Re-keyed on every change so the pop replays each time a piece is
+                  added. Two-digit counts get the slightly smaller type. */}
+              {cart.ready && cart.count > 0 && (
+                <span
+                  key={cart.count}
+                  className={`sf-count sf-pop${cart.count > 9 ? ' sf-count-many' : ''}`}
+                >
+                  {cart.count > 99 ? '99+' : cart.count}
+                </span>
+              )}
+            </div>
+
+            {/*
+              The hamburger, phones and tablets only.
+
+              Hidden by a wrapper, not on the button: `.sf-btn` sets
+              `display: inline-flex` and out-specifies Tailwind's `lg:hidden`
+              (`display: none`), so the class on the button silently did nothing
+              and the menu icon sat in the desktop header taking 40px the nav
+              needed.
+            */}
+            <span className="flex lg:hidden">
+              <button
+                onClick={() => setMenuOpen((value) => !value)}
+                aria-label="Menu"
+                className="sf-btn sf-btn-ghost size-10"
+              >
+                {menuOpen ? <X className="size-4" /> : <Menu className="size-4" />}
+              </button>
+            </span>
+          </div>
+        </div>
+
+        {menuOpen && (
+          <nav className="animate-rise-in border-t border-line px-4 py-3 lg:hidden" aria-label="Sections">
+            {[
+              { label: 'Collections', id: 'collections' },
+              { label: 'Offers', id: 'offers' },
+              { label: 'Shop the collection', id: 'store' },
+              { label: 'Visit the boutique', id: 'boutique' },
+            ].map((item) => (
+              <Link
+                key={item.id}
+                href={SECTION_HREF[item.id]}
+                onClick={() => setMenuOpen(false)}
+                className="block w-full rounded-lg px-3 py-2.5 text-left text-sm transition hover:bg-cream"
+                style={{ color: 'var(--sf-heading)' }}
+              >
+                {item.label}
+              </Link>
+            ))}
+            <Link
+              href="/track"
+              onClick={() => setMenuOpen(false)}
+              className="block rounded-lg px-3 py-2.5 text-sm transition hover:bg-cream"
+              style={{ color: 'var(--sf-heading)' }}
+            >
+              Track an order
+            </Link>
+            <Link
+              href="/search"
+              onClick={() => setMenuOpen(false)}
+              className="block rounded-lg px-3 py-2.5 text-sm transition hover:bg-cream"
+              style={{ color: 'var(--sf-heading)' }}
+            >
+              Search products
+            </Link>
+            <Link
+              href="/orders"
+              onClick={() => setMenuOpen(false)}
+              className="block rounded-lg px-3 py-2.5 text-sm transition hover:bg-cream"
+              style={{ color: 'var(--sf-heading)' }}
+            >
+              My orders
+            </Link>
+            <Link
+              href="/pages/stores"
+              onClick={() => setMenuOpen(false)}
+              className="block rounded-lg px-3 py-2.5 text-sm transition hover:bg-cream"
+              style={{ color: 'var(--sf-heading)' }}
+            >
+              Our stores
+            </Link>
+          </nav>
+        )}
+
+      </header>
+
+      {/* The ticker: the shop's promises, set moving. */}
+      <PromoMarquee />
+
+      {/*
+        The mobile search + category rail.
+
+        These used to live *inside* the sticky header, so on a phone the pinned
+        chrome was the row, the section strip, the search and the rail all at
+        once — ~267px of a 844px screen, a third of the viewport spent on
+        navigation before a single product was visible. That is the clumsiness.
+
+        They keep the same place in the reading order — directly under the bar,
+        above the goods — but now sit in the normal page flow, outside the
+        sticky header, so they scroll away the moment the customer starts
+        browsing and only the compact row stays pinned. The search is still the
+        first thing on the page and still reachable without opening a menu; it
+        simply stops following the customer down the shelves, which is what
+        Amazon does too.
+      */}
+      <form action="/search" className="sf-mobile-search-wrap px-4 pb-2 pt-2 lg:hidden">
+        <label className="sf-mobile-search">
+          <span className="sf-mobile-search-icon">
+            <Search className="size-4" />
+          </span>
+          <input
+            name="q"
+            type="search"
+            placeholder="Search jewellery, collections, code…"
+            aria-label="Search products"
+            enterKeyHint="search"
+          />
+          <button type="submit" className="sf-mobile-search-go" aria-label="Search">
+            <ArrowRight className="size-4" />
+          </button>
+        </label>
+      </form>
+
+      {data && data.categoryRails.length > 1 && (
+        <nav aria-label="Shop by category" className="sf-mobile-cat-wrap px-4 pb-1 lg:hidden">
+          <div className="sf-mobile-cats">
+            {data.categoryRails.slice(0, 10).map((entry) => (
+              <button
+                key={entry.name}
+                onClick={() => openStore({ category: entry.name })}
+                className="sf-mobile-cat"
+              >
+                <span className="sf-mobile-cat-ring">
+                  {entry.imageCode ? (
+                    <img
+                      src={`/api/store/image?id=${entry.imageCode}`}
+                      alt=""
+                      loading="lazy"
+                      className="size-full object-cover"
+                    />
+                  ) : (
+                    <Gem className="size-5" style={{ color: 'var(--sf-gold-deep)' }} strokeWidth={1.3} />
+                  )}
+                </span>
+                <span className="sf-mobile-cat-label">{entry.name}</span>
+              </button>
+            ))}
+          </div>
+        </nav>
+      )}
+
+      {/* -------------------------------- Banner -------------------------------- */}
+      {/*
+        The hero, given depth.
+
+        The panel and the copy drift at different speeds as the page scrolls, so
+        the first screen slides apart like a shop window rather than leaving flat.
+        The speeds are small (0.25 and 0.12) on purpose: this is the first thing
+        a customer sees, and a hero that lurches teaches them the page is going to
+        be jumpy.
+      */}
+      <section className="sf-hero px-4 pt-16 pb-16 sm:px-7 sm:pt-24 sm:pb-24">
+        <div className="relative z-10 mx-auto grid w-full max-w-[78rem] items-center gap-10 lg:grid-cols-[1.05fr_.95fr] lg:gap-16">
+          <div className="max-w-2xl">
+            {/*
+              While the catalogue is still loading, say nothing rather than
+              "0 categories" — a number that is briefly and visibly wrong is
+              worse than no number at all.
+            */}
+            <p
+              className="sf-fade-up inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[11px] font-medium"
+              style={{ background: 'var(--ap-panel)', color: 'var(--ap-ink)' }}
+            >
+              <BadgeCheck className="size-3.5" style={{ color: 'var(--ap-accent)' }} />
+              {data ? `Affordable styles · ${categoryCount} ${categoryCount === 1 ? 'category' : 'categories'}` : 'One-gram gold · panchaloha · silver'}
+            </p>
+
+            {/*
+              The headline animates per line via .sf-line, not via data-reveal.
+              It is deliberately left out of the reveal pass: the two would fight
+              — the reveal would fade the whole block while each line was already
+              rising on its own — and the per-line stagger is the better effect,
+              so the reveal loses.
+            */}
+            <h1 className="mt-6 text-[2.6rem] leading-[1.05] font-semibold text-balance sm:text-[3.6rem] lg:text-[4.25rem]">
+              {HERO_LINES.map((line, index) => (
+                <span key={line} className="sf-line-mask">
+                  <span className="sf-line" style={{ animationDelay: `${160 + index * 130}ms` }}>
+                    {index === 2 ? <span className="sf-gold-text">{line}</span> : line}
+                  </span>
+                </span>
+              ))}
+            </h1>
+
+            <p className="sf-fade-up mt-6 max-w-xl text-sm leading-7 sm:text-base" style={{ animationDelay: '520ms' }}>
+              {shop?.tagline ??
+                'Discover one-gram gold, panchaloha and silver jewellery with the rich look of gold designs at prices that fit your budget.'}
+            </p>
+
+            <div className="sf-fade-up mt-8 flex flex-wrap items-center gap-3" style={{ animationDelay: '640ms' }}>
+              <Link href={SECTION_HREF.store} className="sf-btn sf-btn-gold h-12 px-6 text-sm">
+                Explore the collection <ArrowRight className="size-4" />
+              </Link>
+              {whatsapp && (
+                <a href={whatsapp} target="_blank" rel="noreferrer" className="sf-btn sf-btn-ghost h-12 px-6 text-sm">
+                  Ask on WhatsApp
+                </a>
+              )}
+            </div>
+
+            {(shop?.youtubeUrl || shop?.instagramUrl || mapsUrl) && (
+              <nav aria-label="Follow the shop or get directions" className="sf-fade-up mt-4 flex flex-wrap gap-2" style={{ animationDelay: '700ms' }}>
+                {shop?.youtubeUrl && (
+                  <a href={shop.youtubeUrl} target="_blank" rel="noreferrer" className="sf-btn sf-btn-ghost h-9 px-3 text-xs">
+                    <CirclePlay className="size-3.5" /> YouTube
+                  </a>
+                )}
+                {shop?.instagramUrl && (
+                  <a href={shop.instagramUrl} target="_blank" rel="noreferrer" className="sf-btn sf-btn-ghost h-9 px-3 text-xs">
+                    <AtSign className="size-3.5" /> Instagram
+                  </a>
+                )}
+                {mapsUrl && (
+                  <a href={mapsUrl} target="_blank" rel="noreferrer" className="sf-btn sf-btn-ghost h-9 px-3 text-xs">
+                    <Navigation className="size-3.5" /> Store directions
+                  </a>
+                )}
+              </nav>
+            )}
+
+            {/* Live stats — these are the shop's real numbers, not decoration. */}
+            <dl className="sf-fade-up mt-9 grid max-w-lg grid-cols-3 gap-3" style={{ animationDelay: '760ms' }}>
+              {[
+                { value: data ? String(products.length) : '—', label: products.length === 1 ? 'piece available' : 'pieces available' },
+                { value: data ? String(data.collections.length) : '—', label: 'collections' },
+                { value: data && products.length > 0 ? rupees(priceFrom) : '—', label: 'starting at' },
+              ].map((stat) => (
+                <div key={stat.label} className="sf-stat px-4 py-3">
+                  <dt className="tnum text-lg font-semibold" style={{ color: 'var(--sf-heading)' }}>
+                    {stat.value}
+                  </dt>
+                  <dd className="mt-0.5 text-[10px] tracking-[0.1em] uppercase" style={{ color: 'var(--sf-muted)' }}>
+                    {stat.label}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <div className="sf-hero-video-card" data-reveal="right" data-parallax="-0.25">
+            <video className="sf-hero-video" autoPlay loop muted playsInline preload="metadata" aria-label="Jewellery collection video">
+              <source src="/media/BG.mp4" type="video/mp4" />
+            </video>
+          </div>
+        </div>
+      </section>
+
+      {/*
+        The same offer, as a pop-up.
+
+        Held until the visitor has had a moment with the shop, and shown only to
+        someone who is genuinely browsing: a customer who arrived on a search or
+        a filter link is already mid-task, and interrupting them to advertise the
+        sale is the one case where this dialog would be in the way.
+      */}
+      <OfferPopup
+        offer={offer}
+        shopName={shop?.name}
+        onShop={() => openStore()}
+      />
+
+      {/* ------------------------------ Trust strip ------------------------------ */}
+      <div className="sf-trust-strip px-4 py-4 sm:px-7">
+        <div className="mx-auto flex w-full max-w-[68rem] flex-wrap items-center justify-center gap-x-8 gap-y-3 lg:justify-between">
+          {[
+            { icon: Gem, text: 'One-gram gold, panchaloha & silver' },
+            { icon: ShieldCheck, text: 'Gold-look designs at easy prices' },
+            { icon: Clock3, text: 'Order confirmation within hours' },
+            { icon: Truck, text: 'Delivery arranged by the shop' },
+            { icon: Package, text: 'Gift packing on request' },
+          ].map((item) => (
+            <span
+              key={item.text}
+              className="flex items-center gap-2 text-[10px] font-semibold tracking-[0.14em] uppercase"
+              style={{ color: 'var(--sf-heading)' }}
+            >
+              <item.icon className="size-4" style={{ color: 'var(--sf-gold-deep)' }} strokeWidth={1.6} />
+              {item.text}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {/* ---------------------------- Shop by type ---------------------------- */}
+      {data && data.collections.length > 0 && (
+        <section className="px-4 py-14 sm:px-7">
+          <div className="mx-auto w-full max-w-[68rem]">
+            <header className="mb-10 text-center" data-reveal="up">
+              <p className="sf-eyebrow">Shop by</p>
+              <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">Find your piece in a tap</h2>
+            </header>
+
+            <div className="flex flex-wrap justify-center gap-6 sm:gap-8" data-reveal="up">
+              {data.collections.slice(0, 8).map((entry) => {
+                const preview = products.find((product) => product.collection === entry.name)
+                return (
+                  <button key={entry.name} onClick={() => openStore({ collection: entry.name })} className="sf-circle w-24">
+                    <span className="sf-circle-ring">
+                      {preview?.image ? (
+                        <img
+                          src={`/api/store/image?id=${preview.code}&v=${encodeURIComponent(preview.imageVersion)}`}
+                          alt=""
+                          loading="lazy"
+                          className="size-full object-cover"
+                        />
+                      ) : (
+                        <Gem className="size-7" style={{ color: 'var(--sf-gold-deep)' }} strokeWidth={1.3} />
+                      )}
+                    </span>
+                    <span className="text-center text-xs font-medium leading-5" style={{ color: 'var(--sf-heading)' }}>
+                      {entry.name}
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* --------------------------- Shop by category --------------------------- */}
+      {data && (
+        <CategoryRail
+          categories={data.categoryRails}
+          onSelect={(next) => openStore({ category: next })}
+          onViewAll={() => openStore()}
+        />
+      )}
+
+      {/* ---------------------- Most loved / new arrivals ---------------------- */}
+      {data && showShelf && (
+        <BestSellersRail
+          products={shelfProducts}
+          hasSalesData={hasSalesData}
+          sold={soldCounts}
+          onViewAll={() => openStore()}
+        />
+      )}
+
+      {/* ---------------------------- Shop in budget ---------------------------- */}
+      {data && <BudgetRail bands={data.priceBands} activeBand={null} onSelect={(next) => openStore({ band: next })} />}
+
+      {/* ------------------------- The collection story ------------------------- */}
+      {data && (
+        <CollectionStories collections={data.collections} onSelect={(name) => openStore({ collection: name })} />
+      )}
+
+      {data && (
+        <RecentlyViewedRail
+          products={products}
+          whatsapp={shop?.whatsapp ?? shop?.phone}
+          shopName={shop?.name}
+        />
+      )}
+
+      {/* Show the managed social content after shoppers have seen the products. */}
+      <SocialFeedSection />
+
+      {/* --------------------------- Counter notice --------------------------- */}
+      <CounterNotice
+        shop={shop as (Shop & { storeHours?: string | null }) | null}
+        whatsapp={whatsapp}
+        onBrowse={() => openStore()}
+      />
+
+      {/* ---------------------------- How ordering works ---------------------------- */}
+      <OrderSteps shop={shop as (Shop & { storeHours?: string | null }) | null} />
+
+      {/* ------------------------------- Promise ------------------------------- */}
+      <PromiseBand />
+
+      {/* ------------------------------- Footer ------------------------------- */}
+      {/*
+        The same footer every other page carries. It replaced a one-line strip
+        that offered only a shop link and the admin door: the counter sites a
+        customer compares us against all run a help / quick-links / discover
+        block, and a customer who has scrolled this far is either looking for a
+        policy or looking for another shelf. Both are answered here.
+      */}
+      <StoreFooter shop={shop} />
+
+      {/* ------------------------------ Overlays ------------------------------ */}
+      <CartDrawer
+        open={basketOpen}
+        onClose={() => setBasketOpen(false)}
+        shop={shop as (Shop & { whatsapp?: string | null; storeHours?: string | null }) | null}
+        offer={offer}
+        findProduct={findProduct}
+        onPlaced={(order) => {
+          setBasketOpen(false)
+          setPlaced(order)
+        }}
+      />
+
+      {/* The saved-pieces drawer, the same idea as the basket one shelf over. */}
+      <SavedDrawer open={savedOpen} onClose={() => setSavedOpen(false)} products={products} />
+
+      {/*
+        The bottom bar, on phones and tablets.
+
+        The signature piece of a marketplace app: the five places a customer
+        goes, within thumb reach. It opens the same drawers the header buttons
+        do, so there is one basket and one saved list however they are reached.
+      */}
+      <MobileBar
+        active={activeTab}
+        onNavigate={goToTab}
+        onOpenSaved={() => setSavedOpen(true)}
+        onOpenBasket={() => setBasketOpen(true)}
+      />
+
+      {/* A long catalogue needs a way back up that is not a fast flick. */}
+      <BackToTop />
+
+      {whatsapp && (
+        <a
+          href={whatsapp}
+          target="_blank"
+          rel="noreferrer"
+          className="sf-whatsapp-fab"
+          aria-label={`Chat with ${shop?.name ?? 'the store'} on WhatsApp`}
+          title="Chat with us on WhatsApp"
+        >
+          <WhatsAppMark className="size-6" />
+        </a>
+      )}
+
+      {placed && <OrderSuccess order={placed} shop={shop} onClose={() => setPlaced(null)} />}
+    </div>
+  )
+}
