@@ -210,7 +210,7 @@ function ShopWindow() {
 
       {/* ------------------------------- Header ------------------------------- */}
       <header className="sf-header sticky top-0 z-40">
-        <div className="mx-auto flex w-full max-w-[68rem] items-center gap-3 px-4 py-3 sm:px-7">
+        <div className="mx-auto flex w-full max-w-[68rem] items-center gap-3 px-4 py-3 sm:px-7 xl:gap-4">
           {/*
             The shop's lockup: logo + name.
 
@@ -223,14 +223,14 @@ function ShopWindow() {
 
             On a phone the lockup is the only thing in the row's flex flow that
             should grow (`flex-1`), so it claims the free room left by the icon
-            buttons. From `lg` up the header's own nav sits in the same row, and
+            buttons. From `xl` up the header's own nav sits in the same row, and
             there `flex-1` is wrong: with a 0 flex-basis the lockup would yield
             every pixel to the nav and collapse to a sliver. So the growth is
-            cancelled at `lg` and the lockup keeps its natural width instead.
+            cancelled at `xl` and the lockup keeps its natural width instead.
           */}
           <Link
             href="/"
-            className="sf-lockup flex min-w-0 flex-1 items-center gap-2.5 lg:flex-none"
+            className="sf-lockup flex min-w-0 flex-1 items-center gap-2.5 xl:flex-none"
           >
             <BrandMark
               name={shop?.name ?? 'Sri Maha Laxmi Jewellers'}
@@ -254,7 +254,7 @@ function ShopWindow() {
               nav the growth is what keeps the right-hand buttons flush inside
               the header instead of hanging off it.
             */}
-            <nav className="sf-nav hidden min-w-0 flex-1 items-center justify-end lg:flex" aria-label="Sections">
+            <nav className="sf-nav hidden min-w-0 flex-1 items-center justify-end xl:flex" aria-label="Sections">
               {[
                 { label: 'Collections', id: 'collections' },
                 // Offers is placed second: during a festival it is the reason most
@@ -287,22 +287,7 @@ function ShopWindow() {
               </Link>
             </nav>
 
-          <div className="flex shrink-0 items-center gap-2 lg:ml-2">
-            {/*
-              The "Affordable styles" pill.
-
-              Purely decorative — every word of it is already said in the hero
-              underneath. At `xl` (1280px) it took 133px and was the last straw
-              that pushed the action buttons past the header's right edge, so it
-              now waits for `2xl` (1536px), where the row has room to spare.
-            */}
-            <span
-              className="hidden items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-medium whitespace-nowrap 2xl:flex"
-              style={{ background: 'var(--ap-panel)', color: 'var(--ap-grey)' }}
-            >
-              <BadgeCheck className="size-3.5" style={{ color: 'var(--ap-accent)' }} /> Affordable styles
-            </span>
-
+          <div className="flex shrink-0 items-center gap-2 xl:ml-2">
             {/*
               Call the shop.
 
@@ -375,15 +360,12 @@ function ShopWindow() {
             </div>
 
             {/*
-              The hamburger, phones and tablets only.
+              The hamburger, shown until the desktop navigation has room.
 
-              Hidden by a wrapper, not on the button: `.sf-btn` sets
-              `display: inline-flex` and out-specifies Tailwind's `lg:hidden`
-              (`display: none`), so the class on the button silently did nothing
-              and the menu icon sat in the desktop header taking 40px the nav
-              needed.
+              Visibility belongs on the wrapper because `.sf-btn` sets
+              `display: inline-flex` on the button itself.
             */}
-            <span className="flex lg:hidden">
+            <span className="flex xl:hidden">
               <button
                 onClick={() => setMenuOpen((value) => !value)}
                 aria-label="Menu"
@@ -396,7 +378,7 @@ function ShopWindow() {
         </div>
 
         {menuOpen && (
-          <nav className="animate-rise-in border-t border-line px-4 py-3 lg:hidden" aria-label="Sections">
+          <nav className="animate-rise-in border-t border-line px-4 py-3 xl:hidden" aria-label="Sections">
             {[
               { label: 'Collections', id: 'collections' },
               { label: 'Offers', id: 'offers' },
@@ -469,7 +451,7 @@ function ShopWindow() {
         simply stops following the customer down the shelves, which is what
         Amazon does too.
       */}
-      <form action="/search" className="sf-mobile-search-wrap px-4 pb-2 pt-2 lg:hidden">
+      <form action="/search" className="sf-mobile-search-wrap px-4 pb-2 pt-2 xl:hidden">
         <label className="sf-mobile-search">
           <span className="sf-mobile-search-icon">
             <Search className="size-4" />
@@ -488,7 +470,7 @@ function ShopWindow() {
       </form>
 
       {data && data.categoryRails.length > 1 && (
-        <nav aria-label="Shop by category" className="sf-mobile-cat-wrap px-4 pb-1 lg:hidden">
+        <nav aria-label="Shop by category" className="sf-mobile-cat-wrap px-4 pb-1 xl:hidden">
           <div className="sf-mobile-cats">
             {data.categoryRails.slice(0, 10).map((entry) => (
               <button

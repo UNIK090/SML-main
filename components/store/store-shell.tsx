@@ -163,11 +163,11 @@ function Chrome({
       </div>
 
       <header className="sf-header sticky top-0 z-40">
-        <div className="mx-auto flex w-full max-w-[68rem] items-center gap-3 px-4 py-3 sm:px-7">
+        <div className="mx-auto flex w-full max-w-[68rem] items-center gap-3 px-4 py-3 sm:px-7 xl:gap-4">
           {/* The same logo + name lockup the storefront uses, so the shop's
               identity is presented identically on every page the customer
               reaches — search, orders, a policy — not just the landing page. */}
-          <Link href="/" className="sf-lockup flex min-w-0 flex-1 items-center gap-2.5 lg:flex-none">
+          <Link href="/" className="sf-lockup flex min-w-0 flex-1 items-center gap-2.5 xl:flex-none">
             <BrandMark
               name={shop?.name ?? 'Sri Maha Laxmi Jewellers'}
               src={shop ? `/api/brand?kind=logo&v=${encodeURIComponent(data?.updatedAt ?? '1')}` : undefined}
@@ -182,12 +182,12 @@ function Chrome({
           {/* The middle of the row: the nav absorbs the free space and
               right-aligns itself, so the actions stay flush inside the header
               rather than being pushed past its edge. */}
-          <nav className="hidden min-w-0 flex-1 items-center justify-end gap-1 lg:flex" aria-label="Sections">
+          <nav className="hidden min-w-0 flex-1 items-center justify-end gap-0.5 xl:flex" aria-label="Sections">
             {NAV.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="rounded-full px-3 py-2 text-xs font-medium whitespace-nowrap transition hover:bg-black/5"
+                className="rounded-full px-1.5 py-2 text-xs font-medium whitespace-nowrap transition hover:bg-black/5"
                 style={{ color: 'var(--sf-heading)' }}
               >
                 {item.label}
@@ -195,7 +195,7 @@ function Chrome({
             ))}
           </nav>
 
-          <div className="ml-auto flex shrink-0 items-center gap-2 lg:ml-2">
+          <div className="ml-auto flex shrink-0 items-center gap-2 xl:ml-2">
             {/*
               Search travels with the header, not on the page.
               It submits to /search rather than filtering in place, so a search
@@ -209,7 +209,7 @@ function Chrome({
                 onChange={(event) => setTerm(event.target.value)}
                 placeholder="Search products"
                 aria-label="Search products"
-                className="h-9 w-40 rounded-full border border-line bg-cream/60 pr-3 pl-8 text-xs transition focus:border-gold focus:bg-white xl:w-56"
+                className="h-9 w-40 rounded-full border border-line bg-cream/60 pr-3 pl-8 text-xs transition focus:border-gold focus:bg-white"
                 style={{ color: 'var(--sf-heading)' }}
               />
               <Search className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2" style={{ color: 'var(--sf-gold-deep)' }} />
@@ -231,10 +231,9 @@ function Chrome({
               )}
             </div>
 
-            {/* Hidden by a wrapper: `.sf-btn` sets `display: inline-flex` and
-                out-specifies Tailwind's `lg:hidden`, so the class on the button
-                itself would leave the hamburger in the desktop header. */}
-            <span className="flex lg:hidden">
+            {/* The wrapper controls visibility because `.sf-btn` sets
+                `display: inline-flex` on the button itself. */}
+            <span className="flex xl:hidden">
               <button onClick={() => setMenuOpen((value) => !value)} aria-label="Menu" className="sf-btn sf-btn-ghost size-9">
                 {menuOpen ? <X className="size-4" /> : <Menu className="size-4" />}
               </button>
@@ -243,7 +242,7 @@ function Chrome({
         </div>
 
         {menuOpen && (
-          <nav className="animate-rise-in border-t border-line px-4 py-3 lg:hidden" aria-label="Sections">
+          <nav className="animate-rise-in border-t border-line px-4 py-3 xl:hidden" aria-label="Sections">
             {NAV.concat([
               { label: 'Search products', href: '/search' },
               { label: 'My orders', href: '/orders' },
