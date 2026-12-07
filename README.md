@@ -24,6 +24,18 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
+## Google admin sign-in
+
+Google sign-in uses Firebase Authentication and only grants an app admin session
+to the verified Google account matching `ADMIN_EMAIL`.
+
+1. In Firebase Console, enable **Authentication → Sign-in method → Google**.
+2. Add `localhost` and the production host `sml-main.vercel.app` under **Authentication → Settings → Authorized domains**.
+3. Add the Firebase web app values to `.env.local` for local development and to Vercel's Production environment:
+   `NEXT_PUBLIC_FIREBASE_API_KEY`, `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN`,
+   `NEXT_PUBLIC_FIREBASE_PROJECT_ID`, and `NEXT_PUBLIC_FIREBASE_APP_ID`.
+4. Keep `ADMIN_EMAIL` and `SESSION_SECRET` configured on the server. The Google account must be verified and match `ADMIN_EMAIL` (case-insensitive).
+
 ## Learn More
 
 To learn more, take a look at the following resources:

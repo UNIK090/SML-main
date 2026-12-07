@@ -41,7 +41,12 @@ async function signHmac(payload: string): Promise<string | null> {
 
 /** True when the environment is configured well enough to sign anyone in. */
 export function isAuthConfigured(): boolean {
-  return Boolean(secret() && process.env.ADMIN_EMAIL && process.env.ADMIN_PASSWORD_HASH)
+  return Boolean(isSessionConfigured() && process.env.ADMIN_PASSWORD_HASH)
+}
+
+/** Whether an admin session can be issued, regardless of sign-in provider. */
+export function isSessionConfigured(): boolean {
+  return Boolean(secret() && process.env.ADMIN_EMAIL)
 }
 
 /** Builds a signed cookie value for the given admin email. */

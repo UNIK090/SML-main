@@ -3,8 +3,10 @@
 import { useRouter, useSearchParams } from 'next/navigation'
 import { Suspense, useState } from 'react'
 import { ArrowRight, Eye, EyeOff, KeyRound, Loader2, ShieldCheck, Sparkles } from 'lucide-react'
+import { GoogleAuthProvider, signInWithPopup, signOut } from 'firebase/auth'
 import { Button, Field, Input, Notice } from '@/components/ui'
 import { usePreferences } from '@/components/preferences'
+import { getFirebaseAuth } from '@/lib/firebase/client'
 
 function AdminLoginForm() {
   const { t } = usePreferences()
@@ -15,6 +17,7 @@ function AdminLoginForm() {
   const [showPassword, setShowPassword] = useState(false)
   const [message, setMessage] = useState('')
   const [busy, setBusy] = useState(false)
+  const [googleBusy, setGoogleBusy] = useState(false)
 
   // Only ever follow a same-site relative path, so a crafted ?next= cannot
   // bounce the admin off to another origin after signing in. The default is the
@@ -46,6 +49,47 @@ function AdminLoginForm() {
       setMessage('Could not reach the server. Please try again.')
     } finally {
       setBusy(false)
+    }
+  }
+
+  const submitGoogle = async () => {
+    if (busy || googleBusy) return
+    setGoogleBusy(true)
+    setMessage('')
+    try {
+      const auth = getFirebaseAuth()
+      const provider = new GoogleAuthProvider()
+      provider.setCustomParameters({ prompt: 'select_account' })
+      const credential = await signInWithPopup(auth, provider)
+      const response = await fetch('/api/auth/google', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ idToken: await credential.user.getIdToken() }),
+      })
+      const result = (await response.json()) as { error?: string }
+      if (!response.ok) {
+        await signOut(auth)
+        setMessage(result.error ?? 'This Google account could not sign in.')
+        return
+      }
+      router.replace(destination)
+      router.refresh()
+    } catch (error) {
+      const code = typeof error === 'object' && error !== null && 'code' in error && typeof error.code === 'string'
+        ? error.code
+        : ''
+      const detail = error instanceof Error ? error.message : ''
+      if (code === 'auth/unauthorized-domain') {
+        setMessage('Add this site to Firebase Authentication’s authorized domains, then try again.')
+      } else if (code === 'auth/operation-not-allowed') {
+        setMessage('Enable Google as a sign-in provider in Firebase Authentication.')
+      } else if (code === 'auth/popup-closed-by-user') {
+        setMessage('Google sign-in was cancelled.')
+      } else {
+        setMessage(detail || 'Could not sign in with Google. Check the Firebase web app configuration.')
+      }
+    } finally {
+      setGoogleBusy(false)
     }
   }
 
@@ -129,7 +173,7 @@ function AdminLoginForm() {
               </span>
             </Field>
 
-            <Button type="submit" variant="gold" disabled={busy} className="w-full">
+            <Button type="submit" variant="gold" disabled={busy || googleBusy} className="w-full">
               {busy ? (
                 <>
                   <Loader2 className="size-4 animate-spin" /> {t('login.signingIn')}
@@ -141,6 +185,16 @@ function AdminLoginForm() {
               )}
             </Button>
           </form>
+
+          <div className="my-5 flex items-center gap-3 text-[10px] font-medium tracking-wide text-muted-foreground uppercase">
+            <span className="h-px flex-1 bg-border" />
+            Or
+            <span className="h-px flex-1 bg-border" />
+          </div>
+          <Button type="button" variant="outline" disabled={busy || googleBusy} className="w-full" onClick={() => void submitGoogle()}>
+            {googleBusy ? <Loader2 className="size-4 animate-spin" /> : <span className="text-base font-bold text-blue-600">G</span>}
+            {googleBusy ? 'Signing in with Google…' : 'Sign in with Google'}
+          </Button>
 
           {message && (
             <div className="mt-5">
