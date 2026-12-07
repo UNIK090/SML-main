@@ -52,40 +52,39 @@
    (`--sf-*` below), so every admin surface, card, border and rail inherits the
    same warm look without a single component having to change.
 
-   Light mode only. There is no dark theme anywhere in the app. */
+   The storefront and admin share an ivory, oxblood and antique-gold palette;
+   the admin's optional dark preference uses the same accents on warm charcoal. */
 :root {
   color-scheme: light;
-  --background: oklch(0.985 0.006 85);
+  --background: oklch(0.978 0.012 82);
   --foreground: oklch(0.26 0.02 60);
-  --card: oklch(1 0 0);
+  --card: oklch(0.995 0.006 82);
   --card-foreground: oklch(0.26 0.02 60);
-  --popover: oklch(1 0 0);
+  --popover: oklch(0.995 0.006 82);
   --popover-foreground: oklch(0.26 0.02 60);
-  --primary: oklch(0.36 0.14 22);
+  --primary: oklch(0.31 0.13 22);
   --primary-foreground: oklch(0.99 0.005 85);
-  --secondary: oklch(0.955 0.018 84);
-  --secondary-foreground: oklch(0.36 0.14 22);
-  --muted: oklch(0.955 0.018 84);
-  --muted-foreground: oklch(0.58 0.012 70);
-  --accent: oklch(0.955 0.028 85);
-  --accent-foreground: oklch(0.42 0.075 78);
+  --secondary: oklch(0.958 0.022 80);
+  --secondary-foreground: oklch(0.31 0.13 22);
+  --muted: oklch(0.958 0.022 80);
+  --muted-foreground: oklch(0.55 0.012 70);
+  --accent: oklch(0.956 0.035 80);
+  --accent-foreground: oklch(0.31 0.13 22);
   --destructive: oklch(0.55 0.17 27);
-  --border: oklch(0.905 0.012 82);
-  --input: oklch(0.9 0.012 82);
-  --ring: oklch(0.7 0.115 72);
-  --chart-1: oklch(0.7 0.11 78);
-  --chart-2: oklch(0.62 0.1 162);
-  --chart-3: oklch(0.55 0.1 255);
-  --chart-4: oklch(0.72 0.09 42);
-  --chart-5: oklch(0.48 0.05 254);
+  --border: oklch(0.89 0.022 78);
+  --input: oklch(0.89 0.022 78);
+  --ring: oklch(0.57 0.105 68);
+  --chart-1: oklch(0.68 0.12 72);
+  --chart-2: oklch(0.42 0.12 22);
+  --chart-3: oklch(0.62 0.11 48);
+  --chart-4: oklch(0.55 0.09 135);
+  --chart-5: oklch(0.56 0.1 12);
   --radius: 0.9rem;
-  /* The rail now wears the shop's deep maroon, the same brand colour the
-     storefront's banners use, instead of a cool navy. */
-  --sidebar: oklch(0.30 0.13 22);
+  --sidebar: oklch(0.25 0.11 22);
   --sidebar-foreground: oklch(0.95 0.012 84);
-  --sidebar-primary: oklch(0.86 0.09 84);
-  --sidebar-primary-foreground: oklch(0.30 0.13 22);
-  --sidebar-accent: oklch(0.38 0.14 22);
+  --sidebar-primary: oklch(0.88 0.085 82);
+  --sidebar-primary-foreground: oklch(0.25 0.11 22);
+  --sidebar-accent: oklch(0.34 0.11 22);
   --sidebar-accent-foreground: oklch(0.96 0.012 84);
   --sidebar-border: oklch(1 0 0 / 12%);
   --sidebar-ring: oklch(0.86 0.09 84);
@@ -112,10 +111,10 @@ html[data-admin-mode='true'][data-theme='dark'] {
   --input: oklch(0.32 0.018 52);
   --ring: oklch(0.76 0.12 78);
   --chart-1: oklch(0.78 0.12 78);
-  --chart-2: oklch(0.72 0.13 160);
-  --chart-3: oklch(0.72 0.1 245);
-  --chart-4: oklch(0.78 0.13 42);
-  --chart-5: oklch(0.72 0.09 310);
+  --chart-2: oklch(0.72 0.12 22);
+  --chart-3: oklch(0.76 0.11 48);
+  --chart-4: oklch(0.72 0.1 135);
+  --chart-5: oklch(0.76 0.09 12);
   --sidebar: oklch(0.17 0.045 24);
   --sidebar-foreground: oklch(0.92 0.015 80);
   --sidebar-primary: oklch(0.78 0.12 78);
@@ -148,8 +147,17 @@ html[data-admin-mode='true'][data-theme='dark'] {
 }
 
 body {
+  background-color: var(--background);
+  color: var(--foreground);
   font-family: var(--admin-font-sans);
   letter-spacing: -0.01em;
+  transition: background-color 240ms ease, color 180ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    transition: none;
+  }
 }
 
 /* Headings take the storefront's heavy-but-tight treatment. */
@@ -161,9 +169,9 @@ h3 {
 
 /* Reusable accents the components lean on. */
 :root {
-  --gold: oklch(0.72 0.11 78);
-  --gold-soft: oklch(0.968 0.028 85);
-  --gold-deep: oklch(0.55 0.11 72);
+  --gold: oklch(0.82 0.12 78);
+  --gold-soft: oklch(0.956 0.035 80);
+  --gold-deep: oklch(0.57 0.105 68);
   --success: oklch(0.53 0.12 162);
   --success-soft: oklch(0.945 0.04 162);
   --warn: oklch(0.64 0.13 72);
@@ -773,13 +781,13 @@ h3 {
 }
 
 :root {
-  /* Surfaces: ivory page, white cards, a cream band for section breaks. */
-  --sf-canvas: oklch(0.985 0.006 85);
-  --sf-cream: oklch(0.972 0.012 84);
-  --sf-cream-soft: oklch(0.955 0.018 84);
+  /* Surfaces: warm ivory, porcelain cards, and a soft champagne wash. */
+  --sf-canvas: oklch(0.978 0.012 82);
+  --sf-cream: oklch(0.958 0.022 80);
+  --sf-cream-soft: oklch(0.936 0.028 78);
   --sf-surface: oklch(1 0 0);
-  --sf-line: oklch(0.905 0.012 82);
-  --sf-line-strong: oklch(0.855 0.016 80);
+  --sf-line: oklch(0.89 0.022 78);
+  --sf-line-strong: oklch(0.83 0.03 76);
 
   /* Type: warm near-black ink, so text reads brown-warm rather than grey. */
   --sf-heading: oklch(0.26 0.02 60);
@@ -787,17 +795,16 @@ h3 {
   --sf-muted: oklch(0.58 0.012 70);
   --sf-ink: var(--sf-heading);
 
-  /* Brand: deep maroon banner + one bright gold accent. */
-  --sf-maroon: oklch(0.36 0.14 22);
-  --sf-maroon-deep: oklch(0.30 0.13 22);
+  /* Brand: polished oxblood with antique gold accents. */
+  --sf-maroon: oklch(0.31 0.13 22);
+  --sf-maroon-deep: oklch(0.25 0.11 22);
 
-  /* Gold. --sf-gold-ink is for gold text on maroon, --sf-gold-deep for gold
-     text on white (the lighter tone is unreadable on cream). */
-  --sf-gold: oklch(0.83 0.11 82);
-  --sf-gold-deep: oklch(0.7 0.115 72);
-  --sf-gold-ink: oklch(0.86 0.09 84);
-  --sf-gold-line: oklch(0.87 0.07 82);
-  --sf-gold-wash: oklch(0.968 0.028 85);
+  /* --sf-gold-ink is for gold text on maroon; --sf-gold-deep is for text on light surfaces. */
+  --sf-gold: oklch(0.82 0.12 78);
+  --sf-gold-deep: oklch(0.57 0.105 68);
+  --sf-gold-ink: oklch(0.88 0.085 82);
+  --sf-gold-line: oklch(0.82 0.075 78);
+  --sf-gold-wash: oklch(0.956 0.035 80);
   /* The hero's warm glow and its far stop. */
   --sf-hero-glow: oklch(0.9 0.06 84 / 55%);
   --sf-hero-base: oklch(0.99 0.006 85);
@@ -830,8 +837,15 @@ h3 {
 .sf-canvas {
   position: relative;
   color-scheme: light;
-  background: var(--sf-canvas);
+  background:
+    radial-gradient(ellipse 75% 34rem at 50% 0, var(--sf-hero-glow), transparent 100%),
+    var(--sf-canvas);
   color: var(--sf-body);
+}
+
+.sf-canvas :where(svg) {
+  flex-shrink: 0;
+  transition: color 180ms ease, opacity 180ms ease;
 }
 
 .sf-canvas h1,
@@ -1933,6 +1947,8 @@ h3 {
 }
 
 .sf-btn:active { transform: translateY(1px); }
+.sf-btn:hover svg { color: var(--sf-gold-deep); }
+.sf-btn-gold:hover svg { color: var(--sf-gold-ink); }
 
 /* Solid maroon: the primary shop action (basket, place order, explore). */
 .sf-btn-gold {
@@ -1985,6 +2001,12 @@ h3 {
   border-color: var(--sf-maroon);
   background: var(--sf-maroon);
   color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sf-canvas :where(svg) {
+    transition-duration: 0.01ms;
+  }
 }
 
 .sf-chip-count {
@@ -4475,7 +4497,9 @@ html {
 
 /* ---------- The canvas ---------- */
 .sf-canvas {
-  background: var(--ax-canvas);
+  background:
+    radial-gradient(ellipse 75% 34rem at 50% 0, var(--sf-hero-glow), transparent 100%),
+    var(--sf-canvas);
   color: var(--ax-ink-soft);
 }
 
@@ -5181,51 +5205,55 @@ footer.sf-topbar {
 
 /* ---------- Modern minimal storefront skin ---------- */
 .sf-canvas {
-  --sf-canvas: #f7f8f6;
-  --sf-cream: #f0f3f0;
-  --sf-cream-soft: #edf1ed;
-  --sf-surface: #fff;
-  --sf-line: #e2e8e3;
-  --sf-line-strong: #cfd9d1;
-  --sf-heading: #17231e;
-  --sf-body: #48554e;
-  --sf-muted: #748078;
+  --sf-canvas: #f6efe4;
+  --sf-cream: #f2e7d5;
+  --sf-cream-soft: #e9dcc7;
+  --sf-surface: #fffdf9;
+  --sf-line: #dfceb2;
+  --sf-line-strong: #c7ab80;
+  --sf-heading: #2d1915;
+  --sf-body: #57433c;
+  --sf-muted: #79665d;
   --sf-ink: var(--sf-heading);
-  --sf-maroon: #1e5747;
-  --sf-maroon-deep: #173f35;
-  --sf-gold: #9eb8a7;
-  --sf-gold-deep: #376e59;
-  --sf-gold-ink: #e0ece4;
-  --sf-gold-line: #cbd9cf;
-  --sf-gold-wash: #f0f5f1;
-  --sf-hero-glow: rgb(207 224 212 / 42%);
-  --sf-hero-base: #fbfcfa;
-  --sf-eyebrow: #47745f;
+  --sf-maroon: #54202c;
+  --sf-maroon-deep: #3e161f;
+  --sf-gold: #b78d43;
+  --sf-gold-deep: #805c22;
+  --sf-gold-ink: #fff5da;
+  --sf-gold-line: #dfc894;
+  --sf-gold-wash: #f1e6ce;
+  --sf-hero-glow: rgb(183 141 67 / 17%);
+  --sf-hero-base: #f6efe4;
+  --sf-eyebrow: #54202c;
 
-  --ap-page: #f7f8f6;
-  --ap-panel: #eff3ef;
-  --ap-ink: #17231e;
-  --ap-grey: #748078;
+  --ap-page: #f6efe4;
+  --ap-panel: #f2e7d5;
+  --ap-surface: #fffdf9;
+  --ap-ink: #2d1915;
+  --ap-ink-soft: #57433c;
+  --ap-grey: #79665d;
   --ap-accent: var(--sf-maroon);
   --ap-accent-deep: var(--sf-maroon-deep);
 
-  --ax-canvas: #f7f8f6;
-  --ax-panel: #f0f3f0;
-  --ax-surface: #fff;
-  --ax-ink: #17231e;
-  --ax-ink-soft: #48554e;
-  --ax-line: #e2e8e3;
-  --ax-maroon: #1e5747;
-  --ax-maroon-deep: #173f35;
-  --ax-gold: #739b85;
-  --ax-gold-light: #bfd0c3;
-  --ax-gold-deep: #376e59;
-  --ax-shadow-sm: 0 1px 3px rgb(23 45 34 / 5%);
-  --ax-shadow-md: 0 10px 24px rgb(23 45 34 / 8%);
-  --ax-shadow-lg: 0 20px 44px rgb(23 45 34 / 12%);
-  --ax-shadow-gold: 0 12px 26px rgb(55 110 89 / 16%);
+  --ax-canvas: #fbf7f0;
+  --ax-panel: #f7f0e3;
+  --ax-surface: #fffdf9;
+  --ax-ink: #2d1915;
+  --ax-ink-soft: #57433c;
+  --ax-line: #e6dac7;
+  --ax-maroon: #54202c;
+  --ax-maroon-deep: #3e161f;
+  --ax-gold: #c9a75d;
+  --ax-gold-light: #e2cd9e;
+  --ax-gold-deep: #8b6527;
+  --ax-shadow-sm: 0 1px 3px rgb(45 25 21 / 5%);
+  --ax-shadow-md: 0 10px 24px rgb(45 25 21 / 8%);
+  --ax-shadow-lg: 0 20px 44px rgb(45 25 21 / 12%);
+  --ax-shadow-gold: 0 12px 26px rgb(139 101 39 / 16%);
 
-  background: var(--sf-canvas);
+  background:
+    radial-gradient(ellipse 75% 34rem at 50% 0, var(--sf-hero-glow), transparent 100%),
+    var(--sf-canvas);
   color: var(--sf-body);
   font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
@@ -5918,39 +5946,39 @@ footer.sf-topbar {
 
 html[data-admin-mode='true'][data-theme='dark'] {
   color-scheme: dark;
-  --background: #090c0b;
+  --background: #100d0b;
   --foreground: #f1eee4;
-  --card: #141916;
+  --card: #1a1613;
   --card-foreground: #eeeade;
-  --popover: #191e1a;
+  --popover: #211a17;
   --popover-foreground: #eeeade;
-  --primary: #365747;
-  --primary-foreground: #f3eee1;
-  --secondary: #202621;
-  --secondary-foreground: #e2d7b8;
-  --muted: #1b211d;
-  --muted-foreground: #a1a79d;
-  --accent: #2a2a20;
-  --accent-foreground: #ead49a;
+  --primary: #c9a75d;
+  --primary-foreground: #21170b;
+  --secondary: #29211c;
+  --secondary-foreground: #e2d7c6;
+  --muted: #241d18;
+  --muted-foreground: #b7aa9b;
+  --accent: #35271e;
+  --accent-foreground: #f0d99e;
   --destructive: #b6524b;
-  --border: rgb(218 190 125 / 17%);
-  --input: rgb(218 190 125 / 21%);
-  --ring: #d6b96f;
-  --chart-1: #d6b96f;
-  --chart-2: #78aa8a;
-  --chart-3: #7d9bb4;
-  --chart-4: #c18b67;
-  --chart-5: #a990c2;
-  --sidebar: #0a0e0c;
+  --border: rgb(201 167 93 / 20%);
+  --input: rgb(201 167 93 / 24%);
+  --ring: #d5b66d;
+  --chart-1: #d5b66d;
+  --chart-2: #bd6a72;
+  --chart-3: #c28b61;
+  --chart-4: #a2a875;
+  --chart-5: #d69a6c;
+  --sidebar: #1b1217;
   --sidebar-foreground: #ddd9ce;
   --sidebar-primary: #dfc782;
-  --sidebar-primary-foreground: #17140e;
-  --sidebar-accent: #1c241e;
+  --sidebar-primary-foreground: #21170b;
+  --sidebar-accent: #302026;
   --sidebar-accent-foreground: #f1dfaa;
-  --sidebar-border: rgb(218 190 125 / 14%);
+  --sidebar-border: rgb(201 167 93 / 16%);
   --sidebar-ring: #dfc782;
-  --gold: #d6b96f;
-  --gold-soft: #29261c;
+  --gold: #d5b66d;
+  --gold-soft: #302719;
   --gold-deep: #e0c579;
   --success: #77bd91;
   --success-soft: #17291d;
@@ -5969,8 +5997,8 @@ html[data-admin-mode='true'][data-theme='dark'] {
 
 .admin-workspace[data-admin-theme='dark'] .dashboard-canvas {
   background:
-    radial-gradient(ellipse at 82% 0%, rgb(160 123 61 / 9%), transparent 36rem),
-    linear-gradient(145deg, #0b0f0d, #090c0b 60%, #0c100e);
+    radial-gradient(ellipse at 82% 0%, rgb(201 167 93 / 10%), transparent 36rem),
+    linear-gradient(145deg, #191210, #100d0b 60%, #1a1015);
 }
 
 .admin-workspace[data-admin-theme='dark'] .admin-topbar {
@@ -6049,34 +6077,34 @@ html[data-admin-mode='true'][data-theme='dark'] {
 }
 
 .login-canvas {
-  --background: #090c0b;
-  --foreground: #f1eee4;
-  --card: #141916;
-  --card-foreground: #eeeade;
-  --primary: #365747;
-  --primary-foreground: #f3eee1;
-  --border: rgb(218 190 125 / 17%);
-  --input: rgb(218 190 125 / 21%);
-  --gold: #d6b96f;
-  --gold-soft: #29261c;
-  --gold-deep: #e0c579;
-  --muted-foreground: #a1a79d;
+  --background: #fff;
+  --foreground: #32151f;
+  --card: #fff;
+  --card-foreground: #32151f;
+  --primary: #70243d;
+  --primary-foreground: #fff;
+  --border: #eadde1;
+  --input: #e4d5da;
+  --gold: #70243d;
+  --gold-soft: #f5ecef;
+  --gold-deep: #53182e;
+  --muted-foreground: #846f77;
   background:
-    radial-gradient(ellipse at 75% 12%, rgb(186 145 65 / 18%), transparent 30rem),
-    radial-gradient(ellipse at 12% 90%, rgb(55 94 67 / 20%), transparent 30rem),
-    #090c0b;
+    radial-gradient(ellipse at 75% 12%, rgb(112 36 61 / 8%), transparent 30rem),
+    radial-gradient(ellipse at 12% 90%, rgb(112 36 61 / 6%), transparent 30rem),
+    #faf6f7;
 }
 
 .login-canvas > div {
-  border-color: rgb(218 190 125 / 19%);
-  background: linear-gradient(145deg, #171c18, #101412);
-  box-shadow: 0 32px 90px rgb(0 0 0 / 52%), inset 0 1px 0 rgb(255 255 255 / 4%);
+  border-color: #eadde1;
+  background: #fff;
+  box-shadow: 0 28px 72px rgb(83 24 46 / 12%), inset 0 1px 0 #fff;
 }
 
 .login-canvas > div > div:first-child {
   background:
-    radial-gradient(ellipse at 82% 12%, rgb(197 158 78 / 22%), transparent 24rem),
-    linear-gradient(145deg, #1d211a, #101613);
+    radial-gradient(ellipse at 82% 12%, rgb(255 255 255 / 12%), transparent 24rem),
+    linear-gradient(145deg, #70243d, #53182e);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -6169,4 +6197,272 @@ html[data-admin-mode='true'][data-theme='dark'] {
   .sf-canvas .sf-card:hover .sf-step-icon {
     transform: none;
   }
+}
+
+/* The storefront uses a bright canvas with maroon brand accents. */
+:root {
+  --brand-font: 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+}
+
+.brand-name {
+  font-family: var(--brand-font);
+  font-weight: 700;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+}
+
+.brand-mark {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid var(--border, #eadde1);
+  border-radius: 0.75rem;
+  background: #fff;
+  color: var(--primary, #70243d);
+}
+
+.brand-mark-fallback {
+  font-family: var(--brand-font);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.brand-mark-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0.16rem;
+  background: #fff;
+  object-fit: contain;
+}
+
+.brand-mark-on-maroon {
+  border-color: rgb(255 255 255 / 24%);
+  background: #fff;
+}
+
+.sf-canvas {
+  color-scheme: light;
+  --sf-offer-red: #54202c;
+  --background: #f6efe4;
+  --foreground: #2d1915;
+  --card: #fffdf9;
+  --card-foreground: #2d1915;
+  --popover: #fffdf9;
+  --popover-foreground: #2d1915;
+  --primary: #54202c;
+  --primary-foreground: #fff;
+  --secondary: #f2e7d5;
+  --secondary-foreground: #3e161f;
+  --muted: #e9dcc7;
+  --muted-foreground: #79665d;
+  --accent: #f1e6ce;
+  --accent-foreground: #3e161f;
+  --border: #dfceb2;
+  --input: #dfceb2;
+  --ring: #805c22;
+  --sf-canvas: #f6efe4;
+  --sf-cream: #f2e7d5;
+  --sf-cream-soft: #e9dcc7;
+  --sf-surface: #fffdf9;
+  --sf-line: #dfceb2;
+  --sf-line-strong: #c7ab80;
+  --sf-heading: #2d1915;
+  --sf-body: #57433c;
+  --sf-muted: #79665d;
+  --sf-ink: var(--sf-heading);
+  --sf-maroon: #54202c;
+  --sf-maroon-deep: #3e161f;
+  --sf-gold: #b78d43;
+  --sf-gold-deep: #805c22;
+  --sf-gold-ink: #fff5da;
+  --sf-gold-line: #dfc894;
+  --sf-gold-wash: #f1e6ce;
+  --sf-hero-glow: rgb(183 141 67 / 17%);
+  --sf-hero-base: #f6efe4;
+  --sf-eyebrow: #54202c;
+  --ap-page: #f6efe4;
+  --ap-panel: #f2e7d5;
+  --ap-surface: #fffdf9;
+  --ap-ink: #2d1915;
+  --ap-ink-soft: #57433c;
+  --ap-grey: #79665d;
+  --ap-line: #dfceb2;
+  --ap-link: #54202c;
+  --ap-accent: #54202c;
+  --ap-accent-deep: #3e161f;
+  --ap-shadow: 0 10px 28px rgb(62 22 31 / 8%);
+  --ap-shadow-lift: 0 22px 54px rgb(62 22 31 / 12%);
+  --ap-shadow-card: 0 8px 24px rgb(62 22 31 / 7%);
+  --ax-canvas: #f6efe4;
+  --ax-panel: #f2e7d5;
+  --ax-surface: #fffdf9;
+  --ax-ink: #2d1915;
+  --ax-ink-soft: #57433c;
+  --ax-line: #dfceb2;
+  --ax-maroon: #54202c;
+  --ax-maroon-deep: #3e161f;
+  --ax-gold: #b78d43;
+  --ax-gold-light: #dfc894;
+  --ax-gold-deep: #805c22;
+  --ax-shadow-sm: 0 1px 3px rgb(45 25 21 / 5%);
+  --ax-shadow-md: 0 10px 24px rgb(45 25 21 / 8%);
+  --ax-shadow-lg: 0 20px 44px rgb(45 25 21 / 12%);
+  --ax-shadow-gold: 0 12px 26px rgb(139 101 39 / 16%);
+  background:
+    radial-gradient(ellipse 75% 34rem at 50% 0, var(--sf-hero-glow), transparent 100%),
+    var(--sf-canvas);
+  color: var(--sf-body);
+}
+
+:where(svg.lucide) {
+  color: var(--sf-gold-deep, #8b6527);
+  stroke-width: 1.8;
+  transition: color 180ms ease, filter 180ms ease, transform 180ms ease;
+}
+
+:where(.text-white svg.lucide, .sf-topbar svg.lucide, .sf-btn-primary svg.lucide) {
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(svg.lucide) {
+    transition: none;
+  }
+}
+
+.sf-canvas .sf-counter-banner {
+  border: 1px solid var(--sf-line);
+  border-radius: 1.75rem;
+  background:
+    radial-gradient(circle at 92% 20%, rgb(84 32 44 / 9%), transparent 18rem),
+    linear-gradient(120deg, var(--sf-cream), var(--sf-surface) 60%);
+  box-shadow: 0 14px 32px rgb(62 22 31 / 9%);
+}
+
+.sf-canvas .sf-band,
+.sf-canvas .sf-band-gold,
+.sf-canvas .sf-offers-section,
+.sf-canvas .sf-trust-strip {
+  border-color: var(--sf-line);
+  background: var(--sf-cream);
+}
+
+.sf-canvas .sf-band-gold {
+  background: linear-gradient(180deg, var(--sf-gold-wash), var(--sf-cream));
+}
+
+.sf-canvas .sf-topbar,
+.sf-canvas .ax-marquee,
+.sf-canvas footer.sf-topbar {
+  background: var(--sf-maroon-deep);
+  color: #fff;
+}
+
+.sf-canvas .sf-header,
+.sf-canvas .sf-header[data-scrolled='true'] {
+  background: rgb(255 253 249 / 97%);
+  box-shadow: inset 0 -1px 0 var(--sf-line), 0 8px 24px rgb(62 22 31 / 8%);
+}
+
+.sf-canvas .sf-hero {
+  background:
+    radial-gradient(ellipse at 82% 18%, var(--sf-gold-wash), transparent 36rem),
+    linear-gradient(135deg, var(--sf-cream), var(--sf-surface) 58%, var(--sf-hero-base));
+}
+
+.sf-canvas .sf-hero::before,
+.sf-canvas .sf-hero-video-card::after {
+  display: none;
+}
+
+.sf-canvas .sf-hero-video-card,
+.sf-canvas .sf-card,
+.sf-canvas .sf-stat,
+.sf-canvas .sf-band-tile {
+  border-color: var(--sf-line);
+  background: var(--sf-surface);
+  box-shadow: 0 10px 28px rgb(62 22 31 / 7%);
+}
+
+.sf-canvas .sf-card-media {
+  background: var(--sf-cream);
+}
+
+.sf-canvas .sf-card:hover,
+.sf-canvas .sf-card:focus-within,
+.sf-canvas .sf-band-tile:hover,
+.sf-canvas .sf-stat:hover {
+  border-color: var(--sf-gold-line);
+  background: var(--sf-surface);
+  box-shadow: 0 16px 36px rgb(62 22 31 / 12%);
+}
+
+.sf-canvas .sf-btn-gold,
+.sf-canvas .sf-mobile-search-go {
+  border-color: var(--sf-maroon);
+  background: var(--sf-maroon);
+  color: #fff;
+  box-shadow: 0 8px 22px rgb(62 22 31 / 18%);
+}
+
+.sf-canvas .sf-btn-gold:hover,
+.sf-canvas .sf-mobile-search-go:hover {
+  background: var(--sf-maroon-deep);
+  color: #fff;
+}
+
+.sf-canvas .sf-btn-ghost {
+  background: var(--sf-surface);
+  color: var(--sf-maroon);
+}
+
+.sf-canvas .sf-btn-ghost:hover,
+.sf-canvas .sf-circle-ring {
+  background: var(--sf-cream);
+  color: var(--sf-maroon);
+}
+
+.sf-canvas .sf-mobile-bar,
+.sf-canvas .sf-mobile-search {
+  border-color: var(--sf-line);
+  background: rgb(255 253 249 / 97%);
+  box-shadow: 0 -8px 26px rgb(62 22 31 / 9%);
+}
+
+.sf-canvas .sf-mobile-tab {
+  color: var(--sf-muted);
+}
+
+.sf-canvas .sf-mobile-tab[data-active='true'] {
+  color: var(--sf-maroon);
+}
+
+.sf-canvas .sf-chip {
+  border-color: var(--sf-line);
+  background: var(--sf-cream);
+  color: var(--sf-body);
+}
+
+.sf-canvas .sf-chip[data-active='true'] {
+  border-color: var(--sf-maroon);
+  background: var(--sf-maroon);
+  color: #fff;
+}
+
+.sf-canvas :where(a, button, input, select, textarea):focus-visible {
+  outline-color: var(--sf-gold-deep);
+}
+
+.sf-canvas .sf-hero h1 > .sf-line-mask > .sf-line > .sf-gold-text {
+  background: none;
+  color: var(--sf-gold-deep);
+  animation: none;
+  text-shadow: none;
+  -webkit-text-fill-color: currentColor;
 }

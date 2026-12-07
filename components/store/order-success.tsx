@@ -6,8 +6,9 @@
 // customer needs, the shop's number is one tap away, and the "you will get a
 // call" promise is stated plainly — because that is exactly what happens.
 
-import { CircleCheck, Phone, ShoppingBag, X } from 'lucide-react'
-import { rupeesExact, telLink, whatsappLink } from '@/lib/store'
+import { useState } from 'react'
+import { Check, CircleCheck, Copy, Phone, ShoppingBag, X } from 'lucide-react'
+import { copyText, rupeesExact, telLink, whatsappLink } from '@/lib/store'
 import type { PlacedOrder } from '@/components/store/cart-drawer'
 import type { Shop } from '@/lib/types'
 
@@ -20,12 +21,18 @@ export default function OrderSuccess({
   shop: (Shop & { whatsapp?: string | null }) | null
   onClose: () => void
 }) {
+  const [copyState, setCopyState] = useState<'idle' | 'copied' | 'failed'>('idle')
   const call = telLink(shop?.phone)
   const whatsapp = whatsappLink(
     shop?.whatsapp ?? shop?.phone,
     `Hello ${shop?.name ?? ''}, I just placed order ${order.orderNumber} on your website.`,
   )
   const trackUrl = `/order/${encodeURIComponent(order.orderNumber)}?t=${encodeURIComponent(order.token)}`
+  const copyOrderNumber = async () => {
+    const copied = await copyText(order.orderNumber)
+    setCopyState(copied ? 'copied' : 'failed')
+    window.setTimeout(() => setCopyState('idle'), 2200)
+  }
 
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center overflow-y-auto px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))]" role="dialog" aria-modal="true" aria-label="Order placed">
@@ -60,9 +67,18 @@ export default function OrderSuccess({
           <p className="text-[10px] font-semibold tracking-[0.18em] uppercase" style={{ color: 'var(--sf-muted)' }}>
             Your order number
           </p>
-          <p className="tnum mt-1 text-xl font-semibold tracking-wide" style={{ color: 'var(--sf-maroon)' }}>
+          <p className="tnum mt-1 break-all text-lg font-semibold tracking-wide" style={{ color: 'var(--sf-maroon)' }}>
             {order.orderNumber}
           </p>
+          <button type="button" onClick={copyOrderNumber} className="sf-btn sf-btn-ghost mx-auto mt-2 h-8 px-3 text-xs">
+            {copyState === 'copied' ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
+            {copyState === 'copied' ? 'Copied' : 'Copy order number'}
+          </button>
+          {copyState === 'failed' && (
+            <p role="status" className="mt-1 text-[10px]" style={{ color: 'var(--sf-muted)' }}>
+              Could not copy. Select the order number to copy it manually.
+            </p>
+          )}
           <p className="tnum mt-1.5 text-xs" style={{ color: 'var(--sf-muted)' }}>
             Total {rupeesExact(order.totalAtPlacement)}
           </p>
@@ -87,7 +103,7 @@ export default function OrderSuccess({
         </div>
 
         <p className="mt-4 text-[11px] leading-5" style={{ color: 'var(--sf-muted)' }}>
-          Keep this number. Open the tracking link any time to see whether your order is confirmed, ready, or completed.
+          Save this number. You can use it with your checkout mobile number to track your order any time.
         </p>
       </div>
     </div>

@@ -1,25 +1,32 @@
 'use client'
 
-// The customer's order page: /order/<number>?t=<token>
+// The customer's order page: /order/<number>?t=<token> or a verified order lookup.
 //
 // It polls while the order is open and stops the moment it is completed or
-// cancelled, so a finished order costs nothing. The token in the URL is the
-// authorisation — the order number alone will not open it.
+// cancelled, so a finished order costs nothing.
 
 import { useCallback, useEffect, useState } from 'react'
 import Link from 'next/link'
+import { BrandMark, BrandName } from '@/components/brand-lockup'
 import { ArrowLeft, CircleCheck, Clock3, MapPin, PackageCheck, Phone, RefreshCw, Store } from 'lucide-react'
 import { ORDER_STATUS_LABELS, ORDER_TIMELINE, rupeesExact, telLink } from '@/lib/store'
 import type { PublicOrder } from '@/lib/types'
 
-export default function OrderTracker({ orderNumber, token }: { orderNumber: string; token: string }) {
+export default function OrderTracker({ orderNumber, token, phoneNumber }: { orderNumber: string; token?: string; phoneNumber?: string }) {
   const [order, setOrder] = useState<PublicOrder | null>(null)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(true)
 
   const load = useCallback(async () => {
     try {
-      const response = await fetch(`/api/store/order?orderNumber=${encodeURIComponent(orderNumber)}&t=${encodeURIComponent(token)}`, { cache: 'no-store' })
+      const response = token
+        ? await fetch(`/api/store/order?orderNumber=${encodeURIComponent(orderNumber)}&t=${encodeURIComponent(token)}`, { cache: 'no-store' })
+        : await fetch('/api/store/order', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ orderNumber, phoneNumber }),
+            cache: 'no-store',
+          })
       const text = await response.text()
       const result = text ? JSON.parse(text) : {}
       if (!response.ok) {
@@ -33,7 +40,7 @@ export default function OrderTracker({ orderNumber, token }: { orderNumber: stri
     } finally {
       setLoading(false)
     }
-  }, [orderNumber, token])
+  }, [orderNumber, phoneNumber, token])
 
   useEffect(() => {
     void load()
@@ -68,16 +75,17 @@ export default function OrderTracker({ orderNumber, token }: { orderNumber: stri
               {error}
             </p>
             <p className="mt-2 text-xs leading-6">
-              Check that the whole link was copied. If it still does not open, call the shop with your order number and they will
-              read it back to you.
+              Check the order number and mobile number, then try again. Older orders may still need the private tracking link sent
+              with the order confirmation.
             </p>
+            <Link href="/track" className="sf-btn sf-btn-gold mt-4 h-10 px-4 text-xs">Try another order</Link>
           </div>
         )}
 
         {order && (
           <div className="animate-rise-in flex flex-col gap-5">
             <header className="sf-card sf-card-sheen p-6">
-              <p className="text-[10px] font-semibold tracking-[0.2em] uppercase" style={{ color: 'var(--sf-gold-deep)' }}>
+              <p className="break-all text-[10px] font-semibold tracking-[0.2em] uppercase" style={{ color: 'var(--sf-gold-deep)' }}>
                 Order {order.orderNumber}
               </p>
               <h1 className="mt-2 text-2xl font-semibold tracking-tight">
@@ -172,9 +180,10 @@ export default function OrderTracker({ orderNumber, token }: { orderNumber: stri
                   )}
                   {order.fulfilment === 'DELIVERY' ? 'Hyderabad ride delivery' : 'Store pickup'}
                 </p>
-                <p className="mt-2 text-sm leading-6" style={{ color: 'var(--sf-heading)' }}>
-                  {order.shop.name}
-                </p>
+                <div className="mt-2 flex items-center gap-2.5">
+                  <BrandMark name={order.shop.name} src="/api/brand?kind=logo" className="size-9 rounded-lg" />
+                  <BrandName name={order.shop.name} className="text-sm" />
+                </div>
                 {order.shop.address && (
                   <p className="mt-1 text-xs leading-5" style={{ color: 'var(--sf-muted)' }}>
                     {order.shop.address}

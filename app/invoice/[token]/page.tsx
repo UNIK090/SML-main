@@ -4,6 +4,7 @@ import { db } from '@/lib/db'
 import { billingTransactions, invoiceItems } from '@/lib/db/schema'
 import { getShopDetails } from '@/lib/shop'
 import PrintInvoiceButton from '@/components/print-invoice-button'
+import { BrandMark, BrandName } from '@/components/brand-lockup'
 
 export const dynamic = 'force-dynamic'
 
@@ -27,7 +28,10 @@ export default async function PublicInvoicePage({ params }: { params: Promise<{ 
     <main className="invoice-print-root dashboard-canvas min-h-screen px-4 pt-[max(2.5rem,calc(env(safe-area-inset-top)+1rem))] pb-[max(2.5rem,env(safe-area-inset-bottom))] text-foreground sm:py-14">
       <article className="invoice-print-sheet business-invoice mx-auto w-full max-w-xl rounded-3xl border-hairline bg-card p-6 sm:p-8">
         <p className="text-center text-xs font-medium tracking-[0.24em] text-gold-deep uppercase">Invoice receipt</p>
-        <h1 className="mt-2 text-center text-xl font-semibold tracking-tight">{shop.name.toUpperCase()}</h1>
+        <div className="mt-2 flex items-center justify-center gap-3">
+          <BrandMark name={shop.name} src="/api/brand?kind=logo" className="size-12 rounded-xl" />
+          <BrandName name={shop.name} className="text-xl" />
+        </div>
         {(shop.address || shop.phone || shop.gstin) && (
           <p className="mt-2 text-center text-xs text-muted-foreground">{[shop.address, shop.phone, shop.gstin ? `GSTIN: ${shop.gstin}` : null].filter(Boolean).join(' · ')}</p>
         )}

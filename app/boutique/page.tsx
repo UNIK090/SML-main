@@ -11,6 +11,7 @@
 import Link from 'next/link'
 import { Clock3, MapPin, Package, Phone, ShieldCheck } from 'lucide-react'
 import StoreShell from '@/components/store/store-shell'
+import { BrandMark, BrandName } from '@/components/brand-lockup'
 import { OrderSteps, PromiseBand } from '@/components/store/store-sections'
 import { useApi } from '@/lib/use-api'
 import { telLink, whatsappLink } from '@/lib/store'
@@ -36,9 +37,10 @@ export default function BoutiquePage() {
       <section className="grid w-full gap-6 lg:grid-cols-[1.15fr_.85fr]">
         <div className="sf-card p-7 sm:p-9" data-reveal="left">
           <p className="sf-eyebrow">Visit the boutique</p>
-          <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
-            {shop?.name ?? 'Sri Maha Laxmi Jewellers'}
-          </h2>
+          <div className="mt-3 flex items-center gap-3">
+            <BrandMark name={shop?.name ?? 'Sri Maha Laxmi Jewellers'} src="/api/brand?kind=logo" className="size-11 rounded-xl" />
+            <BrandName name={shop?.name ?? 'Sri Maha Laxmi Jewellers'} className="text-2xl sm:text-3xl" />
+          </div>
           <p className="mt-4 flex items-start gap-3 text-sm leading-7">
             <MapPin className="mt-1 size-4 shrink-0" style={{ color: 'var(--sf-gold-deep)' }} />
             {shop?.address ?? 'Visit us at the shop — address will appear here once the profile is filled in.'}

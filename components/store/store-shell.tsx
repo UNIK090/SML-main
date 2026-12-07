@@ -21,6 +21,7 @@ import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { ArrowLeft, AtSign, CirclePlay, Menu, Navigation, Phone, Search, ShoppingBag, Store as StoreIcon, X } from 'lucide-react'
 import { CartProvider, useCart } from '@/components/store/cart'
+import { BrandMark, BrandName } from '@/components/brand-lockup'
 import { WishlistProvider } from '@/components/store/wishlist'
 import RecentlyViewedRail from '@/components/store/recently-viewed-rail'
 import CartDrawer, { type PlacedOrder } from '@/components/store/cart-drawer'
@@ -167,20 +168,13 @@ function Chrome({
               identity is presented identically on every page the customer
               reaches — search, orders, a policy — not just the landing page. */}
           <Link href="/" className="sf-lockup flex min-w-0 flex-1 items-center gap-2.5 lg:flex-none">
-            {shop ? (
-              <img
-                src={`/api/brand?kind=logo&v=${encodeURIComponent(data?.updatedAt ?? '1')}`}
-                alt={`${shop.name} logo`}
-                className="sf-lockup-logo"
-                onError={(event) => {
-                  event.currentTarget.style.display = 'none'
-                }}
-              />
-            ) : null}
+            <BrandMark
+              name={shop?.name ?? 'Sri Maha Laxmi Jewellers'}
+              src={shop ? `/api/brand?kind=logo&v=${encodeURIComponent(data?.updatedAt ?? '1')}` : undefined}
+              className="sf-lockup-logo"
+            />
             <span className="flex min-w-0 flex-col justify-center">
-              <span className="sf-lockup-name" title={shop?.name ?? 'Sri Maha Laxmi Jewellers'}>
-                {shop?.name ?? 'Sri Maha Laxmi Jewellers'}
-              </span>
+              <BrandName name={shop?.name ?? 'Sri Maha Laxmi Jewellers'} className="sf-lockup-name" />
               <span className="sf-lockup-tagline">Affordable jewellery</span>
             </span>
           </Link>
@@ -292,7 +286,7 @@ function Chrome({
         <RecentlyViewedRail products={products} whatsapp={shop?.whatsapp ?? shop?.phone} shopName={shop?.name} />
       </main>
 
-      <StoreFooter shop={shop} />
+      <StoreFooter shop={shop} logoVersion={data?.updatedAt} />
 
       <CartDrawer
         open={basketOpen}
@@ -331,14 +325,19 @@ function Chrome({
  * The footer pairs shop details and a map preview with three useful link
  * columns, so customers can find the store or continue browsing.
  */
-export function StoreFooter({ shop }: { shop: Shop | null }) {
+export function StoreFooter({ shop, logoVersion }: { shop: Shop | null; logoVersion?: string }) {
   const call = telLink(shop?.phone)
   const mapsUrl = shop?.mapsUrl ?? (shop?.address
     ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${shop.name}, ${shop.address}`)}`
     : null)
-  const mapQuery = [shop?.name, shop?.address].filter(Boolean).join(', ')
+  const hasSavedMapLocation = shop?.mapsUrl?.includes('mugssdDq4ZNe4XdJ9') ?? false
+  const mapQuery = shop?.address
+    ? [shop.name, shop.address].filter(Boolean).join(', ')
+    : hasSavedMapLocation
+      ? '17.4784512,78.5645568'
+      : shop?.name ?? 'Jewellery store'
   const mapsPreviewUrl = mapsUrl
-    ? `https://maps.google.com/maps?q=${encodeURIComponent(mapQuery || shop?.name || 'Jewellery store')}&output=embed`
+    ? `https://www.google.com/maps?q=${encodeURIComponent(mapQuery)}&z=15&output=embed`
     : null
   const year = new Date().getFullYear()
 
@@ -346,7 +345,14 @@ export function StoreFooter({ shop }: { shop: Shop | null }) {
     <footer className="sf-topbar mt-16 px-4 pt-10 pb-[max(2.5rem,env(safe-area-inset-bottom))] sm:px-7 sm:py-12">
       <div className="mx-auto grid w-full max-w-[68rem] gap-8 sm:grid-cols-2 lg:grid-cols-4">
         <div className="lg:col-span-1">
-          <p className="text-sm font-semibold text-white">{shop?.name ?? 'Sri Maha Laxmi Jewellers'}</p>
+          <div className="flex items-center gap-2.5">
+            <BrandMark
+              name={shop?.name ?? 'Sri Maha Laxmi Jewellers'}
+              src={`/api/brand?kind=logo&v=${encodeURIComponent(logoVersion ?? '1')}`}
+              className="brand-mark-on-maroon size-9 shrink-0 rounded-xl"
+            />
+            <BrandName name={shop?.name ?? 'Sri Maha Laxmi Jewellers'} className="text-sm text-white" />
+          </div>
           <p className="mt-2 text-xs leading-6 text-white/60">
             {shop?.address ?? 'Our trusted destination for one-gram gold, panchaloha and silver jewellery — designed with tradition, priced for you.'}
           </p>
@@ -382,7 +388,7 @@ export function StoreFooter({ shop }: { shop: Shop | null }) {
           <iframe
             title={`Map preview for ${shop?.name ?? 'the store'}`}
             src={mapsPreviewUrl}
-            loading="lazy"
+            loading="eager"
             referrerPolicy="strict-origin-when-cross-origin"
             allowFullScreen
             className="h-52 w-full border-0 bg-white sm:h-56"
@@ -390,7 +396,14 @@ export function StoreFooter({ shop }: { shop: Shop | null }) {
           <div className="flex flex-col justify-center gap-4 p-5 sm:p-6">
             <div>
               <p className="text-[10px] font-semibold tracking-[0.2em] text-white/55 uppercase">Visit us</p>
-              <p className="mt-2 text-sm font-semibold text-white">{shop?.name ?? 'Sri Maha Laxmi Jewellers'}</p>
+              <div className="mt-2 flex items-center gap-2">
+                <BrandMark
+                  name={shop?.name ?? 'Sri Maha Laxmi Jewellers'}
+                  src={`/api/brand?kind=logo&v=${encodeURIComponent(logoVersion ?? '1')}`}
+                  className="size-8 rounded-lg"
+                />
+                <BrandName name={shop?.name ?? 'Sri Maha Laxmi Jewellers'} className="text-sm text-white" />
+              </div>
               {shop?.address && <p className="mt-1 text-xs leading-5 text-white/65">{shop.address}</p>}
             </div>
             <a href={mapsUrl} target="_blank" rel="noreferrer" className="sf-btn sf-btn-ghost h-10 w-fit px-4 text-xs">
@@ -401,8 +414,14 @@ export function StoreFooter({ shop }: { shop: Shop | null }) {
       )}
 
       <div className="mx-auto mt-9 flex w-full max-w-[68rem] flex-col gap-3 border-t border-white/12 pt-6 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-[11px] text-white/50">
-          © {year} {shop?.name ?? 'Sri Maha Laxmi Jewellers'}. All rights reserved.
+        <p className="flex items-center gap-1 text-[11px] text-white/50">
+          © {year}
+          <BrandMark
+            name={shop?.name ?? 'Sri Maha Laxmi Jewellers'}
+            src={`/api/brand?kind=logo&v=${encodeURIComponent(logoVersion ?? '1')}`}
+            className="size-5 rounded-md"
+          />
+          <BrandName name={shop?.name ?? 'Sri Maha Laxmi Jewellers'} className="text-[10px] text-white/70" />. All rights reserved.
         </p>
         <div className="flex flex-wrap items-center gap-5 text-[11px] text-white/60">
           <Link href="/pages/about" className="transition hover:text-white">

@@ -60,11 +60,9 @@ const text = (value: unknown, max: number): string | null => {
   return trimmed ? trimmed.slice(0, max) : null
 }
 
-/** A short, readable reference: SML-8K2Q4. */
+/** A private-by-entropy tracking reference: SML-<32 hexadecimal characters>. */
 function makeOrderNumber(): string {
-  const stamp = Date.now().toString(36).toUpperCase().slice(-5)
-  const noise = Math.floor(Math.random() * 1296).toString(36).toUpperCase().padStart(2, '0')
-  return `SML-${stamp}${noise}`
+  return `SML-${randomBytes(16).toString('hex').toUpperCase()}`
 }
 
 function cleanPhone(value: string): string {

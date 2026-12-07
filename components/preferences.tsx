@@ -4,8 +4,7 @@
 //
 // Stored in localStorage and mirrored onto <html> as data attributes so CSS can
 // react immediately. The server cannot know these values, so the layout script
-// below re-applies the theme before first paint — otherwise the page would flash
-// light before switching to dark.
+// below re-applies the theme before first paint.
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { translate, type Language, type TranslationKey } from '@/lib/i18n'
@@ -23,19 +22,19 @@ type Preferences = {
 }
 
 const STORAGE_KEY = 'aurum-prefs'
-const STORAGE_VERSION = 2
+const STORAGE_VERSION = 3
 
 const PreferencesContext = createContext<Preferences | null>(null)
 
 function readStored(): { theme: Theme; language: Language; sidebarCollapsed: boolean } {
-  const fallback = { theme: 'dark' as Theme, language: 'en' as Language, sidebarCollapsed: false }
+  const fallback = { theme: 'light' as Theme, language: 'en' as Language, sidebarCollapsed: false }
   if (typeof window === 'undefined') return fallback
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY)
     if (!raw) return fallback
     const parsed = JSON.parse(raw) as Partial<typeof fallback> & { version?: number }
     return {
-      theme: parsed.version === STORAGE_VERSION && parsed.theme === 'light' ? 'light' : 'dark',
+      theme: parsed.version === STORAGE_VERSION && parsed.theme === 'dark' ? 'dark' : 'light',
       language: parsed.language === 'te' ? 'te' : 'en',
       sidebarCollapsed: Boolean(parsed.sidebarCollapsed),
     }
@@ -47,7 +46,7 @@ function readStored(): { theme: Theme; language: Language; sidebarCollapsed: boo
 export function PreferencesProvider({ children }: { children: ReactNode }) {
   // Start from defaults, then adopt the stored values after mount. Reading
   // localStorage during render would break server/client hydration matching.
-  const [theme, setTheme] = useState<Theme>('dark')
+  const [theme, setTheme] = useState<Theme>('light')
   const [language, setLanguage] = useState<Language>('en')
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
 

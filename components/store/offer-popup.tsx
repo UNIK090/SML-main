@@ -17,6 +17,7 @@
 
 import { useEffect, useState } from 'react'
 import { ArrowRight, Sparkles, Tag, X } from 'lucide-react'
+import { BrandMark, BrandName } from '@/components/brand-lockup'
 import { offerBannerUrl, offerDate } from '@/lib/offers'
 import type { PublicOffer } from '@/lib/types'
 
@@ -153,7 +154,13 @@ export default function OfferPopup({
             </button>
           </div>
 
-          {shopName && <p className="sf-popup-note">Saving settled in person at {shopName}.</p>}
+          {shopName && (
+            <p className="sf-popup-note inline-flex flex-wrap items-center gap-1">
+              Saving settled in person at
+              <BrandMark name={shopName} src="/api/brand?kind=logo" className="size-5 rounded-md" />
+              <BrandName name={shopName} className="text-[0.68rem]" />.
+            </p>
+          )}
         </div>
       </div>
     </div>

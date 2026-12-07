@@ -11,6 +11,7 @@ import QRCode from 'qrcode'
 import { Button, Field, Input, Notice, money } from '@/components/ui'
 import { usePreferences } from '@/components/preferences'
 import PrintInvoiceButton from '@/components/print-invoice-button'
+import { BrandMark, BrandName } from '@/components/brand-lockup'
 import type { Invoice, Shop } from '@/lib/types'
 
 export default function InvoiceModal({
@@ -97,8 +98,14 @@ export default function InvoiceModal({
 
         {/* Invoice head — this block is what prints. */}
         <div className="mt-5 border-b border-hairline pb-5 text-center">
-          {hasLogo && <img src={`/api/brand?kind=logo&v=${encodeURIComponent(String(logoVersion))}`} alt="" className="mx-auto mb-3 max-h-20 object-contain" />}
-          <h2 className="text-xl font-semibold tracking-tight">{(shop?.name ?? 'SRI MAHA LAXMI JEWELLERS').toUpperCase()}</h2>
+          <div className="flex items-center justify-center gap-3">
+            <BrandMark
+              name={shop?.name ?? 'SRI MAHA LAXMI JEWELLERS'}
+              src={hasLogo ? `/api/brand?kind=logo&v=${encodeURIComponent(String(logoVersion))}` : undefined}
+              className="size-12 rounded-xl"
+            />
+            <BrandName name={shop?.name ?? 'SRI MAHA LAXMI JEWELLERS'} className="text-xl" />
+          </div>
           {shop?.address && <p className="mt-1 text-xs text-muted-foreground">{shop.address}</p>}
           {(shop?.phone || shop?.email) && (
             <p className="mt-0.5 text-xs text-muted-foreground">{[shop?.phone, shop?.email].filter(Boolean).join(' · ')}</p>

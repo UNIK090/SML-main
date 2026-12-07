@@ -53,6 +53,7 @@ import OrderSuccess from '@/components/store/order-success'
 import OfferPopup from '@/components/store/offer-popup'
 import MobileBar, { type MobileTab } from '@/components/store/mobile-bar'
 import PromoMarquee from '@/components/store/promo-marquee'
+import { BrandMark, BrandName } from '@/components/brand-lockup'
 import { BackToTop, SavedDrawer } from '@/components/store/store-extras'
 import RecentlyViewedRail from '@/components/store/recently-viewed-rail'
 import SocialFeedSection from '@/components/store/social-feed-section'
@@ -231,21 +232,13 @@ function ShopWindow() {
             href="/"
             className="sf-lockup flex min-w-0 flex-1 items-center gap-2.5 lg:flex-none"
           >
-            {data?.shop ? (
-              <img
-                src={`/api/brand?kind=logo&v=${encodeURIComponent(data.updatedAt)}`}
-                alt={`${shop?.name ?? 'Shop'} logo`}
-                className="sf-lockup-logo"
-                onError={(event) => {
-                  // A shop without a logo falls back to the mark, not a broken icon.
-                  event.currentTarget.style.display = 'none'
-                }}
-              />
-            ) : null}
+            <BrandMark
+              name={shop?.name ?? 'Sri Maha Laxmi Jewellers'}
+              src={data?.shop ? `/api/brand?kind=logo&v=${encodeURIComponent(data.updatedAt)}` : undefined}
+              className="sf-lockup-logo"
+            />
             <span className="flex min-w-0 flex-col justify-center">
-              <span className="sf-lockup-name" title={shop?.name ?? 'Sri Maha Laxmi Jewellers'}>
-                {shop?.name ?? 'Sri Maha Laxmi Jewellers'}
-              </span>
+              <BrandName name={shop?.name ?? 'Sri Maha Laxmi Jewellers'} className="sf-lockup-name" />
               <span className="sf-lockup-tagline">Affordable jewellery</span>
             </span>
           </Link>
@@ -760,7 +753,7 @@ function ShopWindow() {
         block, and a customer who has scrolled this far is either looking for a
         policy or looking for another shelf. Both are answered here.
       */}
-      <StoreFooter shop={shop} />
+      <StoreFooter shop={shop} logoVersion={data?.updatedAt} />
 
       {/* ------------------------------ Overlays ------------------------------ */}
       <CartDrawer

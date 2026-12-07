@@ -20,6 +20,7 @@
 
 import { useCallback, useEffect, useState } from 'react'
 import Link from 'next/link'
+import { BrandMark, BrandName } from '@/components/brand-lockup'
 import {
   ArrowLeft,
   ArrowRight,
@@ -129,8 +130,9 @@ export default function ProductPage({ code }: { code: number }) {
       {/* A thin maroon bar keeps the piece's page recognisably the same shop. */}
       <div className="sf-topbar px-4 pt-[max(0.5rem,env(safe-area-inset-top))] pb-2 text-[11px] sm:px-7 sm:py-2">
         <div className="mx-auto flex w-full max-w-[1200px] items-center justify-between gap-4">
-          <Link href="/" className="truncate font-semibold tracking-[0.1em] uppercase transition hover:text-white">
-            {shop?.name ?? 'Jewellery'}
+          <Link href="/" className="inline-flex min-w-0 items-center gap-2 transition hover:text-white">
+            <BrandMark name={shop?.name ?? 'Sri Maha Laxmi Jewellers'} src="/api/brand?kind=logo" className="size-7 rounded-lg" />
+            <BrandName name={shop?.name ?? 'Sri Maha Laxmi Jewellers'} className="truncate text-[10px] text-white" />
           </Link>
           <div className="flex shrink-0 items-center gap-4">
             <Link href="/#store" className="transition hover:text-white">
@@ -334,9 +336,10 @@ export default function ProductPage({ code }: { code: number }) {
 
             {/* The shop, so a recipient of a shared link can reach a human. */}
             <div className="sf-card mt-6 p-5">
-              <p className="text-[10px] font-semibold tracking-[0.18em] uppercase" style={{ color: 'var(--sf-heading)' }}>
-                {shop?.name ?? 'The shop'}
-              </p>
+              <div className="flex items-center gap-2">
+                <BrandMark name={shop?.name ?? 'Sri Maha Laxmi Jewellers'} src="/api/brand?kind=logo" className="size-8 rounded-lg" />
+                <BrandName name={shop?.name ?? 'Sri Maha Laxmi Jewellers'} className="text-[10px]" />
+              </div>
               {shop?.address && <p className="mt-2 text-xs leading-6">{shop.address}</p>}
               {shop?.storeHours && <p className="mt-1 text-xs leading-6">{shop.storeHours}</p>}
               <div className="mt-4 flex flex-wrap gap-2">

@@ -36,6 +36,11 @@ to the verified Google account matching `ADMIN_EMAIL`.
    `NEXT_PUBLIC_FIREBASE_PROJECT_ID`, and `NEXT_PUBLIC_FIREBASE_APP_ID`.
 4. Keep `ADMIN_EMAIL` and `SESSION_SECRET` configured on the server. The Google account must be verified and match `ADMIN_EMAIL` (case-insensitive).
 
+## Google Maps preview
+
+The storefront footer previews the store location using Google Maps. Set the
+store address or Maps link in Admin → Profile; no Maps API key is required.
+
 ## Learn More
 
 To learn more, take a look at the following resources:

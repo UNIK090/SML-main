@@ -12,6 +12,7 @@
 // stored — a shop that moves changes one field and this page follows.
 
 import { Clock3, MapPin, Navigation, Phone, Store, MessageCircle } from 'lucide-react'
+import { BrandMark, BrandName } from '@/components/brand-lockup'
 import { useApi } from '@/lib/use-api'
 import { telLink, whatsappLink } from '@/lib/store'
 import type { StoreCatalogue } from '@/lib/types'
@@ -47,8 +48,9 @@ export default function StoreLocations() {
             <span className="flex size-12 items-center justify-center rounded-full bg-white" style={{ color: 'var(--sf-maroon)' }}>
               <Store className="size-5" strokeWidth={1.5} />
             </span>
-            <span className="text-xs font-semibold tracking-[0.16em] uppercase" style={{ color: 'var(--sf-heading)' }}>
-              {shop?.name ?? 'The shop'}
+            <span className="flex items-center gap-2">
+              <BrandMark name={shop?.name ?? 'Sri Maha Laxmi Jewellers'} src="/api/brand?kind=logo" className="size-9 rounded-lg" />
+              <BrandName name={shop?.name ?? 'Sri Maha Laxmi Jewellers'} className="text-xs" />
             </span>
           </span>
         </div>

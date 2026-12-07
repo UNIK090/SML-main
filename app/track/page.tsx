@@ -9,49 +9,36 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
 import { ArrowLeft, ArrowRight, Package, Phone } from 'lucide-react'
+import OrderTracker from '@/components/store/order-tracker'
 import { useApi } from '@/lib/use-api'
 import { telLink, whatsappLink } from '@/lib/store'
 import type { Shop } from '@/lib/types'
 
 export default function TrackPage() {
-  const router = useRouter()
   const { data } = useApi<{ shop: Shop }>('/api/store/catalogue')
   const shop = data?.shop ?? null
 
   const [orderNumber, setOrderNumber] = useState('')
-  const [token, setToken] = useState('')
+  const [phoneNumber, setPhoneNumber] = useState('')
   const [error, setError] = useState('')
-  const [busy, setBusy] = useState(false)
+  const [tracking, setTracking] = useState<{ orderNumber: string; phoneNumber: string } | null>(null)
 
   const call = telLink(shop?.phone)
   const whatsapp = whatsappLink(shop?.whatsapp ?? shop?.phone, 'Hello, I would like to check on my order.')
 
-  const submit = async (event: React.FormEvent) => {
+  const submit = (event: React.FormEvent) => {
     event.preventDefault()
     const number = orderNumber.trim().toUpperCase()
-    const secret = token.trim()
+    const phone = phoneNumber.trim()
     if (!number) return setError('Enter the order number from your confirmation.')
-    if (!secret) return setError('Paste the whole link you were given, or ask the shop to send it again.')
-
-    setBusy(true)
+    if (!phone) return setError('Enter the mobile number used when you placed the order.')
     setError('')
-    // A quick check so the customer gets a clear answer here rather than a blank
-    // tracking page that only says "not found".
-    try {
-      const response = await fetch(`/api/store/order?orderNumber=${encodeURIComponent(number)}&t=${encodeURIComponent(secret)}`)
-      if (!response.ok) {
-        const result = (await response.json().catch(() => ({}))) as { error?: string }
-        setError(result.error ?? 'We could not find that order.')
-        return
-      }
-      router.push(`/order/${encodeURIComponent(number)}?t=${encodeURIComponent(secret)}`)
-    } catch {
-      setError('Could not reach the shop. Please try again.')
-    } finally {
-      setBusy(false)
-    }
+    setTracking({ orderNumber: number, phoneNumber: phone })
+  }
+
+  if (tracking) {
+    return <OrderTracker orderNumber={tracking.orderNumber} phoneNumber={tracking.phoneNumber} />
   }
 
   return (
@@ -68,8 +55,7 @@ export default function TrackPage() {
 
           <h1 className="mt-5 text-2xl font-semibold tracking-tight">Track your order</h1>
           <p className="mt-2 text-sm leading-6">
-            Enter the order number from your confirmation. The order link you were given opens straight to this page — if you still
-            have it, just tap that.
+            Enter your order number and the mobile number used at checkout to view the latest status.
           </p>
 
           <form onSubmit={submit} className="mt-6 flex flex-col gap-4">
@@ -80,8 +66,9 @@ export default function TrackPage() {
               <input
                 value={orderNumber}
                 onChange={(event) => setOrderNumber(event.target.value)}
-                placeholder="e.g. SML-8K2Q4"
+                placeholder="SML-… from your receipt"
                 autoCapitalize="characters"
+                autoComplete="off"
                 className="h-11 w-full rounded-lg border border-line bg-white px-3 text-sm uppercase transition focus:border-gold"
                 style={{ color: 'var(--sf-heading)' }}
               />
@@ -89,17 +76,20 @@ export default function TrackPage() {
 
             <label className="flex flex-col gap-1.5">
               <span className="text-[11px] font-semibold tracking-[0.12em] uppercase" style={{ color: 'var(--sf-heading)' }}>
-                Order link code
+                Mobile number
               </span>
               <input
-                value={token}
-                onChange={(event) => setToken(event.target.value)}
-                placeholder="Paste the code after ?t= in your link"
-                className="h-11 w-full rounded-lg border border-line bg-white px-3 font-mono text-xs transition focus:border-gold"
+                value={phoneNumber}
+                onChange={(event) => setPhoneNumber(event.target.value)}
+                type="tel"
+                autoComplete="tel"
+                inputMode="tel"
+                placeholder="The number you used at checkout"
+                className="h-11 w-full rounded-lg border border-line bg-white px-3 text-sm transition focus:border-gold"
                 style={{ color: 'var(--sf-heading)' }}
               />
               <span className="text-[10px] leading-4" style={{ color: 'var(--sf-muted)' }}>
-                This code is your private key to the order, which is why the order number alone does not open it.
+                Use the same mobile number you provided when placing the order.
               </span>
             </label>
 
@@ -109,14 +99,14 @@ export default function TrackPage() {
               </p>
             )}
 
-            <button type="submit" disabled={busy} className="sf-btn sf-btn-gold h-11 w-full text-sm disabled:opacity-60">
-              {busy ? 'Looking…' : 'Open my order'} <ArrowRight className="size-4" />
+            <button type="submit" className="sf-btn sf-btn-gold h-11 w-full text-sm">
+              Track my order <ArrowRight className="size-4" />
             </button>
           </form>
 
           {(call || whatsapp) && (
             <p className="mt-6 border-t border-line pt-5 text-xs leading-6" style={{ color: 'var(--sf-muted)' }}>
-              Lost the code? Call the shop with your name and order number and they will read out the status.{' '}
+              Need help? Contact the shop with your order number.{' '}
               {call && (
                 <a href={call} className="inline-flex items-center gap-1 hover:underline" style={{ color: 'var(--sf-maroon)' }}>
                   <Phone className="size-3" /> {shop?.phone}

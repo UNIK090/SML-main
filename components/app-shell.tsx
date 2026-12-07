@@ -23,7 +23,6 @@ import {
   Percent,
   ReceiptText,
   Settings,
-  Sparkles,
   Star,
   Store,
   Sun,
@@ -31,6 +30,7 @@ import {
   X,
 } from 'lucide-react'
 import { usePreferences } from '@/components/preferences'
+import { BrandMark, BrandName } from '@/components/brand-lockup'
 import { LANGUAGES, type TranslationKey } from '@/lib/i18n'
 import type { BrandAssets } from '@/lib/types'
 
@@ -204,19 +204,15 @@ export default function AppShell({
         >
           {/* Brand block */}
           <div className={`flex items-center ${sidebarCollapsed ? 'justify-center' : 'gap-3'}`}>
-            {brand?.logo ? (
-              <img src={logoUrl} alt="Shop logo" className="size-10 shrink-0 rounded-2xl border border-white/12 bg-white/8 object-contain p-1 shadow-[0_10px_24px_rgb(0_0_0_/_22%)]" />
-            ) : (
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-gold text-slate-950 shadow-[0_10px_24px_rgb(0_0_0_/_22%)]">
-                <Sparkles className="size-5" />
-              </span>
-            )}
+            <BrandMark
+              name={shopName}
+              src={brand?.logo ? logoUrl : undefined}
+              className="brand-mark-on-maroon size-10 shrink-0 rounded-2xl shadow-[0_10px_24px_rgb(0_0_0_/_22%)]"
+            />
             {!sidebarCollapsed && (
               <>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-[13px] leading-5 font-semibold tracking-tight text-sidebar-foreground" title={shopLabel}>
-                    {shopLabel}
-                  </p>
+                  <BrandName name={shopLabel} className="block truncate text-[13px] leading-5 text-sidebar-foreground" />
                   <p className="truncate text-[11px] leading-4 text-sidebar-foreground/50">{t('brand.desk')}</p>
                 </div>
                 <button
@@ -393,15 +389,13 @@ export default function AppShell({
           <button className="admin-scrim absolute inset-0 backdrop-blur-sm" aria-hidden onClick={() => setDrawerOpen(false)} />
           <nav className="app-sidebar animate-slide-in absolute inset-y-0 left-0 flex w-[min(18rem,calc(100vw-2rem))] flex-col overflow-y-auto border-r border-sidebar-border px-4 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))]">
             <div className="flex items-center gap-3">
-              {brand?.logo ? (
-                <img src={logoUrl} alt="Shop logo" className="size-10 shrink-0 rounded-2xl border border-white/12 bg-white/8 object-contain p-1 shadow-[0_10px_24px_rgb(0_0_0_/_22%)]" />
-              ) : (
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-gold text-slate-950 shadow-[0_10px_24px_rgb(0_0_0_/_22%)]">
-                  <Sparkles className="size-5" />
-                </span>
-              )}
+              <BrandMark
+                name={shopName}
+                src={brand?.logo ? logoUrl : undefined}
+                className="brand-mark-on-maroon size-10 shrink-0 rounded-2xl shadow-[0_10px_24px_rgb(0_0_0_/_22%)]"
+              />
               <div className="min-w-0 flex-1">
-                <p className="truncate text-[13px] leading-5 font-semibold tracking-tight text-sidebar-foreground">{shopLabel}</p>
+                <BrandName name={shopLabel} className="block truncate text-[13px] leading-5 text-sidebar-foreground" />
                 <p className="truncate text-[11px] leading-4 text-sidebar-foreground/50">{t('brand.desk')}</p>
               </div>
               <button

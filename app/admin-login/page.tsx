@@ -5,6 +5,7 @@ import { Suspense, useState } from 'react'
 import { ArrowRight, Eye, EyeOff, KeyRound, Loader2, ShieldCheck, Sparkles } from 'lucide-react'
 import { GoogleAuthProvider, signInWithPopup, signOut } from 'firebase/auth'
 import { Button, Field, Input, Notice } from '@/components/ui'
+import { BrandMark, BrandName } from '@/components/brand-lockup'
 import { usePreferences } from '@/components/preferences'
 import { getFirebaseAuth } from '@/lib/firebase/client'
 
@@ -101,10 +102,13 @@ function AdminLoginForm() {
           <div className="absolute -top-24 -right-28 size-80 rounded-full border border-white/10" />
           <div className="absolute -bottom-32 -left-24 size-72 rounded-full border border-white/10" />
           <div className="relative z-10">
-            <div className="mb-10 flex size-12 items-center justify-center rounded-2xl bg-gold text-slate-950 shadow-[0_12px_30px_rgb(0_0_0_/_22%)]">
+            <div className="mb-10 flex size-12 items-center justify-center rounded-2xl bg-white text-primary shadow-[0_12px_30px_rgb(0_0_0_/_22%)]">
               <Sparkles className="size-6" />
             </div>
-            <p className="text-xs font-semibold tracking-[0.2em] text-gold uppercase">Sri Maha Laxmi Jewellers</p>
+            <div className="flex items-center gap-3">
+              <BrandMark name="Sri Maha Laxmi Jewellers" src="/api/brand?kind=logo" className="brand-mark-on-maroon size-9 shrink-0 rounded-xl" />
+              <BrandName name="Sri Maha Laxmi Jewellers" className="text-xs text-white" />
+            </div>
             <h1 className="mt-5 text-3xl leading-[1.1] font-semibold tracking-tight sm:text-4xl">{t('login.title')}</h1>
             <p className="mt-5 max-w-sm text-sm leading-6 text-slate-300">
               {t('login.hint')}
@@ -173,7 +177,7 @@ function AdminLoginForm() {
               </span>
             </Field>
 
-            <Button type="submit" variant="gold" disabled={busy || googleBusy} className="w-full">
+            <Button type="submit" variant="primary" disabled={busy || googleBusy} className="w-full">
               {busy ? (
                 <>
                   <Loader2 className="size-4 animate-spin" /> {t('login.signingIn')}
